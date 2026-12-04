@@ -30,7 +30,7 @@
 
     <lair_actions initiative="20">
         Inquestur-Zielvisier (Initiative 20, verliert Gleichstände): Das automatische Zielsystem im Raum verriegelt ein Ziel im Sichtfeld von Vexa und markiert die Kreatur mit einem roten Laserstrahl. 
-        Effekt: Das Ziel bleibt bis zu Vexas Zug markiert. Vexa erhält Vorteil auf ihren nächsten Angriff gegen dieses Ziel, und ein Treffer mit dem Kudu-Prototyp-Gewehr verursacht zusätzlich 11 (2d10) Blitzschaden. 
+        Effekt: Das Ziel bleibt bis zu Vexas Zug markiert. Vexa erhält Vorteil auf ihren nächsten Angriff gegen dieses Ziel, und ein Treffer mit dem Kudu-Prototyp-Gewehr verursacht zusätzlich 42 (7d10 + 4) Energieschaden. 
         Counterplay: Gelangt das Ziel vor Vexas Zug in vollständige Deckung (Total Cover), erlischt die Markierung wirkungslos.
     </lair_actions>
 

@@ -49,7 +49,7 @@
                 <bonus>+8</bonus>
                 <range>24/72m</range>
                 <target>ein Ziel</target>
-                <damage>42 (7d10 + 4) Energieschaden (falls das Ziel durch die Lair Action markiert ist, erleidet es zusätzlich 11 (2d10) Blitzschaden, insgesamt im Schnitt ~53 Schaden). Zusatzeffekt: Das Ziel muss einen ST 16 Stärke-Rettungswurf bestehen oder wird 4,5m zurückgestoßen und fällt flach auf den Boden (Prone).</damage>
+                <damage>11 (2d10) Blitzschaden (falls das Ziel durch die Lair Action markiert ist, erleidet es zusätzlich 42 (7d10 + 4) Energieschaden, insgesamt im Schnitt ~53 Schaden). Zusatzeffekt: Das Ziel muss einen ST 16 Stärke-Rettungswurf bestehen oder wird 4,5m zurückgestoßen und fällt flach auf den Boden (Prone).</damage>
             </attack>
         </attacks>
         <legendary>
