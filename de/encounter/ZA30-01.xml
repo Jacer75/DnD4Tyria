@@ -42,7 +42,7 @@
     </tactics>
 
     <encounter_monsters>
-        <monster_ref id="ID_D4T_NPC_SUB_DIREKTORIN_VEXA" count="1" alias="Sub-Direktorin Vexa (Boss)" />
+        <monster_ref id="ID_D4T_NPC_SUB_DIREKTORIN_VEXA" count="1" alias="Sub-Direktorin Vexa" />
         <monster_ref id="ID_D4T_NPC_TEKK" count="1" alias="Tekk (Schild-Operator)" />
         <monster_ref id="ID_D4T_MONSTER_INQUESTUR_VERTEIDIGUNGSGOLEM" count="2" alias="Reaktor-Wächtergolem" />
         <monster_ref id="ID_D4T_MONSTER_INQUESTUR_STURMGRENADIER" count="3" alias="Inquestur-Sturmgrenadier" />

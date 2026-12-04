@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bestiary faction="Nayos">
+<statblock name="Kryptis-Verführerin" id="ID_D4T_MONSTER_KRYPTIS_VERFUEHRERIN">
+  <meta>
+    <size>Mittel</size>
+    <type>Unhold (Gestaltwandler)</type>
+    <alignment>neutral böse</alignment>
+    <ac>15 (natürliche Rüstung)</ac>
+    <hp>66 (12W8 + 12)</hp>
+    <speed>9 m, Fliegen 18 m</speed>
+    <initiative>+3</initiative>
+    <senses>Dunkelsicht 18 m, Passive Wahrnehmung 15</senses>
+    <languages>Abyssisch, Gemeinsprache, Infernalisch, Telepathie 18 m</languages>
+    <challenge>4 (1.100 EP)</challenge>
+    <resistances>Blitz, Feuer, Gift, Kälte; Hieb-, Stich- und Wuchtschaden von nichtmagischen Angriffen</resistances>
+  </meta>
+
+  <abilities>
+    <ability name="Str" score="8" bonus="-1"/>
+    <ability name="Dex" score="17" bonus="+3"/>
+    <ability name="Con" score="13" bonus="+1"/>
+    <ability name="Int" score="15" bonus="+2"/>
+    <ability name="Wis" score="12" bonus="+1"/>
+    <ability name="Cha" score="20" bonus="+5"/>
+  </abilities>
+
+  <skills>
+    <skill name="Auftreten/Überzeugen" bonus="+9"/>
+    <skill name="Heimlichkeit" bonus="+7"/>
+    <skill name="Motiv erkennen" bonus="+5"/>
+    <skill name="Täuschen" bonus="+9"/>
+    <skill name="Wahrnehmung" bonus="+5"/>
+  </skills>
+
+  <traits>
+    <trait name="Gestaltwandler">
+      <description>Der Unhold kann seine Aktion nutzen, um sich in einen kleinen oder mittelgroßen Humanoiden oder zurück in seine wahre Gestalt zu verwandeln. Ohne Flügel verliert der Unhold seine Flugbewegungsrate. Abgesehen von seiner Größe und Bewegungsrate sind seine Spielwerte in jeder Gestalt identisch. Jegliche Ausrüstung, die er trägt oder bei sich führt, wird nicht verwandelt. Er kehrt in seine wahre Gestalt zurück, wenn er stirbt.</description>
+    </trait>
+    <trait name="Telepathisches Band">
+      <description>Der Unhold ignoriert die Reichweitenbeschränkung seiner Telepathie, wenn er mit einer Kreatur kommuniziert, die er bezaubert hat. Die beiden müssen sich nicht einmal auf derselben Existenzebene befinden.</description>
+    </trait>
+  </traits>
+
+  <actions>
+    <action name="Bezaubern">
+      <description>Ein Humanoider, den der Unhold innerhalb von 9 m sehen kann, muss einen Weisheitsrettungswurf (SG 15) bestehen oder ist 1 Tag lang magisch bezaubert. Das bezauberte Ziel gehorcht den verbalen oder telepathischen Befehlen des Unholds. Wenn das Ziel Schaden erleidet oder einen selbstmörderischen Befehl erhält, kann es den Rettungswurf wiederholen und beendet den Effekt bei einem Erfolg. Wenn das Ziel den Rettungswurf gegen den Effekt besteht oder der Effekt endet, ist das Ziel für die nächsten 24 Stunden immun gegen das Bezaubern dieses Unholds. Der Unhold kann immer nur ein Ziel gleichzeitig bezaubert haben. Bezaubert er ein weiteres, endet der Effekt auf dem vorherigen Ziel.</description>
+    </action>
+    <action name="Entziehender Kuss">
+      <description>Der Unhold küsst eine von ihm bezauberte Kreatur oder eine willige Kreatur. Das Ziel muss einen Konstitutionsrettungswurf (SG 15) gegen diese Magie ablegen und erleidet bei einem Misserfolg 32 (5W10 + 5) psychischen Schaden oder halb so viel Schaden bei einem Erfolg. Das Trefferpunktemaximum des Ziels wird um einen Betrag reduziert, der dem erlittenen Schaden entspricht. Diese Reduzierung hält an, bis das Ziel eine lange Rast beendet. Das Ziel stirbt, wenn dieser Effekt sein Trefferpunktemaximum auf 0 reduziert.</description>
+    </action>
+    <action name="Schleiergang">
+      <description>Der Unhold wechselt auf magische Weise von der materiellen Ebene in den Schleier oder umgekehrt.</description>
+    </action>
+  </actions>
+
+  <attacks>
+    <attack name="Klaue (nur Unholdgestalt)">
+      <type>Nahkampf</type>
+      <bonus>+5</bonus>
+      <range>1,5 m</range>
+      <target>ein Ziel</target>
+      <damage>6 (1W6 + 3) Hiebschaden</damage>
+    </attack>
+  </attacks>
+</statblock>
+<statblock name="Niederer Kryptis-Schemen" id="ID_D4T_MONSTER_NIEDERER_KRYPTIS_SCHEMEN">
+  <meta>
+    <size>Winzig</size>
+    <type>Unhold (Gestaltwandler)</type>
+    <alignment>chaotisch böse</alignment>
+    <ac>13</ac>
+    <hp>7 (3W4)</hp>
+    <speed>12 m</speed>
+    <initiative>+3</initiative>
+    <senses>Dunkelsicht 36 m, Passive Wahrnehmung 10</senses>
+    <languages>Abyssisch, Gemeinsprache</languages>
+    <challenge>1 (200 EP)</challenge>
+    <resistances>Blitz, Feuer, Kälte; Hieb-, Stich- und Wuchtschaden von nichtmagischen Angriffen</resistances>
+    <immunities>Gift</immunities>
+    <conditionImmunities>Vergiftet</conditionImmunities>
+  </meta>
+
+  <abilities>
+    <ability name="Str" score="5" bonus="-3"/>
+    <ability name="Dex" score="17" bonus="+3"/>
+    <ability name="Con" score="10" bonus="+0"/>
+    <ability name="Int" score="7" bonus="-2"/>
+    <ability name="Wis" score="10" bonus="+0"/>
+    <ability name="Cha" score="10" bonus="+0"/>
+  </abilities>
+
+  <skills>
+    <skill name="Heimlichkeit" bonus="+5"/>
+  </skills>
+
+  <traits>
+    <trait name="Gestaltwandler">
+      <description>Der Schemen kann seine Aktion nutzen, um sich in eine Tiergestalt zu verwandeln, die einer Fledermaus (Bewegungsrate 3 m, Fliegen 12 m), einem Tausendfüßler (12 m, Klettern 12 m) oder einer Kröte (12 m, Schwimmen 12 m) ähnelt, oder zurück in seine wahre Gestalt. Seine Spielwerte sind in jeder Gestalt identisch, abgesehen von den angegebenen Änderungen der Bewegungsrate. Jegliche Ausrüstung, die er trägt oder bei sich führt, wird nicht verwandelt. Er kehrt in seine wahre Gestalt zurück, wenn er stirbt.</description>
+    </trait>
+    <trait name="Magieresistenz">
+      <description>Der Schemen hat Vorteil bei Rettungswürfen gegen Zauber und andere magische Effekte.</description>
+    </trait>
+  </traits>
+
+  <actions>
+    <action name="Erschrecken (1/Tag)">
+      <description>Eine Kreatur nach Wahl des Schemens innerhalb von 6 m muss einen Weisheitsrettungswurf (SG 10) bestehen oder ist 1 Minute lang verängstigt. Das Ziel kann den Rettungswurf am Ende jedes seiner Züge wiederholen (mit Nachteil, falls sich der Schemen in Sichtlinie befindet) und beendet den Effekt bei einem Erfolg.</description>
+    </action>
+    <action name="Unsichtbarkeit">
+      <description>Der Schemen wird auf magische Weise unsichtbar, bis er angreift oder Erschrecken einsetzt oder bis seine Konzentration endet (als würde er sich auf einen Zauber konzentrieren). Jegliche Ausrüstung, die der Schemen trägt oder bei sich führt, ist mit ihm unsichtbar.</description>
+    </action>
+  </actions>
+
+  <attacks>
+    <attack name="Klauen (Biss in Tiergestalt)">
+      <type>Nahkampf</type>
+      <bonus>+4</bonus>
+      <range>1,5 m</range>
+      <target>ein Ziel</target>
+      <damage>5 (1W4 + 3) Stichschaden, und das Ziel muss einen Konstitutionsrettungswurf (SG 10) bestehen oder erleidet 5 (2W4) Giftschaden und ist 1 Minute lang vergiftet. Das Ziel kann den Rettungswurf am Ende jedes seiner Züge wiederholen und beendet den Effekt bei einem Erfolg.</damage>
+    </attack>
+  </attacks>
+</statblock>
+<statblock name="Kryptis-Späher" id="ID_D4T_MONSTER_KRYPTIS_SPAEHER">
+  <meta>
+    <size>Klein</size>
+    <type>Unhold</type>
+    <alignment>rechtschaffen böse</alignment>
+    <ac>13 (natürliche Rüstung)</ac>
+    <hp>22 (5W6 + 5)</hp>
+    <speed>6 m, Fliegen 12 m</speed>
+    <initiative>+2</initiative>
+    <senses>Dunkelsicht 36 m, Passive Wahrnehmung 12</senses>
+    <languages>Infernalisch, Telepathie 36 m</languages>
+    <challenge>2 (450 EP)</challenge>
+    <resistances>Kälte; Hieb-, Stich- und Wuchtschaden von nichtmagischen Angriffen, die nicht versilbert sind</resistances>
+    <immunities>Feuer, Gift</immunities>
+    <conditionImmunities>Vergiftet</conditionImmunities>
+  </meta>
+
+  <abilities>
+    <ability name="Str" score="10" bonus="+0"/>
+    <ability name="Dex" score="15" bonus="+2"/>
+    <ability name="Con" score="12" bonus="+1"/>
+    <ability name="Int" score="11" bonus="+0"/>
+    <ability name="Wis" score="14" bonus="+2"/>
+    <ability name="Cha" score="8" bonus="-1"/>
+  </abilities>
+
+  <traits>
+    <trait name="Begrenzte Stacheln">
+      <description>Der Späher verfügt über zwölf Schwanzstacheln. Verbrauchte Stacheln wachsen nach, sobald der Späher eine lange Rast beendet.</description>
+    </trait>
+    <trait name="Magieresistenz">
+      <description>Der Späher hat Vorteil bei Rettungswürfen gegen Zauber und andere magische Effekte.</description>
+    </trait>
+    <trait name="Teufelssicht">
+      <description>Magische Dunkelheit behindert die Dunkelsicht des Spähers nicht.</description>
+    </trait>
+    <trait name="Vorbeiflug">
+      <description>Der Späher provoziert keinen Gelegenheitsangriff, wenn er aus der Reichweite eines Gegners herausfliegt.</description>
+    </trait>
+  </traits>
+
+  <actions>
+    <action name="Mehrfachangriff">
+      <description>Der Späher führt zwei Angriffe aus: einen mit seinem Biss und einen mit seiner Gabel oder zwei mit seinen Schwanzstacheln.</description>
+    </action>
+  </actions>
+
+  <attacks>
+    <attack name="Biss">
+      <type>Nahkampf</type>
+      <bonus>+2</bonus>
+      <range>1,5 m</range>
+      <target>ein Ziel</target>
+      <damage>5 (2W4) Hiebschaden</damage>
+    </attack>
+    <attack name="Gabel">
+      <type>Nahkampf</type>
+      <bonus>+2</bonus>
+      <range>1,5 m</range>
+      <target>ein Ziel</target>
+      <damage>3 (1W6) Stichschaden</damage>
+    </attack>
+    <attack name="Schwanzstachel">
+      <type>Fernkampf</type>
+      <bonus>+4</bonus>
+      <range>6/24 m</range>
+      <target>ein Ziel</target>
+      <damage>4 (1W4 + 2) Stichschaden plus 3 (1W6) Feuerschaden</damage>
+    </attack>
+  </attacks>
+</statblock>
+<statblock name="Kryptis-Vollstrecker" id="ID_D4T_MONSTER_KRYPTIS_VOLLSTRECKER">
+  <meta>
+    <size>Groß</size>
+    <type>Unhold (Dämon)</type>
+    <alignment>chaotisch böse</alignment>
+    <ac>15 (natürliche Rüstung)</ac>
+    <hp>68 (8W10 + 24)</hp>
+    <speed>9 m, Klettern 9 m</speed>
+    <initiative>+2</initiative>
+    <senses>Blindsicht 9 m, Dunkelsicht 36 m, Passive Wahrnehmung 15</senses>
+    <languages>Abyssisch, Telepathie 36 m</languages>
+    <challenge>5 (1.800 EP)</challenge>
+    <resistances>Blitz, Feuer, Kälte</resistances>
+    <immunities>Gift</immunities>
+    <conditionImmunities>Vergiftet</conditionImmunities>
+  </meta>
+
+  <abilities>
+    <ability name="Str" score="18" bonus="+4"/>
+    <ability name="Dex" score="15" bonus="+2"/>
+    <ability name="Con" score="16" bonus="+3"/>
+    <ability name="Int" score="7" bonus="-2"/>
+    <ability name="Wis" score="14" bonus="+2"/>
+    <ability name="Cha" score="9" bonus="-1"/>
+  </abilities>
+
+  <saves>
+    <save ability="Dex" bonus="+5"/>
+    <save ability="Con" bonus="+6"/>
+  </saves>
+
+  <skills>
+    <skill name="Heimlichkeit" bonus="+5"/>
+    <skill name="Wahrnehmung" bonus="+5"/>
+  </skills>
+
+  <traits>
+    <trait name="Angeborenes Zauberwirken">
+      <description>Das Attribut für das angeborene Zauberwirken des Vollstreckers ist Weisheit (Zauberrettungswurf-SG 13). Der Vollstrecker kann folgende Zauber angeboren wirken, ohne Materialkomponenten zu benötigen:
+Je 1/Tag: Verstricken (Entangle), Trugbild (Phantasmal Force)
+Je 2/Tag: Selbstverkleidung (Disguise Self), Unsichtbarkeit (Invisibility, nur selbst)</description>
+    </trait>
+    <trait name="Anlaufsprung">
+      <description>Der Weitsprung des Vollstreckers beträgt bis zu 12 m und sein Hochsprung bis zu 6 m, wenn er Anlauf nimmt.</description>
+    </trait>
+    <trait name="Rücksichtslos">
+      <description>Zu Beginn seines Zuges kann der Vollstrecker Vorteil bei allen Nahkampfwaffen-Angriffswürfen erhalten, die er in diesem Zug ausführt, aber Angriffswürfe gegen ihn haben bis zum Beginn seines nächsten Zuges Vorteil.</description>
+    </trait>
+  </traits>
+
+  <actions>
+    <action name="Mehrfachangriff">
+      <description>Der Vollstrecker führt drei Angriffe aus: einen mit seinem Biss und zwei mit seinen Fäusten.</description>
+    </action>
+  </actions>
+
+  <attacks>
+    <attack name="Biss">
+      <type>Nahkampf</type>
+      <bonus>+7</bonus>
+      <range>1,5 m</range>
+      <target>ein Ziel</target>
+      <damage>11 (2W6 + 4) Stichschaden</damage>
+    </attack>
+    <attack name="Faust">
+      <type>Nahkampf</type>
+      <bonus>+7</bonus>
+      <range>1,5 m</range>
+      <target>ein Ziel</target>
+      <damage>9 (1W10 + 4) Wuchtschaden</damage>
+    </attack>
+  </attacks>
+  <spellcasting>
+    <stat>Wis</stat>
+    <saveDC>13</saveDC>
+    <attackBonus>+2</attackBonus>
+    <spelllist>
+      <spell id="ID_D4T_SPELL_ENTANGLE" level="1">Verstricken (Entangle)</spell>
+      <spell id="ID_D4T_SPELL_DISGUISE_SELF" level="1">Selbstverkleidung (Disguise Self)</spell>
+      <spell id="ID_D4T_SPELL_PHANTASMAL_FORCE" level="2">Macht der Vorstellungskraft (Phantasmal Force)</spell>
+      <spell id="ID_D4T_SPELL_INVISIBILITY" level="2">Unsichtbarkeit (Invisibility)</spell>
+    </spelllist>
+    <slots>
+      <slot level="1" count="2"/>
+      <slot level="2" count="2"/>
+    </slots>
+  </spellcasting>
+  
+</statblock>
+</bestiary>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bestiary faction="Inquestur">
 
-    <statblock name="Sub-Direktorin Vexa" id="ID_D4T_NPC_SUB_DIREKTORIN_VEXA">
+    <statblock name="Sub-Direktor" id="ID_D4T_NPC_SUB_DIREKTORIN_VEXA">
         <meta>
             <size>Mittel</size>
             <type>Humanoid (Asura)</type>
@@ -13,7 +13,7 @@
             <senses>Passive Wahrnehmung 16</senses>
             <languages>Tyrianisch</languages>
             <challenge>8</challenge>
-            <resistances>Blitz, Energie (Force); solange Tekks Schild aktiv ist, besitzt sie Resistenz gegen ALLEN Schaden</resistances>
+            <resistances>Blitz, Energie (Force); solange der Schild des Laborleiters aktiv ist, besitzt der Sub-Direktor Resistenz gegen ALLEN Schaden</resistances>
         </meta>
         <abilities>
             <ability name="Str" score="8" bonus="-1"/>
@@ -33,7 +33,7 @@
         </skills>
         <actions>
             <action name="Multiattack">
-                <description>Vexa macht zwei Angriffe mit ihrer Magietech-Pistole ODER einen Schuss mit dem Kudu-Prototyp-Gewehr.</description>
+                <description>Der Sub-Direktor macht zwei Angriffe mit seiner Magietech-Pistole ODER einen Schuss mit dem Kudu-Prototyp-Gewehr.</description>
             </action>
         </actions>
         <attacks>
@@ -55,22 +55,22 @@
         <legendary>
             <resistances>
                 <resistance uses="2">
-                    <description>Gelingt Vexa ein Rettungswurf nicht, kann sie stattdessen wählen, ihn zu bestehen.</description>
+                    <description>Gelingt dem Sub-Direktor ein Rettungswurf nicht, kann er stattdessen wählen, ihn zu bestehen.</description>
                 </resistance>
             </resistances>
             <actions perRound="2">
-                <intro>Vexa kann 2 Legendäre Aktionen ausführen, jeweils am Ende des Zuges einer anderen Kreatur. Sie erhält verbrauchte Aktionen zu Beginn ihres eigenen Zuges zurück.</intro>
+                <intro>Der Sub-Direktor kann 2 Legendäre Aktionen ausführen, jeweils am Ende des Zuges einer anderen Kreatur. Er erhält verbrauchte Aktionen zu Beginn seines eigenen Zuges zurück.</intro>
                 <action name="Taktischer Rückzug" cost="1">
-                    <description>Vexa bewegt sich bis zu ihrer vollen Bewegungsrate, ohne Gelegenheitsangriffe zu provozieren.</description>
+                    <description>Der Sub-Direktor bewegt sich bis zu seiner vollen Bewegungsrate, ohne Gelegenheitsangriffe zu provozieren.</description>
                 </action>
                 <action name="Prioritätsbefehl" cost="1">
-                    <description>Vexa befiehlt einem Grenadier oder Golem, sofort eine Bewegung oder einen Standard-Angriff als Reaktion auszuführen.</description>
+                    <description>Der Sub-Direktor befiehlt einem Grenadier oder Golem, sofort eine Bewegung oder einen Standard-Angriff als Reaktion auszuführen.</description>
                 </action>
             </actions>
         </legendary>
     </statblock>
 
-    <statblock name="Tekk (Schild-Operator)" id="ID_D4T_NPC_TEKK">
+    <statblock name="Laborleiter" id="ID_D4T_NPC_TEKK">
         <meta>
             <size>Mittel</size>
             <type>Humanoid (Asura)</type>
@@ -96,12 +96,12 @@
         </saves>
         <traits>
             <trait name="Interaktions-Mechanik (Überreden / Intimidate im Kampf)">
-                <description>Ein Spieler kann als freie Aktion / Bonusaktion in seinem Zug einen ST 16 Charisma-Check (Persuasion oder Intimidation) gegen Tekk versuchen. Bei Erfolg zögert Tekk und schaltet den Schild für 1 Runde ab (oder dauerhaft, wenn das Rollenspiel besonders gut war).</description>
+                <description>Ein Spieler kann als freie Aktion / Bonusaktion in seinem Zug einen ST 16 Charisma-Check (Persuasion oder Intimidation) gegen den Laborleiter versuchen. Bei Erfolg zögert der Laborleiter und schaltet den Schild für 1 Runde ab (oder dauerhaft, wenn das Rollenspiel besonders gut war).</description>
             </trait>
         </traits>
         <actions>
             <action name="Konsole bedienen (Spezial-Aktion)">
-                <description>Solange Tekk an der Konsole steht und handlungsfähig ist, bleibt Vexas Absoluter Schild aktiv (gibt Vexa Resistenz gegen ALLEN Schaden).</description>
+                <description>Solange der Laborleiter an der Konsole steht und handlungsfähig ist, bleibt der Absolute Schild des Sub-Direktors aktiv (gibt dem Sub-Direktor Resistenz gegen ALLEN Schaden).</description>
             </action>
         </actions>
         <attacks>

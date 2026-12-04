@@ -3,6 +3,7 @@
     <!-- Thematische Bestiariums-Cluster im Verzeichnis /de/bestiary/ -->
     <source href="bestiary_inquest.xml" />
     <source href="bestiary_risen.xml" />
+    <source href="bestiary_nayos.xml" />
     <!-- Weitere Cluster bei Bedarf ergänzen:
     <source href="bestiary_flame_legion.xml" />
     <source href="bestiary_ghosts.xml" />

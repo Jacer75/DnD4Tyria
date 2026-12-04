@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<encounter id="ID_D4T_ENC_ZA10_01" title="ZA10-01 Showdown in Moritz' Zimmer" difficulty="Deadly" recommended_level="8" adventure="ZA10 Familienfeier" campaign="KA Zhaitan">
+
+    <intro>
+        Am Montagabend gipfelt Camillas Manipulation in Moritz' Jugendzimmer im Elternhaus der Steinheimers: Nachdem Moritz den Nebulären Kommutator gewirkt hat, reißt hinter Camilla der Riss nach Nayos auf. Während sie Moritz mit dem Entziehenden Kuss schwächt und ihre menschliche Tarnung in ihre wahre Kryptis-Gestalt aufplatzt, stößt der eifersüchtige Cousin Johannes-Waldemar die Zimmertür auf und gerät wehrlos in die Schusslinie der hervorquellenden Dämonen.
+    </intro>
+
+    <environment>
+        <terrain>
+            Enges bürgerliches Jugendzimmer im Obergeschoss: Schreibpult, Bücherregale, Bett, die alte Kreidetafel mit dem Kommutator-Symbol sowie der offene Türrahmen zum Treppenflur (Johannes-Waldemar steht zu Kampfbeginn genau in dieser Engstelle). Möbel bieten leichte Deckung, werden im Kampfverlauf aber zunehmend zertrümmert.
+        </terrain>
+        <lighting>
+            Gedämpftes Kerzen- und Lampenlicht, durchbrochen vom violett-schwarzen, flackernden Leuchten des Portals nach Nayos (Dämmerlicht im Raum; im Verlauf des Kampfes bersten die Fensterscheiben und kalter Nachtwind strömt herein).
+        </lighting>
+    </environment>
+
+    <special_rules>
+        <rule title="Auftakt: Die Kuss-Falle &amp; J-Ws Schockstarre" trigger="Kampfbeginn (Runde 0 / Runde 1)">
+            • Entziehender Kuss (Runde 0): Unmittelbar beim Öffnen des Portals setzt Camilla gegen Moritz zum Entziehenden Kuss an (Konstitutionsrettungswurf SG 15: bei Misserfolg 3W10 + 5 psychischer/nekrotischer Schaden, Reduktion der max. TP bis zur nächsten langen Rast und Verlust des höchsten verbliebenen Zauberplatzes, den Camilla als temporäre TP erhält; bei Erfolg halber Schaden und kein Zauberplatzverlust).
+            • Johannes-Waldemar im Türrahmen: J-W (RK 10, 9 TP) ist bis zum Ende von Runde 1 vor Entsetzen verängstigt und gelähmt. Er blockiert den Türrahmen und zieht die Aufmerksamkeit der ersten Kryptis-Schemen auf sich.
+        </rule>
+        <rule title="Eintreffen der Gefährten (1W4-Runden-Countdown)" trigger="Kampfbeginn (Initiative-Bestimmung)">
+            • Die parapsychische Schockwelle des Portals alarmiert die übrigen Gefährten im Elternhaus oder im nahen Gasthaus „Zum Goldenen Webstuhl“.
+            • Mechanik: Mackie, Salvus und Gunnar würfeln zu Kampfbeginn jeweils einzeln 1W4. Das Ergebnis bestimmt die Kampfrunde, in der der jeweilige Charakter die Treppe hoch in Moritz' Zimmer stürmt und in die Initiative eintritt (1 = sofort in Runde 1, 4 = erst in Runde 4).
+        </rule>
+        <rule title="Portal nach Nayos schließen (Skill-Challenge)" trigger="Spieleraktion im Kampf">
+            • Ziel: 2 Erfolge erzielen, um den räumlichen Riss nach Nayos zu kollabieren und den Nachschub zu stoppen.
+            • 1. Kommutator-Inversion (Moritz – Aktion, bis 9 m Reichweite): Arkana-Probe (SG 14), um die Drehfolge ([h,g] = [g,h]⁻¹) zu invertieren. Bei jedem Versuch muss Moritz einen Intelligenzrettungswurf (SG 13) gegen Nebel-Rückkopplung ablegen (verliert bei Misserfolg seine Reaktion bis zum nächsten Zug). Salvus oder Gunnar können mit ihrer Aktion Vorteil auf die Probe gewähren.
+            • 2. Resonanz-Anker stören (Schaden &amp; Silber): Erleidet Camilla 20 oder mehr Schaden in einer Runde oder wird sie mit reinem Silber (z. B. Tante Gyselas Familiensilber) getroffen, flackert ihr Eigenvektor (= 1 Erfolg). Fällt Camilla auf 0 TP, bricht das Portal sofort vollständig zusammen.
+            • 3. Kreidetafel zerstören (Nahkampf-Aktion): Das physische Zerschlagen oder Verwischen der Kreidetafel zählt als 1 Erfolg, löst aber eine 2W6-Energiedruckwelle (3 m Radius) aus, die Fenster und Möbel verwüstet.
+        </rule>
+    </special_rules>
+
+    <lair_actions initiative="20">
+        Nayos-Riss-Eskalation (Initiative 20, verliert Gleichstände): Solange das Portal nicht geschlossen ist, strömen weitere Kryptis-Manifestationen durch den Spalt und verwüsten das Obergeschoss:
+        • Runde 1: 2 Niedere Kryptis-Schemen kriechen aus dem Riss in das Zimmer; Raureif überzieht die Wände und erstes Porzellan zerspringt.
+        • Runde 2: 1 Kryptis-Späher schlüpft durch das Portal und steigt unter die Zimmerdecke auf; ein arkaner Blitz spaltet Möbel und setzt Vorhänge in Brand.
+        • Runde 3+: 1 massiver Kryptis-Vollstrecker bricht durch den Riss (reißt Deckenbalken und Parkett auf; jedes weitere Offenbleiben lässt weitere Schemen oder Vollstrecker nachrücken).
+    </lair_actions>
+
+    <tactics>
+        • Camilla (Kryptis-Verführerin): Nutzt ihre Flugbewegungsrate und Bezaubern, um das Schließen des Portals zu verhindern, und zieht sich bei starkem Beschuss mit Schleiergang kurzzeitig in den Schleier zurück, bis ihre Verstärkung eingetroffen ist.
+        • Niedere Kryptis-Schemen: Stürzen sich in Runde 1 bevorzugt auf den wehrlosen Johannes-Waldemar im Türrahmen oder setzen Erschrecken ein, um den Zugang für nachrückende Gefährten zu blockieren.
+        • Kryptis-Späher: Nutzt Vorbeiflug und seine Schwanzstacheln aus der Luft unter der Zimmerdecke, um gezielt Moritz' Konzentration bei der Kommutator-Inversion zu brechen.
+        • Kryptis-Vollstrecker: Bricht ab Runde 3 durch das Tor, setzt Rücksichtslos ein und bindet die eingetroffenen Nahkämpfer der Gruppe auf engstem Raum.
+    </tactics>
+
+    <encounter_monsters>
+        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_VERFUEHRERIN" count="1" alias="Camilla/Kalytha" />
+        <monster_ref id="ID_D4T_MONSTER_NIEDERER_KRYPTIS_SCHEMEN" count="2" />
+        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_SPAEHER" count="2" />
+        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_VOLLSTRECKER" count="1" alias="Vorgash" />
+    </encounter_monsters>
+
+    <encounter_npcs>
+        <statblock name="Johannes-Waldemar Sonderleitner" id="ID_D4T_NPC_JOHANNES_WALDEMAR_SONDERLEITNER">
+  <meta>
+    <size>Mittel</size>
+    <type>Humanoid (Mensch)</type>
+    <alignment>neutral</alignment>
+    <ac>12 (gepolstertes Reisewams; 15 mit Parade)</ac>
+    <hp>27 (5W8 + 5)</hp>
+    <speed>9 m</speed>
+    <initiative>+1</initiative>
+    <senses>Passive Wahrnehmung 9</senses>
+    <languages>Gemeinsprache</languages>
+    <challenge>1/2 (100 EP)</challenge>
+  </meta>
+
+  <abilities>
+    <ability name="Str" score="11" bonus="+0"/>
+    <ability name="Dex" score="12" bonus="+1"/>
+    <ability name="Con" score="12" bonus="+1"/>
+    <ability name="Int" score="11" bonus="+0"/>
+    <ability name="Wis" score="9" bonus="-1"/>
+    <ability name="Cha" score="14" bonus="+2"/>
+  </abilities>
+
+  <skills>
+    <skill name="Auftreten/Überzeugen" bonus="+4"/>
+    <skill name="Täuschen" bonus="+4"/>
+  </skills>
+
+  <traits>
+    <trait name="Verzärtelter Aufsteiger">
+      <description>Johannes-Waldemar hat Nachteil bei Rettungswürfen gegen Bezauberung und Verängstigung. Sobald er im Kampf Schaden erleidet oder einer übernatürlichen Bedrohung gegenübersteht, nutzt er in seinem Zug bevorzugt die Aktionen Ausweichen oder Rückzug.</description>
+    </trait>
+  </traits>
+
+  <actions>
+    <action name="Verzweifelte Gegenwehr">
+      <description>Johannes-Waldemar greift panisch nach dem nächstbesten schweren Gegenstand (einem dekorativen Brieföffner, Kerzenleuchter oder Stuhl) und führt einen ungeschickten Hieb oder Stoß aus.</description>
+    </action>
+  </actions>
+
+  <attacks>
+    <attack name="Improvisierter Stoß / Hieb">
+      <type>Nahkampf</type>
+      <bonus>+3</bonus>
+      <range>1,5 m</range>
+      <target>ein Ziel</target>
+      <damage>3 (1W4 + 1) Stich- oder Wuchtschaden</damage>
+    </attack>
+  </attacks>
+
+  <reactions>
+    <reaction name="Parade">
+      <description>Johannes-Waldemar addiert +3 zu seiner RK gegen einen Nahkampfangriff, der ihn treffen würde. Dazu muss er den Angreifer sehen und einen Gegenstand oder eine Waffe zur Abwehr in der Hand halten.</description>
+    </reaction>
+  </reactions>
+</statblock>
+    </encounter_npcs>
+</encounter>

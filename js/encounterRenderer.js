@@ -6,7 +6,7 @@
  * aufgelöster Statblocks (im XSLT-Stil) und clientseitigem TP-/Zustands-Tracker.
  */
 
-import { parseBaseHp, parseXmlString } from './bestiaryLoader.js';
+import { parseBaseHp, parseStatblockElement, parseXmlString } from './bestiaryLoader.js';
 import { renderSpell } from './renderers/import-spell-renderer.js';
 
 const SPELLS_XML_URL = new URL('../de/aurora/d4t-spells.xml', import.meta.url).href;
@@ -88,12 +88,15 @@ function getDirectChildren(parent, tagName) {
     return Array.from(parent.children).filter((child) => child.tagName === tagName);
 }
 
-async function getSpellsDocIfNeeded(monsterRefs, statblocksMap) {
-    const needsSpells = monsterRefs.some((ref) => {
+async function getSpellsDocIfNeeded(monsterRefs, inlineNpcs, statblocksMap) {
+    const needsMonsterSpells = monsterRefs.some((ref) => {
         const sb = statblocksMap.get(ref.id);
         return sb && sb.spellcasting && sb.spellcasting.spells.length > 0;
     });
-    if (!needsSpells) return null;
+    const needsNpcSpells = inlineNpcs.some(
+        ({ statblock }) => statblock.spellcasting && statblock.spellcasting.spells.length > 0
+    );
+    if (!needsMonsterSpells && !needsNpcSpells) return null;
 
     if (!cachedSpellsDocPromise) {
         cachedSpellsDocPromise = fetch(SPELLS_XML_URL)
@@ -168,6 +171,26 @@ export function parseEncounterElement(encounterEl) {
         };
     });
 
+    const npcsEl = getDirectChild(encounterEl, 'encounter_npcs');
+    const inlineNpcs = getDirectChildren(npcsEl, 'statblock').map((sbEl, idx) => {
+        const statblock = parseStatblockElement(sbEl, { sourceFile: 'encounter_npcs' });
+        const parsedCount = Number.parseInt(sbEl.getAttribute('count') || '1', 10);
+        const hpOverrideRaw = sbEl.getAttribute('hp_override')?.trim() || '';
+        const hpOverrideNum = hpOverrideRaw ? parseBaseHp(hpOverrideRaw) : null;
+        return {
+            ref: {
+                key: `npc__${statblock.id || 'inline'}__${idx}`,
+                id: statblock.id,
+                count: Number.isFinite(parsedCount) && parsedCount > 0 ? parsedCount : 1,
+                alias: sbEl.getAttribute('alias')?.trim() || '',
+                hpOverrideRaw,
+                hpOverride: hpOverrideNum,
+                isInlineNpc: true
+            },
+            statblock
+        };
+    });
+
     return {
         id,
         title,
@@ -180,7 +203,8 @@ export function parseEncounterElement(encounterEl) {
         specialRules,
         lairActions,
         tactics,
-        monsterRefs
+        monsterRefs,
+        inlineNpcs
     };
 }
 
@@ -280,21 +304,19 @@ function renderLegendarySection(legendary) {
     }
 
     return `
-        <details class="statblock-section" open>
+        <details class="statblock-section">
             <summary>Legendäre Aktionen &amp; Resistenzen</summary>
             ${blocks.join('')}
         </details>
     `;
 }
 
-function renderInstanceTracker(ref, maxHp, storageKeyPrefix) {
+function renderInstanceTracker(ref, maxHp, storageKeyPrefix, fallbackName = 'Instanz') {
     const instancesHtml = [];
     for (let i = 1; i <= ref.count; i++) {
         const instanceId = `${storageKeyPrefix}::${ref.key}::${i}`;
-        const label =
-            ref.count > 1
-                ? `${ref.alias || 'Instanz'} #${i}`
-                : ref.alias || 'Instanz';
+        const baseLabel = ref.alias || fallbackName;
+        const label = ref.count > 1 ? `${baseLabel} #${i}` : baseLabel;
 
         const hpKnown = Number.isFinite(maxHp) && maxHp > 0;
         const effectiveMax = hpKnown ? maxHp : 0;
@@ -391,7 +413,7 @@ function renderEncounterStatblockCard(ref, statblock, spellsDoc, storageKeyPrefi
 
     const traitsHtml =
         statblock.traits.length > 0
-            ? `<details class="statblock-section" open>
+            ? `<details class="statblock-section">
                    <summary>Eigenschaften</summary>
                    ${statblock.traits
                        .map((t) => `<p><strong>${escapeHtml(t.name)}.</strong> ${formatRichTextInline(t.description)}</p>`)
@@ -401,7 +423,7 @@ function renderEncounterStatblockCard(ref, statblock, spellsDoc, storageKeyPrefi
 
     const attacksHtml =
         statblock.attacks.length > 0
-            ? `<details class="statblock-section" open>
+            ? `<details class="statblock-section">
                    <summary>Angriffe</summary>
                    ${statblock.attacks
                        .map(
@@ -418,7 +440,7 @@ function renderEncounterStatblockCard(ref, statblock, spellsDoc, storageKeyPrefi
 
     const actionsHtml =
         statblock.actions.length > 0
-            ? `<details class="statblock-section" open>
+            ? `<details class="statblock-section">
                    <summary>Aktionen</summary>
                    ${statblock.actions
                        .map((act) => `<p><strong>${escapeHtml(act.name)}.</strong> ${formatRichTextInline(act.description)}</p>`)
@@ -428,7 +450,7 @@ function renderEncounterStatblockCard(ref, statblock, spellsDoc, storageKeyPrefi
 
     const reactionsHtml =
         statblock.reactions.length > 0
-            ? `<details class="statblock-section" open>
+            ? `<details class="statblock-section">
                    <summary>Reaktionen</summary>
                    ${statblock.reactions
                        .map((r) => `<p><strong>${escapeHtml(r.name)}.</strong> ${formatRichTextInline(r.description)}</p>`)
@@ -437,20 +459,21 @@ function renderEncounterStatblockCard(ref, statblock, spellsDoc, storageKeyPrefi
             : '';
 
     return `
-        <article class="statblock encounter-statblock" data-monster-id="${escapeHtml(statblock.id)}">
+        <article class="statblock encounter-statblock${ref.isInlineNpc ? ' encounter-statblock-npc' : ''}" data-monster-id="${escapeHtml(statblock.id)}">
             <div class="statblock-header">
                 <div class="statblock-header-main">
                     <span class="statblock-title">${escapeHtml(displayName)}</span>
                     ${showOriginalName ? `<span class="statblock-subtitle">Basis: ${escapeHtml(statblock.name)}</span>` : ''}
                 </div>
                 <div class="statblock-header-badges">
+                    ${ref.isInlineNpc ? '<span class="statblock-badge">NPC</span>' : ''}
                     ${ref.count > 1 ? `<span class="statblock-badge">${ref.count}×</span>` : ''}
                     ${statblock.meta.challenge ? `<span class="statblock-badge">HG ${escapeHtml(statblock.meta.challenge)}</span>` : ''}
                     ${statblock.meta.initiative ? `<span class="statblock-badge">Ini ${escapeHtml(statblock.meta.initiative)}</span>` : ''}
                 </div>
             </div>
 
-            ${renderInstanceTracker(ref, maxHp, storageKeyPrefix)}
+            ${renderInstanceTracker(ref, maxHp, storageKeyPrefix, statblock.name)}
 
             <details class="statblock-section">
                 <summary>Allgemeines</summary>
@@ -522,7 +545,7 @@ function renderEnvironmentCard(env) {
     }
 
     return `
-        <details class="enc-card enc-card-environment enc-collapsible" open>
+        <details class="enc-card enc-card-environment enc-collapsible">
             <summary class="enc-card-summary">
                 <span class="enc-card-title">Umgebung</span>
             </summary>
@@ -547,7 +570,7 @@ function renderSpecialRulesCard(rules) {
         .join('');
 
     return `
-        <details class="enc-card enc-card-rules enc-collapsible" open>
+        <details class="enc-card enc-card-rules enc-collapsible">
             <summary class="enc-card-summary">
                 <span class="enc-card-title">Sonderregeln &amp; Dynamiken (${rules.length})</span>
             </summary>
@@ -572,7 +595,7 @@ function renderLairActionsCard(lairActions) {
 function renderTacticsCard(tactics) {
     if (!tactics) return '';
     return `
-        <details class="enc-card enc-card-tactics enc-collapsible" open>
+        <details class="enc-card enc-card-tactics enc-collapsible">
             <summary class="enc-card-summary">
                 <span class="enc-card-title">Taktik &amp; Zielpriorisierung</span>
             </summary>
@@ -590,7 +613,7 @@ function renderTacticsCard(tactics) {
  */
 export async function buildEncounterMarkup(encounterEl, statblocksMap, options = {}) {
     const encounter = parseEncounterElement(encounterEl);
-    const spellsDoc = await getSpellsDocIfNeeded(encounter.monsterRefs, statblocksMap);
+    const spellsDoc = await getSpellsDocIfNeeded(encounter.monsterRefs, encounter.inlineNpcs, statblocksMap);
     const storageKey = `d4t_enc_${encounter.id}_${options.fileLabel || 'inline'}`;
 
     const metaBadges = [
@@ -604,6 +627,10 @@ export async function buildEncounterMarkup(encounterEl, statblocksMap, options =
 
     const monsterCardsHtml = encounter.monsterRefs
         .map((ref) => renderEncounterStatblockCard(ref, statblocksMap.get(ref.id), spellsDoc, storageKey))
+        .join('');
+
+    const npcCardsHtml = encounter.inlineNpcs
+        .map((npc) => renderEncounterStatblockCard(npc.ref, npc.statblock, spellsDoc, storageKey))
         .join('');
 
     const html = `
@@ -626,7 +653,7 @@ export async function buildEncounterMarkup(encounterEl, statblocksMap, options =
                 </div>
                 ${
                     encounter.intro
-                        ? `<details class="enc-intro" open>
+                        ? `<details class="enc-intro">
                                <summary>Szenen-Kontext (Intro)</summary>
                                <div class="enc-intro-body">${formatRichText(encounter.intro)}</div>
                            </details>`
@@ -647,6 +674,17 @@ export async function buildEncounterMarkup(encounterEl, statblocksMap, options =
                     ${monsterCardsHtml || '<p>Keine Monster in diesem Encounter hinterlegt.</p>'}
                 </div>
             </section>
+
+            ${
+                npcCardsHtml
+                    ? `<section class="enc-npcs-section" aria-label="Kampagnenspezifische Encounter-NPCs">
+                           <h2 class="enc-section-heading">Encounter-NPCs (${encounter.inlineNpcs.length})</h2>
+                           <div class="enc-statblocks-grid">
+                               ${npcCardsHtml}
+                           </div>
+                       </section>`
+                    : ''
+            }
         </div>
     `;
 
@@ -821,7 +859,7 @@ export async function renderEncounterInto(container, encounterEl, statblocksMap,
  * @param {Map<string, object>} statblocksMap
  */
 export async function loadAndRenderEncounter(container, encounterUrl, statblocksMap) {
-    const response = await fetch(encounterUrl);
+    const response = await fetch(encounterUrl, { cache: 'no-cache' });
     if (!response.ok) {
         throw new Error(`Encounter-Datei nicht gefunden (${response.status}): ${encounterUrl}`);
     }

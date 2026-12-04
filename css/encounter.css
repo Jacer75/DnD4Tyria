@@ -361,6 +361,10 @@
 }
 
 /* Statblocks-Bereich im Encounter */
+.enc-npcs-section {
+  margin-top: 1.75rem;
+}
+
 .enc-section-heading {
   margin: 0 0 0.75rem;
   font-size: 1.3rem;
@@ -369,19 +373,33 @@
 
 .enc-statblocks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 1.25rem;
   align-items: start;
 }
 
-/* Überschreibt max-width aus statblock.css für sauberes Grid auf Tablets */
+/* Verhindert, dass einzelne Karten (z. B. 1 NPC) auf volle Breite gestreckt werden */
 .enc-statblocks-grid .statblock.encounter-statblock,
 .enc-statblocks-grid .statblock.statblock-missing {
   margin: 0;
-  max-width: none;
+  max-width: 520px;
   width: 100%;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Visuelle Abgrenzung für kampagnenspezifische Encounter-NPCs */
+.enc-statblocks-grid .statblock.encounter-statblock-npc {
+  border-color: #2c4a6b;
+  background-color: #f6f9fc;
+}
+
+.enc-statblocks-grid .statblock.encounter-statblock-npc .statblock-header {
+  background-color: #2c4a6b;
+}
+
+.enc-statblocks-grid .statblock.encounter-statblock-npc details.statblock-section summary {
+  color: #2c4a6b;
 }
 
 .enc-statblocks-grid .statblock-header {
