@@ -18,10 +18,138 @@ body {
   line-height: 1.6;
   color: var(--text-color);
   background-color: white;
-  margin: 2em;
-  max-width: 960px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0;
+  max-width: 100%;
+}
+
+/* --- App-Container & Sidebar Layout --- */
+#app-container {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: #1a1a1a;
+  border-right: 2px solid #333;
+  transition: all 0.3s ease;
+  color: #e0e0e0;
+  z-index: 100;
+}
+
+.sidebar.hidden {
+  display: none;
+}
+
+#main-content {
+  padding: 1em 2em;
+  overflow-y: auto;
+  background-color: white;
+}
+
+/* --- Navigation Styles --- */
+.nav-tree {
+  padding-top: 20px;
+}
+
+.nav-item { /* No default border-bottom here, it's handled by header/link */
+  /* border-bottom: 1px solid #333; */
+}
+
+/* Header für Menüpunkte mit Untermenüs */
+.nav-item-header {
+  display: flex;
+  align-items: center; /* Vertikal zentrieren */
+  justify-content: space-between; /* Link und Icon auseinanderziehen */
+  border-bottom: 1px solid #333;
+}
+/* Hover-Effekt für den gesamten Header-Bereich */
+.nav-item-header.is-hovered {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* Link-Stil für alle Menüpunkte (Blatt und Eltern) */
+.nav-link {
+  display: block;
+  width: 100%;
+  padding: 15px 20px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  font-size: 1.1rem;
+  font-size: 1.1rem; /* Standardgröße für Hauptmenüpunkte */
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* Hover-Effekt für Links (nur wenn nicht Teil eines Headers mit Toggle) */
+.nav-item:not(:has(.nav-item-header)) .nav-link:hover {
+  background-color: var(--accent-color); /* Nur für Blatt-Links, da Header den Hover bekommt */
+  color: white;
+  text-decoration: none;
+}
+
+/* Toggle-Icon für Menüpunkte mit Untermenüs */
+.nav-toggle-icon {
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 15px 15px; /* Kleineres Padding für das Icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  height: 100%; /* Füllt die Höhe des Headers */
+  box-sizing: border-box;
+}
+
+.nav-children {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease-out;
+  background-color: #111;
+}
+
+.nav-item.is-expanded .nav-item-header {
+  background-color: #222; /* Hintergrund für aufgeklappten Header */
+  border-left: 4px solid var(--accent-color);
+}
+
+.nav-item.is-expanded .nav-children {
+  max-height: 500px;
+}
+.nav-item.is-expanded .nav-toggle-icon .icon {
+  transform: rotate(90deg); /* Pfeil drehen beim Aufklappen */
+}
+
+/* --- Hierarchie-Stufen im Menü --- */
+
+/* Ebene 1 (Untermenü) */
+.nav-item[data-depth="1"] .nav-link,
+.nav-item[data-depth="1"] .nav-toggle-icon {
+  font-size: 1rem;
+  color: #bbb;
+}
+
+.nav-item[data-depth="1"] .nav-link {
+  padding-left: 40px;
+}
+
+/* Ebene 2 (Unter-Untermenü) */
+.nav-item[data-depth="2"] .nav-link,
+.nav-item[data-depth="2"] .nav-toggle-icon {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.nav-item[data-depth="2"] .nav-link {
+  padding-left: 55px;
 }
 
 /* Links */
@@ -253,4 +381,32 @@ blockquote {
 blockquote p {
   margin: 0;              /* wichtig: sonst doppelte Abstände */
   font-style: italic;
+}
+
+/* --- Landing Page Grid & Cards --- */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.nav-card {
+  padding: 20px;
+  border: 2px solid var(--accent-color);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-card:hover {
+  transform: translateY(-5px);
+  background-color: var(--light-bg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.nav-card h3 {
+  margin: 0 0 10px 0;
+  color: var(--accent-color);
 }

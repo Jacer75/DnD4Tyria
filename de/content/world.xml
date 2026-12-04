@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<structure id="rules">
+    <title>Die Welt von DnD4Tyria</title>
+    <description>
+        DnD4Tyria spielt in der Welt von Tyria, wie auch die Computerspieleserie Guild Wars von ArenaNet. Diese Seiten erweitern die bereits bestehende Lore um die Details, die notwendig sind, eine Welt in PenNPaper zum Leben zu bringen.
+    </description>
+    <page name="Fraktionen" id="factions">
+        <description>In der Welt von Tyria gibt es viele verschiedene Fraktionen, die eine Rolle spielen - nicht nur Drachendiener. In diesem Kapitel werden nicht nur die Diener der Altdrachen beschrieben, sondern auch andere Völker oder Fraktionen, die um die Macht buhlen.</description>
+    </page>
+    <page name="Städte" id="cities">
+        <description>Detaillierte Beschreibungen der großen Hauptstädte der Völker.</description>
+    </page>
+    <page name="Regionen" id="regions">
+        <description>Detaillierung verschiedener Regionen in Tyria..</description>
+    </page>
+    <page name="Die Nebel" id="mists">
+    <description>Die Nebel als metaphysischer Ort übernehmen viele Funktionen der Ebenen aus DnD. Hier werden die Reiche und Kreaturen der Nebel detailliert.</description>
+    </page>
+    <!--<page name="Kampagnen" id="campaign" />-->
+</structure>

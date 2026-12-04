@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<structure id="home">
+    <title>Willkommen in Tyria</title>
+    <description>
+        Dies ist eine Portierung der Guild Wars 2 Welt in das D&amp;D 5E Regelwerk. 
+        Hier findest du alle nötigen Informationen für deine Kampagne.
+    </description>
+    <page name="Regeländerungen" id="rules">
+        <description>Anpassungen an das D&amp;D 5E Regelwerk, um die Besonderheiten Tyrias und der Nebel abzubilden.</description>
+    </page>
+    <page name="Welt (Lore)" id="world">
+        <description>Informationen über die Geographie, Völker und die Geschichte der Welt.</description>
+    </page>
+    <page name="Kampagnen" id="campaign" />
+</structure>

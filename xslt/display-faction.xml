@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+  <xsl:import href="import-layout.xsl"/>
+  <xsl:import href="import-statblock.xsl"/>
+  <xsl:import href="import-gallery.xsl"/>
+  <xsl:output method="html" indent="yes" encoding="UTF-8"/>
+
+  <xsl:template match="/">
+    <xsl:call-template name="master-layout">
+      <xsl:with-param name="title" select="faction/meta/title"/>
+      <xsl:with-param name="content">
+        <header class="faction-header">
+              <h1><xsl:value-of select="faction/meta/title"/></h1>
+              <p class="subtitle"><em><xsl:value-of select="faction/meta/subtitle"/></em></p>
+            </header>
+
+            <section class="lore">
+              <xsl:copy-of select="faction/meta/description"/>
+            </section>
+           
+            <xsl:if test="faction/faction_monsters/monster_ref">
+              <section class="monster-overview">
+                <h2>Übersicht der Kreaturen</h2>
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="padding: 12px 15px; border-bottom: 2px solid #500;">Monstername</th>
+                      <th style="padding: 12px 15px; border-bottom: 2px solid #500;">Herausforderungsgrad (CR)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <xsl:variable name="sourceFiles" select="faction/sources/source/@href" />
+                    <xsl:for-each select="faction/faction_monsters/monster_ref">
+                      <xsl:variable name="refId" select="@id"/>
+                      <xsl:variable name="monsterData" select="document($sourceFiles)//statblock[@id=$refId]"/>
+                      <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px 15px; font-weight: bold;">
+                          <xsl:value-of select="$monsterData/@name"/>
+                        </td>
+                        <td style="padding: 10px 15px;">
+                          <xsl:choose>
+                            <xsl:when test="$monsterData/meta/challenge"><xsl:value-of select="$monsterData/meta/challenge"/></xsl:when>
+                            <xsl:otherwise><xsl:value-of select="$monsterData/@cr"/></xsl:otherwise>
+                          </xsl:choose>
+                        </td>
+                      </tr>
+                    </xsl:for-each>
+                  </tbody>
+                </table>
+              </section>
+            </xsl:if>
+
+            <section class="monsters">
+              <h2>Zugehörige Kreaturen</h2>
+              <xsl:variable name="sourceFiles" select="faction/sources/source/@href" />
+              <xsl:for-each select="faction/faction_monsters/monster_ref">
+                <xsl:variable name="refId" select="@id"/>
+                <xsl:variable name="monsterData" select="document($sourceFiles)//statblock[@id=$refId]"/>
+                <details class="monster-entry-details">
+                  <summary class="monster-entry-summary">
+                    <h3 style="margin: 0;">
+                      <xsl:value-of select="$monsterData/@name"/>
+                      <xsl:if test="@role">
+                        <small style="color: #666; font-style: italic; margin-left: 10px;"> — <xsl:value-of select="@role"/></small>
+                      </xsl:if>
+                    </h3>
+                  </summary>
+                  <div class="monster-details-flex">
+                    <div class="monster-statblock-wrapper">
+                      <xsl:apply-templates select="$monsterData" />
+                    </div>
+                    <div class="monster-description-wrapper">
+                      <h4 style="margin-top: 0; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.05em; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-bottom: 15px; color: var(--accent-color);">Beschreibung &amp; Rolle</h4>
+                      <p class="monster-note" style="line-height: 1.6; color: #333; font-style: italic; margin: 0;">
+                        <xsl:value-of select="note"/>
+                      </p>
+                    </div>
+                  </div>
+                </details>
+              </xsl:for-each>
+            </section>
+      </xsl:with-param>
+    </xsl:call-template>
+  </xsl:template>
+</xsl:stylesheet>

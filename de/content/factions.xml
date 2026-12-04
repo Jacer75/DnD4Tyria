@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<structure id="rules">
+    <title>Fraktionen in Tyria.</title>
+    <description>
+        Auf dieser Seite finden sich verschiedene Fraktionen, darunter auch die Diener der Altdrachen, sowie eine Beschreibung ihrer Ziele und ihres Verhaltens und Statblocks für die Mitglieder der Fraktion.
+    </description>
+    <page name="Auferstandene, Diener Zhaitans" id="faction_risen">
+        <description>Diener des Totendrachens Zhaitan.</description>
+    </page>
+</structure>

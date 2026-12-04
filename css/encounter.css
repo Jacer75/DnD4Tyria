@@ -1,0 +1,643 @@
+/* DnD4Tyria Encounter-Viewer (Tablet-optimiert, aufbauend auf style.css & statblock.css) */
+
+.encounter-page {
+  background-color: #f4f1ec;
+  color: var(--text-color, #222);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Obere Navigations- und Statusleiste */
+.enc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.25rem;
+  background-color: #1a1a1a;
+  color: #f5f5f5;
+  border-bottom: 3px solid var(--accent-color, #4d0422);
+}
+
+.enc-topbar-left,
+.enc-topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.enc-back-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background-color: #2a2a2a;
+}
+
+.enc-back-link:hover {
+  background-color: var(--accent-color, #4d0422);
+  border-color: var(--accent-color, #4d0422);
+}
+
+.enc-bestiary-status {
+  font-size: 0.85rem;
+  color: #d4d4d4;
+}
+
+.enc-bestiary-status.has-warnings {
+  color: #ffd27d;
+}
+
+.enc-quick-form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.enc-quick-input {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background-color: #2a2a2a;
+  color: #fff;
+  min-width: 210px;
+  font-size: 0.9rem;
+}
+
+.enc-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+}
+
+/* Encounter-Header */
+.enc-header {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-left: 6px solid var(--accent-color, #4d0422);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.enc-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.enc-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.65rem;
+  color: var(--accent-color, #4d0422);
+}
+
+.enc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.enc-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: #eee;
+  color: #333;
+}
+
+.enc-badge-diff {
+  background-color: #4d0422;
+  color: #fff;
+}
+
+.enc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.enc-lair-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background-color: #fff3cd;
+  border: 1px solid #e0a800;
+  color: #664d03;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.enc-btn {
+  cursor: pointer;
+  padding: 0.45rem 0.85rem;
+  min-height: 38px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  background-color: #f8f8f8;
+  color: #222;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.enc-btn:hover {
+  background-color: #ececec;
+}
+
+.enc-btn-primary {
+  background-color: var(--accent-color, #4d0422);
+  border-color: var(--accent-color, #4d0422);
+  color: #fff;
+}
+
+.enc-btn-primary:hover {
+  background-color: var(--link-hover, #6a1735);
+}
+
+.enc-btn-danger {
+  border-color: #c82333;
+  color: #a71d2a;
+  background-color: #fff5f5;
+}
+
+.enc-btn-danger:hover {
+  background-color: #f8d7da;
+}
+
+.enc-intro {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #eee;
+}
+
+.enc-intro summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent-color, #4d0422);
+}
+
+.enc-intro-body p {
+  margin: 0.4rem 0 0;
+}
+
+/* Briefing-Karten (Lair Actions, Sonderregeln, Umgebung, Taktik) */
+.enc-briefing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.enc-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.enc-card-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--accent-color, #4d0422);
+  padding: 0.15rem 0;
+  touch-action: manipulation;
+}
+
+.enc-card-summary::-webkit-details-marker {
+  display: none;
+}
+
+.enc-card-summary::after {
+  content: "▸";
+  font-size: 1rem;
+  color: var(--accent-color, #4d0422);
+  transition: transform 0.15s ease;
+}
+
+.enc-collapsible[open] > .enc-card-summary {
+  border-bottom: 2px solid #f0e6ea;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.enc-collapsible[open] > .enc-card-summary::after {
+  transform: rotate(90deg);
+}
+
+.enc-card-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  color: var(--accent-color, #4d0422);
+  border-bottom: 2px solid #f0e6ea;
+  padding-bottom: 0.35rem;
+}
+
+.enc-card-summary .enc-card-title {
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.enc-card-body p {
+  margin: 0.35rem 0;
+}
+
+.enc-list {
+  margin: 0.35rem 0;
+  padding-left: 1.25rem;
+}
+
+.enc-list li {
+  margin-bottom: 0.3rem;
+}
+
+/* Prominente Lair Actions */
+.enc-card-lair {
+  background-color: #fff8ee;
+  border: 2px solid #d97706;
+  grid-column: 1 / -1;
+}
+
+.enc-lair-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 2px solid #fde68a;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.enc-lair-header .enc-card-title {
+  margin: 0;
+  border: none;
+  padding: 0;
+  color: #92400e;
+}
+
+.enc-init-badge {
+  background-color: #b45309;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* Sonderregeln */
+.enc-card-rules {
+  border-top: 4px solid #4d0422;
+}
+
+.enc-rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.enc-rule-item {
+  padding: 0.65rem 0.8rem;
+  background-color: #fdfaf5;
+  border: 1px solid #e7ddd0;
+  border-radius: 6px;
+}
+
+.enc-rule-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.enc-rule-title {
+  margin: 0;
+  font-size: 1rem;
+  color: #4d0422;
+}
+
+.enc-trigger-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background-color: #4d0422;
+  color: #fff;
+}
+
+.env-item + .env-item {
+  margin-top: 0.6rem;
+}
+
+.env-hazard {
+  padding: 0.45rem 0.65rem;
+  background-color: #fff5f5;
+  border-left: 3px solid #c82333;
+  border-radius: 4px;
+}
+
+/* Statblocks-Bereich im Encounter */
+.enc-section-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+  color: var(--accent-color, #4d0422);
+}
+
+.enc-statblocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Überschreibt max-width aus statblock.css für sauberes Grid auf Tablets */
+.enc-statblocks-grid .statblock.encounter-statblock,
+.enc-statblocks-grid .statblock.statblock-missing {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.enc-statblocks-grid .statblock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 4px;
+}
+
+.statblock-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.statblock-subtitle {
+  font-size: 0.65em;
+  font-weight: 400;
+  opacity: 0.88;
+}
+
+.statblock-header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.statblock-badge {
+  font-size: 0.62em;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Details-Boxen im Statblock (XSLT-Treue + Touch-Padding) */
+.encounter-statblock details.statblock-section {
+  border: 1px solid #d8cfc4;
+  background-color: #fff;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+}
+
+.encounter-statblock details.statblock-section summary {
+  padding: 0.25rem 0;
+  font-size: 1rem;
+}
+
+.encounter-statblock details.statblock-section p {
+  margin: 0.45rem 0;
+}
+
+/* Clientseitiger Instanz-TP- & Zustands-Tracker */
+.statblock-tracker {
+  background-color: #fff;
+  border: 1px solid #d8cfc4;
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+}
+
+.tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  color: #4d0422;
+}
+
+.tracker-override-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background-color: #e6f4ea;
+  color: #137333;
+}
+
+.tracker-instances-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tracker-instance {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background-color: #fafafa;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.tracker-instance.is-defeated {
+  opacity: 0.6;
+  background-color: #f3e8ea;
+  border-color: #d5b4bc;
+}
+
+.tracker-instance.is-defeated .tracker-instance-name::after {
+  content: " (Besiegt)";
+  font-weight: 700;
+  color: #8b1e3f;
+}
+
+.tracker-instance-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.tracker-instance-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.tracker-hp-readout {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.tracker-hp-input {
+  width: 64px;
+  min-height: 34px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  padding: 0.15rem 0.3rem;
+}
+
+.tracker-hp-max {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.tracker-hp-bar-track {
+  width: 100%;
+  height: 7px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+
+.tracker-hp-bar-fill {
+  height: 100%;
+  background-color: #2e7d32;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.tracker-hp-bar-fill.is-bloodied {
+  background-color: #d97706;
+}
+
+.tracker-hp-bar-fill.is-critical {
+  background-color: #c62828;
+}
+
+.tracker-controls {
+  margin-bottom: 0.45rem;
+}
+
+.tracker-hp-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.3rem;
+}
+
+.hp-btn {
+  cursor: pointer;
+  min-height: 36px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  touch-action: manipulation;
+}
+
+.hp-dmg {
+  background-color: #fde8e8;
+  border-color: #f5b7b7;
+  color: #9b1c1c;
+}
+
+.hp-dmg:hover {
+  background-color: #fbd5d5;
+}
+
+.hp-heal {
+  background-color: #def7ec;
+  border-color: #9ae6b4;
+  color: #03543f;
+}
+
+.hp-heal:hover {
+  background-color: #bcf0da;
+}
+
+.tracker-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.condition-chip {
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.5rem;
+  min-height: 28px;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #444;
+  touch-action: manipulation;
+}
+
+.condition-chip.is-active {
+  background-color: #4d0422;
+  border-color: #4d0422;
+  color: #fff;
+}
+
+/* Fehler- und Start-Hinweiskarten */
+.enc-empty-state,
+.enc-error-box {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.enc-error-box {
+  border-left: 5px solid #c62828;
+  background-color: #fff5f5;
+  color: #7f1d1d;
+}
+
+@media (max-width: 720px) {
+  .enc-main {
+    padding: 0.75rem;
+  }
+
+  .enc-statblocks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enc-briefing-grid {
+    grid-template-columns: 1fr;
+  }
+}

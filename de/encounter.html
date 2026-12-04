@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DnD4Tyria – Encounter-Viewer</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/statblock.css" />
+  <link rel="stylesheet" href="../css/encounter.css" />
+</head>
+<body class="encounter-page">
+  <header class="enc-topbar">
+    <div class="enc-topbar-left">
+      <a href="index.html" class="enc-back-link">← Handbuch</a>
+      <span id="bestiary-status" class="enc-bestiary-status">Lade Bestiarium...</span>
+    </div>
+    <div class="enc-topbar-right">
+      <form id="encounter-form" class="enc-quick-form">
+        <input
+          type="text"
+          id="encounter-file-input"
+          class="enc-quick-input"
+          placeholder="z. B. encounter/ZA30-01.xml"
+          aria-label="Encounter-Dateipfad"
+        />
+        <button type="submit" class="enc-btn enc-btn-primary">Laden</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="encounter-root" class="enc-main">
+    <p>Initialisiere Encounter-Viewer...</p>
+  </main>
+
+  <script type="module">
+    import { loadBestiary } from '../js/bestiaryLoader.js';
+    import { loadAndRenderEncounter, escapeHtml } from '../js/encounterRenderer.js';
+
+    const rootEl = document.getElementById('encounter-root');
+    const statusEl = document.getElementById('bestiary-status');
+    const formEl = document.getElementById('encounter-form');
+    const inputEl = document.getElementById('encounter-file-input');
+
+    function resolveEncounterPath(rawParam) {
+      const trimmed = (rawParam || '').trim();
+      if (!trimmed) return '';
+      // Nur relative Pfade innerhalb der gleichen Origin zulassen
+      if (/^(https?:)?\/\//i.test(trimmed)) {
+        throw new Error('Externe URLs sind für Encounter-Dateien nicht zulässig.');
+      }
+      // Falls nur ein Dateiname ohne Pfad übergeben wurde (z. B. "ZA30-01.xml"), automatisch unter encounter/ suchen
+      return trimmed.includes('/') ? trimmed : `encounter/${trimmed}`;
+    }
+
+    async function init() {
+      let bestiaryIndex;
+      try {
+        bestiaryIndex = await loadBestiary();
+        const clusterNames = bestiaryIndex.clusters.map((c) => c.href).join(', ');
+        statusEl.textContent = `Bestiarium: ${bestiaryIndex.statblocks.size} Statblocks (${bestiaryIndex.clusters.length} Cluster: ${clusterNames})`;
+        if (bestiaryIndex.errors.length > 0) {
+          statusEl.classList.add('has-warnings');
+          statusEl.textContent += ` | Warnungen: ${bestiaryIndex.errors.length}`;
+        }
+      } catch (err) {
+        statusEl.textContent = 'Bestiarium-Fehler';
+        statusEl.classList.add('has-warnings');
+        rootEl.innerHTML = `<div class="enc-error-box"><h2>Bestiarium konnte nicht geladen werden</h2><p>${escapeHtml(err.message)}</p></div>`;
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const rawFile = params.get('file');
+
+      if (!rawFile) {
+        rootEl.innerHTML = `
+          <section class="enc-empty-state">
+            <h1>Encounter-Viewer (Tablet-Ansicht)</h1>
+            <p>Kein Encounter per URL-Parameter <code>?file=...</code> angegeben.</p>
+            <p>
+              <a href="?file=encounter/ZA30-01.xml" class="enc-btn enc-btn-primary" style="display:inline-block; text-decoration:none;">
+                Test-Encounter öffnen: ZA30-01 Reaktorraum
+              </a>
+            </p>
+            <p><small>Direktlink-Beispiel für Google Docs / Tablet: <code>de/encounter.html?file=encounter/ZA30-01.xml</code></small></p>
+          </section>
+        `;
+        return;
+      }
+
+      inputEl.value = rawFile;
+
+      try {
+        const resolvedPath = resolveEncounterPath(rawFile);
+        const encounter = await loadAndRenderEncounter(rootEl, resolvedPath, bestiaryIndex.statblocks);
+        document.title = `${encounter.title} – DnD4Tyria Encounter`;
+      } catch (err) {
+        rootEl.innerHTML = `
+          <div class="enc-error-box">
+            <h2>Encounter konnte nicht geladen werden</h2>
+            <p>${escapeHtml(err.message)}</p>
+            <p><a href="?file=encounter/ZA30-01.xml">Zum Test-Encounter ZA30-01.xml wechseln</a></p>
+          </div>
+        `;
+      }
+    }
+
+    formEl.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const val = inputEl.value.trim();
+      if (!val) return;
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('file', val);
+      window.location.href = nextUrl.toString();
+    });
+
+    init();
+  </script>
+</body>
+</html>

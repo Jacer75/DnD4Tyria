@@ -1,0 +1,86 @@
+/* Styles für modulare Komponenten (Imports) */
+
+/* --- Statblock Komponente (import-statblock.xsl) --- */
+.statblock-container {
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 1em; 
+    justify-content: space-evenly;
+}
+
+.statblock {
+    /* Basis-Container für den Statblock (Werte aus statblock.css können hier integriert werden) */
+    border: 2px solid var(--accent-color);
+    padding: 10px;
+    background-color: #fdfaf5;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.statblock-header {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.4em 0.8em;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.statblock-section {
+    margin-bottom: 0.5em;
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+/* --- Fraktions-spezifische Bausteine --- */
+.monster-overview {
+    margin-bottom: 2.5em;
+    width: 100%;
+}
+
+.monster-overview table {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.monster-entry-details {
+    margin-bottom: 1.5em;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.monster-entry-summary {
+    padding: 1em 1.2em;
+    background-color: rgba(77, 4, 34, 0.05);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.monster-entry-summary h3 {
+    display: inline;
+    margin: 0;
+}
+
+.monster-details-flex {
+    display: flex;
+    padding: 1.5em;
+    gap: 2em;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    background-color: white;
+}
+
+.monster-statblock-wrapper {
+    flex: 0 0 450px;
+    max-width: 100%;
+}
+
+.monster-description-wrapper {
+    flex: 1 1 300px;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 1.2em;
+}

@@ -3,43 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DnD4Tyria – Handbuch</title>
-  <link rel="stylesheet" type="text/css" href="../css/style.css" />
+  <title>DnD4Tyria - Handbuch</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+    <div id="app-container">
+        <!-- Die Sidebar -->
+        <nav id="sidebar-nav" class="sidebar">
+            <div class="nav-tree">
+                <div class="nav-item">
+                    <a href="#" class="nav-link" onclick="loadPage('home')">🏠 Home</a>
+                </div>
+            </div>
+        </nav>
 
-  <h1>DnD4Tyria</h1>
-  <p>
-    <strong>DnD4Tyria</strong> ist ein inoffizielles Fanprojekt, das die Welt von <em>Guild Wars 2</em> (Tyria) mit den Regeln von <em>Dungeons & Dragons 5e</em> verbindet. Es stellt angepasste Rassen, Klassen, Zauber, Gegenstände und erzählerische Werkzeuge bereit, um Abenteuer in Tyria am Spieltisch erlebbar zu machen.
-  </p>
+        <!-- Der Hauptinhalt, in den home.xml geladen wird -->
+        <main id="main-content">
+            <p>Lade Handbuch...</p>
+        </main>
+    </div>
 
-  <p class="todo">Dieses Projekt befindet sich im Aufbau. Viele Inhalte werden noch ergänzt.</p>
-
-  <h2>Klassen</h2>
-  <ul>
-    <li><a href="classes/index.html">Zur Klassenübersicht</a></li>
-  </ul>
-
-  <h2>Völker</h2>
-  <ul>
-    <li><a href="races/index.html">Zur Völkerübersicht</a></li>
-  </ul>
-
-  <h2>Lore & Spielhilfen</h2>
-  <ul>
-    <li class="todo">✎ Einführung in Tyria für D&D-Spieler</li>
-    <li class="todo">✎ NSC-Lexikon, Read-Aloud-Texte, Karten, Handouts</li>
-    <li class="todo">✎ Beispielabenteuer oder Einstiegsszenen</li>
-  </ul>
-
-  <h2>Aurora 5e Character Builder</h2>
-  <ul>
-    <li class="todo">✎ Geplant: ZIP-Paket mit XML-Dateien zur Nutzung im Aurora Builder</li>
-  </ul>
-
-  <p style="font-size: 0.9em; color: #666;">
-    Dies ist ein nicht-kommerzielles Fanprojekt basierend auf Guild Wars 2 (ArenaNet) und Dungeons & Dragons 5e (Wizards of the Coast). Alle Rechte an den Ursprungslizenzen verbleiben bei den jeweiligen Rechteinhabern.
-  </p>
-
+    <script src="../js/navigation.js"></script>
+    <script type="module" src="../js/xml-loader.js"></script>
 </body>
 </html>

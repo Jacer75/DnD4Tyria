@@ -4,9 +4,8 @@
   <!-- externe Zauberdaten -->
 
   <xsl:template match="statblock">
-    <!-- <xsl:param name="node">-->
       <xsl:variable name="spellData" select="document('../de/aurora/d4t-spells.xml')"/>
-        <div style="display: flex; flex-wrap: wrap; gap: 1em; justify-content: space-evenly;">
+        <div class="statblock-container">
           <!--<xsl:for-each select="$node">-->
             <div class="statblock">
               <div class="statblock-header">
@@ -44,35 +43,35 @@
               </div>
 
               <!-- Senses -->
-              <div class="statblock-saves statblock-section" style="text-align: left;">
+              <div class="statblock-saves statblock-section">
                 <div class="statblock-save">
                   <strong>Sinne</strong>: <xsl:value-of select="meta/senses"/>
                 </div>
               </div>
 
               <!-- Resistance -->
-              <div class="statblock-saves statblock-section" style="text-align: left;">
+              <div class="statblock-saves statblock-section">
                 <div class="statblock-save">
                   <strong>Resistent</strong>: <xsl:value-of select="meta/resistances"/>
                 </div>
               </div>
 
               <!-- Immunitäten gegen Schaden -->
-              <div class="statblock-saves statblock-section" style="text-align: left;">
+              <div class="statblock-saves statblock-section">
                 <div class="statblock-save">
                   <strong>Immun (Schaden)</strong>: <xsl:value-of select="meta/immunities"/>
                 </div>
               </div>
 
               <!-- Immunitäten gegen Zustände -->
-              <div class="statblock-saves statblock-section" style="text-align: left;">
+              <div class="statblock-saves statblock-section">
                 <div class="statblock-save">
                   <strong>Immun (Zustand)</strong>: <xsl:value-of select="meta/conditionImmunities"/>
                 </div>
               </div>
 
               <!-- Saves -->
-              <div class="statblock-saves statblock-section" style="text-align: left;">
+              <div class="statblock-saves statblock-section">
                 <div class="statblock-save">
                   <strong>Rettungswürfe</strong>: 
                   <xsl:for-each select="saves/save">
@@ -83,7 +82,7 @@
               </div>
 
               <!-- Skills -->
-              <div class="statblock-skills statblock-section" style="text-align: left;">
+              <div class="statblock-skills statblock-section">
                 <div class="statblock-skill">
                   <strong>Fertigkeiten</strong>: 
                   <xsl:for-each select="skills/skill">

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<site>
+    <page id="home" name="Home" type="landing" href="content/home.xml" showInMenu="true" />
+        <page id="rules" name="Regeländerungen" type="landing" href="content/rules.xml" showInMenu="true">
+            <page id="classes" name="Klassen" type="landing" href="content/classes.xml" showInMenu="true">
+                <page id="paladin" name="Wächter" type="class" href="aurora/classes/d4t-class-paladin.xml" showInMenu="false"/>
+                <page id="fighter" name="Krieger" type="class" href="aurora/classes/d4t-class-fighter.xml" showInMenu="false"/>
+            </page>
+            <page id="languages" name="Sprachen" type="page" href="compendium/de-compendium-languages.xml" showInMenu="true" />
+            <page id="familiars" name="Vertraute" type="familiar-list" href="aurora/d4t-companions.xml" showInMenu="true" />
+        </page>
+        <page id="world" name="Welt (Lore)" type="landing" href="content/world.xml" showInMenu="true">
+            <page id="factions" name="Fraktionen" type="landing" href="content/factions.xml" showInMenu="true">
+                <page id="faction_risen" name="Auferstandene" type="page" href="world/factions/faction_risen.xml" showInMenu="false"/>
+            </page>
+            <page id="cities" name="Städte" type="landing" href="content/cities.xml" showInMenu="true">
+                <page id="city_lionsarch" name="Löwenstein" type="page" href="world/cities/lionsarch.xml" showInMenu="false" />
+                <page id="city_divinitysreach" name="Götterfels" type="page" href="world/cities/divinitysreach.xml" showInMenu="false" />
+            </page>
+            <page id="regions" name="Regionen" type="landing" href="content/regions.xml" showInMenu="true">
+            </page>
+        </page>
+        <page id="campaign" name="Kampagnen" type="landing" href="content/campaign.xml" showInMenu="true" />
+</site>

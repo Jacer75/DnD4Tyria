@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<structure id="rules">
+    <title>Regelanpassungen für DnD4Tyria</title>
+    <description>
+        Auf dieser Seite finden sich die Details der Anpassungen, die Tyria in DnD lebendig machen.
+    </description>
+    <page name="Klassen" id="classes">
+        <description>Anpassungen an das D&amp;D 5E Regelwerk, um die Besonderheiten Tyrias und der Nebel abzubilden.</description>
+    </page>
+    <page name="Völker" id="races">
+        <description>Informationen über die Geographie, Völker und die Geschichte der Welt.</description>
+    </page>
+    <page name="Sprachen" id="languages">
+        <description>Überblick über die Sprachen, die in Tyria gesprochen werden und wurden.</description>
+    </page>
+    <!--<page name="Kampagnen" id="campaign" />-->
+</structure>

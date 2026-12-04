@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="../../../xslt/display-faction.xml"?>
+<faction id="ID_D4T_FACTION_RISEN">
+  <!-- Die Lore der Fraktion -->
+  <meta>
+    <title>Die Untoten Zhaitans</title>
+    <subtitle>Die Auferstandenen von Orr</subtitle>
+    <description>
+      Die Auferstandenen (Risen) sind die korrumpierten Überreste der Bewohner von Orr, die vom Altdrachen Zhaitan wiedererweckt wurden. Sie dienen als sein verlängerter Arm und zeichnen sich durch ihre schiere Masse und ihre Unverwüstlichkeit aus.
+    </description>
+  </meta>
+
+  <!-- HIER laden wir die benötigten Monster-Quellen -->
+  <sources>
+    <source href="../../bestiary/bestiary_risen.xml" type="primary_bestiary" />
+  </sources>
+
+  <!-- HIER listen wir die IDs auf, die tatsächlich angezeigt werden sollen -->
+  <faction_monsters>
+    <monster_ref id="ID_D4T_MONSTER_RISEN_ZOMBIE" role="Standardeinheit">
+      <note>Zombies bilden das Rückgrat der Armee Zhaitans. Sie sind langsam und einzeln kaum eine Gefahr, aber ihre schiere Masse und die Infektionsgefahr machen sie zu einem Albtraum für jede Stadtwache.</note>
+    </monster_ref>
+    <monster_ref id="ID_D4T_MONSTER_RISEN_MONSTROSITY" role="Elite">
+      <note>Diese zusammengeflickten Schrecken bestehen aus den Überresten mehrerer Kreaturen. In den Ruinen von Orr dienen sie oft als Wächter für strategisch wichtige Orte.</note>
+    </monster_ref>
+    <monster_ref id="ID_D4T_MONSTER_RISEN_ZOMBIEHORDE" role="Belagerungseinheit">
+      <note>Wenn sich hunderte Auferstandene zusammenschließen, entsteht eine unaufhaltsame Flut aus Fleisch. Eine Horde kann Befestigungen einreißen, gegen die normale Soldaten machtlos sind.</note>
+    </monster_ref>
+    <monster_ref id="ID_D4T_MONSTER_RISEN_WACHTGEIST" role="Spektraler Spion">
+      <note>Der Auferstandene Wachtgeist ist eine heimtückische Manifestation von Zhaitans unaufhaltsamer Nekromantie, die gezielt aus den arkanen Überresten physisch gebrochener Spione, Magier oder Grenzkundschafter erhoben wird. Im Gegensatz zur übrigen, verrottenden Armee des Alt-Drachen agiert dieser spektrale Poltergeist vollkommen unsichtbar und geräuschlos, was ihn zum perfekten Werkzeug für Spionage und psychologische Kriegsführung macht. Zhaitan setzt diese Wachtgeister primär ein, um strategische Knotenpunkte der Lebenden zu infiltrieren - wie die unübersichtliche Kanalisation unter dem Händlerforum in Löwenstein oder die Grenzregionen der Provinz Shaemoor -, um Truppenbewegungen auszuspähen oder durch telekinetischen Terror Paranoia zu säen. Ebenso dienen sie als unerbittliche, unsichtbare Wächter, die an geborgene orrianische Relikte gebunden sind; bricht beispielsweise die Abtei Durmand an ihrer Grabungsstätte im Westlichen Bezirk von Löwenstein ein solches Artefakt aus den Trümmern, erwacht der Geist, um die Forscher mittels eisiger Frostmagie und telekinetischer Stöße in die Tiefe zu reißen und den Fund für den Drachen zu sichern.</note>
+    </monster_ref>
+  </faction_monsters>
+</faction>

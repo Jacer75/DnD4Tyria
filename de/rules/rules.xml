@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/DnD4Tyria/xslt/display-overview.xsl"?>
+<rules>
+  <meta>
+    <title>DnD4Tyria Grundregeln</title>
+    <subtitle>Anpassungen des 5E-Regelwerks an die Welt von Guild Wars</subtitle>
+  </meta>
+  <description>
+    <p>Willkommen bei DnD4Tyria. Diese Seite beschreibt die grundlegenden mechanischen Änderungen, die wir vorgenommen haben, um das Spielgefühl von Tyria einzufangen.</p>
+  </description>
+  
+  <section title="Magie und die Nebel">
+    <p>In Tyria ist Magie keine externe Ressource, sondern eine natürliche Kraft. Zauberwirker nutzen die Energie der <strong>Nebel</strong>.</p>
+    <ul>
+      <li><strong>Magische Erschöpfung:</strong> Das Wirken von Zaubern über das Limit hinaus kann Stufen von Erschöpfung verursachen.</li>
+      <li><strong>Teleportation:</strong> Reisen über weite Distanzen erfordert meist die Nutzung von Asura-Portalen oder Wegmarken.</li>
+    </ul>
+  </section>
+
+  <section title="Ausrüstung und Handwerk">
+    <p>Materialien wie Mithril und Leder aus Tyria haben spezifische Eigenschaften, die über das Standard-Handbuch hinausgehen.</p>
+  </section>
+</rules>

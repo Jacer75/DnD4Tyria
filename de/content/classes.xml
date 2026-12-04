@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<structure id="rules">
+    <title>Klassen für DnD4Tyria</title>
+    <description>
+        Die DnD-Klassen benötigen inhaltlich nur wenig Anpassungen, um in DnD4Tyria dargestellt zu werden. Allerdings haben die hier dargestellten Klassen etwas mehr tyrianisches Flair, damit man sich als Spieler schnell wiederfindet.
+    </description>
+    <page name="Wächter" id="paladin">
+        <description>Der Wächter, basierend auf dem Paladin, ist ein Kämpfer mit magischen Fähigkeiten, die ihn vom seinem Glauben verliehen werden. Bei den Menschen ist es der Glaube an die Sechs, bei den Norn der Glaube an die Geister der Natur - Glauben ist die Quelle seiner Kraft.</description>
+    </page>
+    <page name="Krieger" id="fighter">
+        <description>Ein Krieger, basierend auf dem DnD-Fighter, ist ein Meister aller Waffen, und ein starker Kämpfer.</description>
+    </page>
+</structure>
