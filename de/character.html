@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DnD4Tyria – Charakteranzeige</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/character.css" />
+</head>
+<body class="character-page">
+  <header class="char-topbar">
+    <div class="char-topbar-left">
+      <a href="index.html" class="char-back-link">← Handbuch</a>
+      <span id="aurora-status" class="char-catalog-status">Lade Aurora-Katalog...</span>
+    </div>
+    <div class="char-topbar-right">
+      <input type="file" id="char-file-input" accept=".dnd5e,.xml" multiple style="display:none;" />
+      <button type="button" id="char-upload-btn" class="char-btn char-btn-primary">
+        + .dnd5e-Datei laden
+      </button>
+    </div>
+  </header>
+
+  <div id="char-session-bar" class="char-session-bar hidden" aria-label="Geladene Charaktere"></div>
+
+  <main id="character-root" class="char-main">
+    <p>Initialisiere Charakteranzeige...</p>
+  </main>
+
+  <script type="module">
+    import { loadAuroraCatalog } from '../js/auroraLoader.js';
+    import { parseDnd5eCharacter } from '../js/characterParser.js';
+    import { renderCharacterSheet, escapeHtml } from '../js/characterRenderer.js';
+
+    const rootEl = document.getElementById('character-root');
+    const statusEl = document.getElementById('aurora-status');
+    const sessionBarEl = document.getElementById('char-session-bar');
+    const fileInputEl = document.getElementById('char-file-input');
+    const uploadBtnEl = document.getElementById('char-upload-btn');
+
+    let auroraCatalog = null;
+    const loadedCharacters = []; // { id, fileName, character }
+    const sessionStates = new Map();
+    let activeSessionId = null;
+    let nextSessionCounter = 1;
+
+    function renderSessionBar() {
+      if (loadedCharacters.length === 0) {
+        sessionBarEl.classList.add('hidden');
+        sessionBarEl.innerHTML = '';
+        return;
+      }
+
+      sessionBarEl.classList.remove('hidden');
+      sessionBarEl.innerHTML = loadedCharacters
+        .map((entry) => {
+          const isActive = entry.id === activeSessionId;
+          const m = entry.character.meta;
+          return `
+            <div class="char-session-tab ${isActive ? 'active' : ''}" data-session-id="${escapeHtml(entry.id)}">
+              <span>${escapeHtml(m.name)} <small>(St. ${m.level})</small></span>
+              <button type="button" class="char-session-close" data-close-session="${escapeHtml(entry.id)}" aria-label="Charakter schließen">×</button>
+            </div>
+          `;
+        })
+        .join('');
+
+      sessionBarEl.querySelectorAll('[data-session-id]').forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          if (e.target.closest('[data-close-session]')) return;
+          activeSessionId = tab.dataset.sessionId;
+          renderCurrentView();
+        });
+      });
+
+      sessionBarEl.querySelectorAll('[data-close-session]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idToRemove = btn.dataset.closeSession;
+          const idx = loadedCharacters.findIndex((c) => c.id === idToRemove);
+          if (idx !== -1) {
+            loadedCharacters.splice(idx, 1);
+            sessionStates.delete(idToRemove);
+            if (activeSessionId === idToRemove) {
+              activeSessionId = loadedCharacters[0]?.id || null;
+            }
+            renderCurrentView();
+          }
+        });
+      });
+    }
+
+    function bindDropHandlers(dropEl) {
+      if (!dropEl) return;
+      dropEl.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropEl.classList.add('is-dragover');
+      });
+      dropEl.addEventListener('dragleave', () => {
+        dropEl.classList.remove('is-dragover');
+      });
+      dropEl.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropEl.classList.remove('is-dragover');
+        handleFiles(e.dataTransfer.files);
+      });
+    }
+
+    function renderEmptyState(errorMsg = '') {
+      rootEl.innerHTML = `
+        ${errorMsg ? `<div class="char-error-box" style="margin-bottom:1rem;"><strong>Fehler beim Laden:</strong> ${escapeHtml(errorMsg)}</div>` : ''}
+        <section id="char-dropzone" class="char-dropzone">
+          <div class="char-dropzone-icon">🛡️</div>
+          <h1>DnD4Tyria Charakteranzeige</h1>
+          <p>Ziehe eine oder mehrere <strong>.dnd5e</strong>-Dateien hierher oder klicke zum Auswählen.</p>
+          <p><small>Alle Daten werden ausschließlich lokal im Browser verarbeitet und automatisch mit dem DnD4Tyria-Katalog (Items, Zauber, Völker, Klassen, Talente) verknüpft.</small></p>
+          <button type="button" id="char-empty-pick-btn" class="char-btn char-btn-primary" style="margin-top:0.75rem;">
+            .dnd5e-Datei auswählen
+          </button>
+        </section>
+      `;
+
+      const dropzone = document.getElementById('char-dropzone');
+      bindDropHandlers(dropzone);
+      dropzone?.addEventListener('click', (e) => {
+        if (e.target.id === 'char-empty-pick-btn' || e.currentTarget === dropzone) {
+          fileInputEl.click();
+        }
+      });
+    }
+
+    function renderCurrentView(errorMsg = '') {
+      renderSessionBar();
+      const activeEntry = loadedCharacters.find((c) => c.id === activeSessionId);
+      if (!activeEntry) {
+        document.title = 'DnD4Tyria – Charakteranzeige';
+        renderEmptyState(errorMsg);
+        return;
+      }
+
+      document.title = `${activeEntry.character.meta.name} – DnD4Tyria Charakter`;
+      rootEl.innerHTML = `
+        ${errorMsg ? `<div class="char-error-box" style="margin-bottom:0.85rem;">${escapeHtml(errorMsg)}</div>` : ''}
+        <div id="char-drop-hint" class="char-drop-hint-bar">
+          <span>Aktive Datei: <strong>${escapeHtml(activeEntry.fileName)}</strong> (Tipp: Weitere .dnd5e-Dateien einfach hier ablegen)</span>
+        </div>
+        <div id="char-sheet-container"></div>
+      `;
+
+      bindDropHandlers(document.getElementById('char-drop-hint'));
+      const sheetContainer = document.getElementById('char-sheet-container');
+      renderCharacterSheet(sheetContainer, activeEntry.character, sessionStates, activeEntry.id);
+    }
+
+    async function handleFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      if (!auroraCatalog) {
+        auroraCatalog = await loadAuroraCatalog();
+      }
+
+      const errors = [];
+      for (const file of Array.from(fileList)) {
+        if (!file.name.toLowerCase().endsWith('.dnd5e') && !file.name.toLowerCase().endsWith('.xml')) {
+          errors.push(`"${file.name}" ist keine .dnd5e- oder .xml-Datei.`);
+          continue;
+        }
+        try {
+          const text = await file.text();
+          const character = parseDnd5eCharacter(text, file.name, auroraCatalog);
+          const sessionId = `char-${nextSessionCounter++}`;
+          loadedCharacters.push({ id: sessionId, fileName: file.name, character });
+          activeSessionId = sessionId;
+        } catch (err) {
+          console.error('[CharacterViewer]', err);
+          errors.push(`${file.name}: ${err.message}`);
+        }
+      }
+
+      fileInputEl.value = '';
+      renderCurrentView(errors.join(' | '));
+    }
+
+    uploadBtnEl.addEventListener('click', () => fileInputEl.click());
+    fileInputEl.addEventListener('change', (e) => handleFiles(e.target.files));
+
+    // Globales Drag & Drop über die gesamte Seite
+    document.body.addEventListener('dragover', (e) => e.preventDefault());
+    document.body.addEventListener('drop', (e) => {
+      if (e.target.closest('#char-dropzone') || e.target.closest('#char-drop-hint')) return;
+      e.preventDefault();
+      handleFiles(e.dataTransfer.files);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelector('.char-modal-backdrop')?.classList.add('hidden');
+      }
+    });
+
+    async function init() {
+      try {
+        auroraCatalog = await loadAuroraCatalog();
+        statusEl.textContent = `Aurora-Katalog: ${auroraCatalog.items.size} Items · ${auroraCatalog.spells.size} Zauber · ${auroraCatalog.elements.size} Elemente`;
+        if (auroraCatalog.warnings.length > 0) {
+          statusEl.classList.add('has-warnings');
+          statusEl.textContent += ` (${auroraCatalog.warnings.length} Hinweise)`;
+          statusEl.title = auroraCatalog.warnings.join('\n');
+        }
+        renderCurrentView();
+      } catch (err) {
+        statusEl.textContent = 'Katalog-Fehler';
+        statusEl.classList.add('has-warnings');
+        rootEl.innerHTML = `<div class="char-error-box"><h2>Aurora-Katalog konnte nicht geladen werden</h2><p>${escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

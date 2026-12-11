@@ -1,0 +1,361 @@
+Säurespritzer (Acid Splash); ID_D4T_SPELL_ACID_SPLASH
+Beistand (Aid); ID_D4T_SPELL_AID
+Alarm (Alarm); ID_D4T_SPELL_ALARM
+Gestalt verändern (Alter Self); ID_D4T_SPELL_ALTER_SELF
+Tierfreundschaft (Animal Friendship); ID_D4T_SPELL_ANIMAL_FRIENDSHIP
+Tierbote (Animal Messenger); ID_D4T_SPELL_ANIMAL_MESSENGER
+Tierform (Animal Shapes); ID_D4T_SPELL_ANIMAL_SHAPES
+Tote beleben (Animate Dead); ID_D4T_SPELL_ANIMATE_DEAD
+Gegenstände beleben (Animate Objects); ID_D4T_SPELL_ANIMATE_OBJECTS
+Schutzhülle gegen Lebendes (Antilife Shell); ID_D4T_SPELL_ANTILIFE_SHELL
+Antimagisches Feld (Antimagic Field); ID_D4T_SPELL_ANTIMAGIC_FIELD
+Antipathie/Sympathie (Antipathy/Sympathy); ID_D4T_SPELL_ANTIPATHY_SYMPATHY
+Arkanes Auge (Arcane Eye); ID_D4T_SPELL_ARCANE_EYE
+Arkanes Tor (Arcane Gate); ID_D4T_SPELL_ARCANE_GATE
+Arkanes Schloss (Arcane Lock); ID_D4T_SPELL_ARCANE_LOCK
+Rüstung von Agathys (Armor of Agathys); ID_D4T_SPELL_ARMOR_OF_AGATHYS
+Arme von Hadar (Arms of Hadar); ID_D4T_SPELL_ARMS_OF_HADAR
+Nebelprojektion (Astral Projection); ID_D4T_SPELL_ASTRAL_PROJECTION
+Vorahnung (Augury); ID_D4T_SPELL_AUGURY
+Aura des Lebens (Aura of Life); ID_D4T_SPELL_AURA_OF_LIFE
+Aura der Reinheit (Aura of Purity); ID_D4T_SPELL_AURA_OF_PURITY
+Aura der Gesundheit (Aura of Vitality); ID_D4T_SPELL_AURA_OF_VITALITY
+Erwecken (Awaken); ID_D4T_SPELL_AWAKEN
+Verderben (Bane); ID_D4T_SPELL_BANE
+Verbannendes Niederstrecken (Banishing Smite); ID_D4T_SPELL_BANISHING_SMITE
+Verbannung (Banishment); ID_D4T_SPELL_BANISHMENT
+Rindenhaut (Barkskin); ID_D4T_SPELL_BARKSKIN
+Leuchtfeuer der Hoffnung (Beacon of Hope); ID_D4T_SPELL_BEACON_OF_HOPE
+Tiersinn (Beast Sense); ID_D4T_SPELL_BEAST_SENSE
+Fluch (Bestow Curse); ID_D4T_SPELL_BESTOW_CURSE
+Bigbys Hand; ID_D4T_SPELL_BIGBYS_HAND
+Klingenbarriere (Blade Barrier); ID_D4T_SPELL_BLADE_BARRIER
+Klingenbann (Blade Ward); ID_D4T_SPELL_BLADE_WARD
+Segnen (Bless); ID_D4T_SPELL_BLESS
+Dürre (Blight); ID_D4T_SPELL_BLIGHT
+Blendendes Niederstrecken (Blinding Smite); ID_D4T_SPELL_BLINDING_SMITE
+Blindheit/Taubheit (Blindness/Deafness); ID_D4T_SPELL_BLINDNESS_DEAFNESS
+Flimmern (Blink); ID_D4T_SPELL_BLINK
+Verschwimmen (Blur); ID_D4T_SPELL_BLUR
+Brandmarkendes Niederstrecken (Branding Smite); ID_D4T_SPELL_BRANDING_SMITE
+Brennende Hände (Burning Hands); ID_D4T_SPELL_BURNING_HANDS
+Blitze herbeirufen (Call Lightning); ID_D4T_SPELL_CALL_LIGHTNING
+Gefühle besänftigen (Calm Emotions); ID_D4T_SPELL_CALM_EMOTIONS
+Kugelblitz (Chain Lightning); ID_D4T_SPELL_CHAIN_LIGHTNING
+Person bezaubern (Charm Person); ID_D4T_SPELL_CHARM_PERSON
+Kalte Hand (Chill Touch); ID_D4T_SPELL_CHILL_TOUCH
+Chromatische Kugel (Chromatic Orb); ID_D4T_SPELL_CHROMATIC_ORB
+Todeskreis (Circle of Death); ID_D4T_SPELL_CIRCLE_OF_DEATH
+Kreis der Macht (Circle of Power); ID_D4T_SPELL_CIRCLE_OF_POWER
+Hellsehen (Clairvoyance); ID_D4T_SPELL_CLAIRVOYANCE
+Klon (Clone); ID_D4T_SPELL_CLONE
+Dolchwolke (Cloud of Daggers); ID_D4T_SPELL_CLOUD_OF_DAGGERS
+Todeswolke (Cloudkill); ID_D4T_SPELL_CLOUDKILL
+Sprühende Farben (Color Spray); ID_D4T_SPELL_COLOR_SPRAY
+Befehl (Command); ID_D4T_SPELL_COMMAND
+Heiliges Gespräch (Commune); ID_D4T_SPELL_COMMUNE
+Einswerden mit der Natur (Commune with Nature); ID_D4T_SPELL_COMMUNE_WITH_NATURE
+Erzwungenes Duell (Compelled Duel); ID_D4T_SPELL_COMPELLED_DUEL
+Sprachen verstehen (Comprehend Languages); ID_D4T_SPELL_COMPREHEND_LANGUAGES
+Zwang (Compulsion); ID_D4T_SPELL_COMPULSION
+Kältekegel (Cone of Cold); ID_D4T_SPELL_CONE_OF_COLD
+Verwirrung (Confusion); ID_D4T_SPELL_CONFUSION
+Tiere beschwören (Conjure Animals); ID_D4T_SPELL_CONJURE_ANIMALS
+Schusshagel beschwören (Conjure Barrage); ID_D4T_SPELL_CONJURE_BARRAGE
+Celestische Wesen beschwören (Conjure Celestial); ID_D4T_SPELL_CONJURE_CELESTIAL
+Elementar beschwören (Conjure Elemental); ID_D4T_SPELL_CONJURE_ELEMENTAL
+Feenwesen beschwören (Conjure Fey); ID_D4T_SPELL_CONJURE_FEY
+Schwache Elementare beschwören (Conjure Minor Elementals); ID_D4T_SPELL_CONJURE_MINOR_ELEMENTALS
+Pfeilsalve beschwören (Conjure Volley); ID_D4T_SPELL_CONJURE_VOLLEY
+Wesen des Waldes beschwören (Conjure Woodland Beings); ID_D4T_SPELL_CONJURE_WOODLAND_BEINGS
+Kontakt zu anderen Ebenen (Contact Other Plane); ID_D4T_SPELL_CONTACT_OTHER_PLANE
+Ansteckung (Contagion); ID_D4T_SPELL_CONTAGION
+Notfall (Contingency); ID_D4T_SPELL_CONTINGENCY
+Dauerhafte Flamme (Continual Flame); ID_D4T_SPELL_CONTINUAL_FLAME
+Wasser kontrollieren (Control Water); ID_D4T_SPELL_CONTROL_WATER
+Wetterkontrolle (Control Weather); ID_D4T_SPELL_CONTROL_WEATHER
+Pfeilspalier (Cordon of Arrows); ID_D4T_SPELL_CORDON_OF_ARROWS
+Gegenzauber (Counterspell); ID_D4T_SPELL_COUNTERSPELL
+Nahrung und Wasser erschaffen (Create Food and Water); ID_D4T_SPELL_CREATE_FOOD_AND_WATER
+Wasser erschaffen oder zerstören (Create or Destroy Water); ID_D4T_SPELL_CREATE_OR_DESTROY_WATER
+Untote erschaffen (Create Undead); ID_D4T_SPELL_CREATE_UNDEAD
+Erschaffung (Creation); ID_D4T_SPELL_CREATION
+Krone des Wahnsinns (Crown of Madness); ID_D4T_SPELL_CROWN_OF_MADNESS
+Kreuzfahrermantel (Crusader’s Mantle); ID_D4T_SPELL_CRUSADERS_MANTLE
+Wunden heilen (Cure Wounds); ID_D4T_SPELL_CURE_WOUNDS
+Tanzende Lichter (Dancing Lights); ID_D4T_SPELL_DANCING_LIGHTS
+Dunkelheit (Darkness); ID_D4T_SPELL_DARKNESS
+Dunkelsicht (Darkvision); ID_D4T_SPELL_DARKVISION
+Tageslicht (Daylight); ID_D4T_SPELL_DAYLIGHT
+Todesschutz (Death Ward); ID_D4T_SPELL_DEATH_WARD
+Spätzündender Feuerball (Delayed Blast Fireball); ID_D4T_SPELL_DELAYED_BLAST_FIREBALL
+Halbebene (Demiplane); ID_D4T_SPELL_DEMIPLANE
+Zerstörerische Woge (Destructive Wave); ID_D4T_SPELL_DESTRUCTIVE_WAVE
+Gutes und Böses entdecken (Detect Evil and Good); ID_D4T_SPELL_DETECT_EVIL_AND_GOOD
+Magie entdecken (Detect Magic); ID_D4T_SPELL_DETECT_MAGIC
+Gift und Krankheit entdecken (Detect Poison and Disease); ID_D4T_SPELL_DETECT_POISON_AND_DISEASE
+Gedanken wahrnehmen (Detect Thoughts); ID_D4T_SPELL_DETECT_THOUGHTS
+Dimensionstür (Dimension Door); ID_D4T_SPELL_DIMENSION_DOOR
+Selbstverkleidung (Disguise Self); ID_D4T_SPELL_DISGUISE_SELF
+Auflösung (Disintegrate); ID_D4T_SPELL_DISINTEGRATE
+Gutes und Böses bannen (Dispel Evil and Good); ID_D4T_SPELL_DISPEL_EVIL_AND_GOOD
+Magie bannen (Dispel Magic); ID_D4T_SPELL_DISPEL_MAGIC
+Dissonantes Flüstern (Dissonant Whispers); ID_D4T_SPELL_DISSONANT_WHISPERS
+Weissagung (Divination); ID_D4T_SPELL_DIVINATION
+Göttliche Gunst (Divine Favor); ID_D4T_SPELL_DIVINE_FAVOR
+Göttliches Wort (Divine Word); ID_D4T_SPELL_DIVINE_WORD
+Tier beherrschen (Dominate Beast); ID_D4T_SPELL_DOMINATE_BEAST
+Monster beherrschen (Dominate Monster); ID_D4T_SPELL_DOMINATE_MONSTER
+Person beherrschen (Dominate Person); ID_D4T_SPELL_DOMINATE_PERSON
+Drawmijs sofortige Herbeizauberung (Drawmij’s Instant Summons); ID_D4T_SPELL_DRAWMIJS_INSTANT_SUMMONS
+Traum (Dream); ID_D4T_SPELL_DREAM
+Druidenkunst (Druidcraft); ID_D4T_SPELL_DRUIDCRAFT
+Erdbeben (Earthquake); ID_D4T_SPELL_EARTHQUAKE
+Schauriger Strahl (Eldritch Blast); ID_D4T_SPELL_ELDRITCH_BLAST
+Elementare Waffe (Elemental Weapon); ID_D4T_SPELL_ELEMENTAL_WEAPON
+Attribut verbessern (Enhance Ability); ID_D4T_SPELL_ENHANCE_ABILITY
+Vergrößern/Verkleinern (Enlarge/Reduce); ID_D4T_SPELL_ENLARGE_REDUCE
+Fesselnder Schlag (Ensnaring Strike); ID_D4T_SPELL_ENSNARING_STRIKE
+Verstricken (Entangle); ID_D4T_SPELL_ENTANGLE
+Fesseln (Enthrall); ID_D4T_SPELL_ENTHRALL
+Ätherische Gestalten (Etherealness); ID_D4T_SPELL_ETHEREALNESS
+Evards Schwarze Tentakel (Evard’s Black Tentacles); ID_D4T_SPELL_EVARDS_BLACK_TENTACLES
+Rascher Rückzug (Expeditious Retreat); ID_D4T_SPELL_EXPEDITIOUS_RETREAT
+Böser Blick (Eyebite); ID_D4T_SPELL_EYEBITE
+Verarbeitung (Fabricate); ID_D4T_SPELL_FABRICATE
+Feenfeuer (Faerie Fire); ID_D4T_SPELL_FAERIE_FIRE
+Falsches Leben (False Life); ID_D4T_SPELL_FALSE_LIFE
+Furcht (Fear); ID_D4T_SPELL_FEAR
+Federfall (Feather Fall); ID_D4T_SPELL_FEATHER_FALL
+Schwachsinn (Feeblemind); ID_D4T_SPELL_FEEBLEMIND
+Totstellen (Feign Death); ID_D4T_SPELL_FEIGN_DEATH
+Vertrauten finden (Find Familiar); ID_D4T_SPELL_FIND_FAMILIAR
+Reittier finden (Find Steed); ID_D4T_SPELL_FIND_STEED
+Weg finden (Find the Path); ID_D4T_SPELL_FIND_THE_PATH
+Fallen finden (Find Traps); ID_D4T_SPELL_FIND_TRAPS
+Finger des Todes (Finger of Death); ID_D4T_SPELL_FINGER_OF_DEATH
+Feuerpfeil (Fire Bolt); ID_D4T_SPELL_FIRE_BOLT
+Feuerschild (Fire Shield); ID_D4T_SPELL_FIRE_SHIELD
+Feuersturm (Fire Storm); ID_D4T_SPELL_FIRE_STORM
+Feuerball (Fireball); ID_D4T_SPELL_FIREBALL
+Flammenklinge (Flame Blade); ID_D4T_SPELL_FLAME_BLADE
+Flammenschlag (Flame Strike); ID_D4T_SPELL_FLAME_STRIKE
+Flammenkugel (Flaming Sphere); ID_D4T_SPELL_FLAMING_SPHERE
+Fleisch zu Stein (Flesh to Stone); ID_D4T_SPELL_FLESH_TO_STONE
+Fliegen (Fly); ID_D4T_SPELL_FLY
+Nebelwolke (Fog Cloud); ID_D4T_SPELL_FOG_CLOUD
+Zutritt verwehren (Forbiddance); ID_D4T_SPELL_FORBIDDANCE
+Energiekäfig (Forcecage); ID_D4T_SPELL_FORCECAGE
+Voraussicht (Foresight); ID_D4T_SPELL_FORESIGHT
+Bewegungsfreiheit (Freedom of Movement); ID_D4T_SPELL_FREEDOM_OF_MOVEMENT
+Freundschaft (Friends); ID_D4T_SPELL_FRIENDS
+Gasförmige Gestalt (Gaseous Form); ID_D4T_SPELL_GASEOUS_FORM
+Tor (Gate); ID_D4T_SPELL_GATE
+Geas (Geas); ID_D4T_SPELL_GEAS
+Sanfte Ruhe (Gentle Repose); ID_D4T_SPELL_GENTLE_REPOSE
+Rieseninsekt (Giant Insect); ID_D4T_SPELL_GIANT_INSECT
+Redegewandheit (Glibness); ID_D4T_SPELL_GLIBNESS
+Kugel der Unverwundbarkeit (Globe of Invulnerability); ID_D4T_SPELL_GLOBE_OF_INVULNERABILITY
+Glyphe des Schutzes (Glyph of Warding); ID_D4T_SPELL_GLYPH_OF_WARDING
+Gute Beeren (Goodberry); ID_D4T_SPELL_GOODBERRY
+Schlingranke (Grasping Vine); ID_D4T_SPELL_GRASPING_VINE
+Schmieren (Grease); ID_D4T_SPELL_GREASE
+Mächtige Unsichtbarkeit (Greater Invisibility); ID_D4T_SPELL_GREATER_INVISIBILITY
+Vollständige Genesung (Greater Restoration); ID_D4T_SPELL_GREATER_RESTORATION
+Hüter des Glaubens (Guardian of Faith); ID_D4T_SPELL_GUARDIAN_OF_FAITH
+Wächter und Hüter (Guards and Wards); ID_D4T_SPELL_GUARDS_AND_WARDS
+Göttliche Führung (Guidance); ID_D4T_SPELL_GUIDANCE
+Lenkendes Geschoss (Guiding Bolt); ID_D4T_SPELL_GUIDING_BOLT
+Windstoß (Gust of Wind); ID_D4T_SPELL_GUST_OF_WIND
+Dornenhagel (Hail of Thorns); ID_D4T_SPELL_HAIL_OF_THORNS
+Weihen (Hallow); ID_D4T_SPELL_HALLOW
+Scheingelände (Hallucinatory Terrain); ID_D4T_SPELL_HALLUCINATORY_TERRAIN
+Leid (Harm); ID_D4T_SPELL_HARM
+Hast (Haste); ID_D4T_SPELL_HASTE
+Heilung (Heal); ID_D4T_SPELL_HEAL
+Heilendes Wort (Healing Word); ID_D4T_SPELL_HEALING_WORD
+Metall erhitzen (Heat Metal); ID_D4T_SPELL_HEAT_METAL
+Höllischer Tadel (Hellish Rebuke); ID_D4T_SPELL_HELLISH_REBUKE
+Heldenmahl (Heroes’ Feast); ID_D4T_SPELL_HEROES_FEAST
+Heldenmut (Heroism); ID_D4T_SPELL_HEROISM
+Verwünschen (Hex); ID_D4T_SPELL_HEX
+Monster festhalten (Hold Monster); ID_D4T_SPELL_HOLD_MONSTER
+Person festhalten (Hold Person); ID_D4T_SPELL_HOLD_PERSON
+Heilige Aura (Holy Aura); ID_D4T_SPELL_HOLY_AURA
+Hunger von Hadar (Hunger of Hadar); ID_D4T_SPELL_HUNGER_OF_HADAR
+Zeichen des Jägers (Hunter’s Mark); ID_D4T_SPELL_HUNTERS_MARK
+Hypnotisches Muster (Hypnotic Pattern); ID_D4T_SPELL_HYPNOTIC_PATTERN
+Eissturm (Ice Storm); ID_D4T_SPELL_ICE_STORM
+Identifizieren (Identify); ID_D4T_SPELL_IDENTIFY
+Illusionsschrift (Illusory Script); ID_D4T_SPELL_ILLUSORY_SCRIPT
+Einkerkerung (Imprisonment); ID_D4T_SPELL_IMPRISONMENT
+Flammende Wolke (Incendiary Cloud); ID_D4T_SPELL_INCENDIARY_CLOUD
+Wunden verursachen (Inflict Wounds); ID_D4T_SPELL_INFLICT_WOUNDS
+Insektenplage (Insect Plague); ID_D4T_SPELL_INSECT_PLAGUE
+Unsichtbarkeit (Invisibility); ID_D4T_SPELL_INVISIBILITY
+Springen (Jump); ID_D4T_SPELL_JUMP
+Klopfen (Knock); ID_D4T_SPELL_KNOCK
+Sagenkunde (Legend Lore); ID_D4T_SPELL_LEGEND_LORE
+Leomunds geheime Truhe (Leomund’s Secret Chest); ID_D4T_SPELL_LEOMUNDS_SECRET_CHEST
+Leomunds winzige Hütte (Leomund’s Tiny Hut); ID_D4T_SPELL_LEOMUNDS_TINY_HUT
+Schwache Genesung (Lesser Restoration); ID_D4T_SPELL_LESSER_RESTORATION
+Schweben (Levitate); ID_D4T_SPELL_LEVITATE
+Licht (Light); ID_D4T_SPELL_LIGHT
+Blitzpfeil (Lightning Arrow); ID_D4T_SPELL_LIGHTNING_ARROW
+Blitz (Lightning Bolt); ID_D4T_SPELL_LIGHTNING_BOLT
+Tier oder Pflanze aufspüren (Locate Animals or Plants); ID_D4T_SPELL_LOCATE_ANIMALS_OR_PLANTS
+Kreatur aufspüren (Locate Creature); ID_D4T_SPELL_LOCATE_CREATURE
+Gegenstand aufspüren (Locate Object); ID_D4T_SPELL_LOCATE_OBJECT
+Lange Schritte (Longstrider); ID_D4T_SPELL_LONGSTRIDER
+Magierrüstung (Mage Armor); ID_D4T_SPELL_MAGE_ARMOR
+Magierhand (Mage Hand); ID_D4T_SPELL_MAGE_HAND
+Schutzkreis (Magic Circle); ID_D4T_SPELL_MAGIC_CIRCLE
+Magisches Gefäß (Magic Jar); ID_D4T_SPELL_MAGIC_JAR
+Magisches Geschoss (Magic Missile); ID_D4T_SPELL_MAGIC_MISSILE
+Magischer Mund (Magic Mouth); ID_D4T_SPELL_MAGIC_MOUTH
+Magische Waffe (Magic Weapon); ID_D4T_SPELL_MAGIC_WEAPON
+Mächtiges Trugbild (Major Image); ID_D4T_SPELL_MAJOR_IMAGE
+Massen-Wunden Heilen (Mass Cure Wounds); ID_D4T_SPELL_MASS_CURE_WOUNDS
+Massen-Heilung (Mass Heal); ID_D4T_SPELL_MASS_HEAL
+Massen-Heilendes Wort (Mass Healing Word); ID_D4T_SPELL_MASS_HEALING_WORD
+Massen-Einflüsterung (Mass Suggestion); ID_D4T_SPELL_MASS_SUGGESTION
+Irrgarten (Maze); ID_D4T_SPELL_MAZE
+Mit Stein verschmelzen (Meld into Stone); ID_D4T_SPELL_MELD_INTO_STONE
+Melfs Säurepfeil (Melf’s Acid Arrow); ID_D4T_SPELL_MELFS_ACID_ARROW
+Ausbessern (Mending); ID_D4T_SPELL_MENDING
+Botschaft (Message); ID_D4T_SPELL_MESSAGE
+Meteoritenschwarm (Meteor Swarm); ID_D4T_SPELL_METEOR_SWARM
+Gedankenleere (Mind Blank); ID_D4T_SPELL_MIND_BLANK
+Einfache Illusion (Minor Illusion); ID_D4T_SPELL_MINOR_ILLUSION
+Arkane Spiegelung (Mirage Arcane); ID_D4T_SPELL_MIRAGE_ARCANE
+Spiegelbilder (Mirror Image); ID_D4T_SPELL_MIRROR_IMAGE
+Ablenkung (Mislead); ID_D4T_SPELL_MISLEAD
+Nebelschritt (Misty Step); ID_D4T_SPELL_MISTY_STEP
+Erinnerung verändern (Modify Memory); ID_D4T_SPELL_MODIFY_MEMORY
+Mondstrahl (Moonbeam); ID_D4T_SPELL_MOONBEAM
+Mordenkainens treuer Hund (Mordenkainen’s Faithful Hound); ID_D4T_SPELL_MORDENKAINENS_FAITHFUL_HOUND
+Mordenkainens Herrliches Herrenhaus (Mordenkainen’s Magnificent Mansion); ID_D4T_SPELL_MORDENKAINENS_MAGNIFICENT_MANSION
+Mordenkainens privates Heiligtum (Mordenkainen’s Private Sanctum); ID_D4T_SPELL_MORDENKAINENS_PRIVATE_SANCTUM
+Mordenkainens Schwert (Mordenkainen’s Sword); ID_D4T_SPELL_MORDENKAINENS_SWORD
+Erde bewegen (Move Earth); ID_D4T_SPELL_MOVE_EARTH
+Unauffindbarkeit (Nondetection); ID_D4T_SPELL_NONDETECTION
+Nystuls magische Aura (Nystul’s Magic Aura); ID_D4T_SPELL_NYSTULS_MAGIC_AURA
+Otilukes Frostsphäre (Otiluke’s Freezing Sphere); ID_D4T_SPELL_OTILUKES_FREEZING_SPHERE
+Otilukes Unverwüstliche Sphäre (Otiluke’s Resilient Sphere); ID_D4T_SPELL_OTILUKES_RESILIENT_SPHERE
+Ottos unwiderstehlicher Tanz (Otto’s Irresistible Dance); ID_D4T_SPELL_OTTOS_IRRESISTIBLE_DANCE
+Spurloses Gehen (Pass without Trace); ID_D4T_SPELL_PASS_WITHOUT_TRACE
+Wände passieren (Passwall); ID_D4T_SPELL_PASSWALL
+Macht der Vorstellungskraft (Phantasmal Force); ID_D4T_SPELL_PHANTASMAL_FORCE
+Tödliches Phantom (Phantasmal Killer); ID_D4T_SPELL_PHANTASMAL_KILLER
+Geisterross (Phantom Steed); ID_D4T_SPELL_PHANTOM_STEED
+Verbündeter aus den Ebenen (Planar Ally); ID_D4T_SPELL_PLANAR_ALLY
+Bindung der Ebenen (Planar Binding); ID_D4T_SPELL_PLANAR_BINDING
+Ebenenwechsel (Plane Shift); ID_D4T_SPELL_PLANE_SHIFT
+Pflanzenwachstum (Plant Growth); ID_D4T_SPELL_PLANT_GROWTH
+Gift versprühen (Poison Spray); ID_D4T_SPELL_POISON_SPRAY
+Polymorph (Polymorph); ID_D4T_SPELL_POLYMORPH
+Wort der Macht: Heilung (Power Word Heal); ID_D4T_SPELL_POWER_WORD_HEAL
+Wort der Macht: Tod (Power Word Kill); ID_D4T_SPELL_POWER_WORD_KILL
+Wort der Macht: Betäubung (Power Word Stun); ID_D4T_SPELL_POWER_WORD_STUN
+Gebet der Heilung (Prayer of Healing); ID_D4T_SPELL_PRAYER_OF_HEALING
+Taschenspielerei (Prestidigitation); ID_D4T_SPELL_PRESTIDIGITATION
+Regenbogenspiel (Prismatic Spray); ID_D4T_SPELL_PRISMATIC_SPRAY
+Regenbogenwand (Prismatic Wall); ID_D4T_SPELL_PRISMATIC_WALL
+Flammen erzeugen (Produce Flame); ID_D4T_SPELL_PRODUCE_FLAME
+Vorbestimmtes Trugbild (Programmed Illusion); ID_D4T_SPELL_PROGRAMMED_ILLUSION
+Trugbild projizieren (Project Image); ID_D4T_SPELL_PROJECT_IMAGE
+Schutz vor Energie (Protection from Energy); ID_D4T_SPELL_PROTECTION_FROM_ENERGY
+Schutz vor Gut und Böse (Protection from Evil and Good); ID_D4T_SPELL_PROTECTION_FROM_EVIL_AND_GOOD
+Schutz vor Gift (Protection from Poison); ID_D4T_SPELL_PROTECTION_FROM_POISON
+Nahrung und Wasser reinigen (Purify Food and Drink); ID_D4T_SPELL_PURIFY_FOOD_AND_DRINK
+Tote erwecken (Raise Dead); ID_D4T_SPELL_RAISE_DEAD
+Rarys telepathisches Band (Rary’s Telepathic Bond); ID_D4T_SPELL_RARYS_TELEPATHIC_BOND
+Schwächestrahl (Ray of Enfeeblement); ID_D4T_SPELL_RAY_OF_ENFEEBLEMENT
+Kältestrahl (Ray of Frost); ID_D4T_SPELL_RAY_OF_FROST
+Strahl der Übelkeit (Ray of Sickness); ID_D4T_SPELL_RAY_OF_SICKNESS
+Regeneration (Regenerate); ID_D4T_SPELL_REGENERATE
+Wiedergeburt (Reincarnate); ID_D4T_SPELL_REINCARNATE
+Fluch brechen (Remove Curse); ID_D4T_SPELL_REMOVE_CURSE
+Resistenz (Resistance); ID_D4T_SPELL_RESISTANCE
+Auferstehung (Resurrection); ID_D4T_SPELL_RESURRECTION
+Schwerkraft umkehren (Reverse Gravity); ID_D4T_SPELL_REVERSE_GRAVITY
+Wiederbeleben (Revivify); ID_D4T_SPELL_REVIVIFY
+Seiltrick (Rope Trick); ID_D4T_SPELL_ROPE_TRICK
+Heilige Flamme (Sacred Flame); ID_D4T_SPELL_SACRED_FLAME
+Heiligtum (Sanctuary); ID_D4T_SPELL_SANCTUARY
+Sengender Strahl (Scorching Ray); ID_D4T_SPELL_SCORCHING_RAY
+Ausspähung (Scrying); ID_D4T_SPELL_SCRYING
+Sengendes Niederstrecken (Searing Smite); ID_D4T_SPELL_SEARING_SMITE
+Unsichtbares Sehen (See Invisibility); ID_D4T_SPELL_SEE_INVISIBILITY
+Äußerlichkeiten (Seeming); ID_D4T_SPELL_SEEMING
+Verständigung (Sending); ID_D4T_SPELL_SENDING
+Verbergen (Sequester); ID_D4T_SPELL_SEQUESTER
+Gestaltwandel (Shapechange); ID_D4T_SPELL_SHAPECHANGE
+Zerbersten (Shatter); ID_D4T_SPELL_SHATTER
+Schild (Shield); ID_D4T_SPELL_SHIELD
+Schild des Glaubens (Shield of Faith); ID_D4T_SPELL_SHIELD_OF_FAITH
+Shillelagh; ID_D4T_SPELL_SHILLELAGH
+Schockgriff (Shocking Grasp); ID_D4T_SPELL_SHOCKING_GRASP
+Stille (Silence); ID_D4T_SPELL_SILENCE
+Lautloses Bild (Silent Image); ID_D4T_SPELL_SILENT_IMAGE
+Simulakrum (Simulacrum); ID_D4T_SPELL_SIMULACRUM
+Schlaf (Sleep); ID_D4T_SPELL_SLEEP
+Schneesturm (Sleet Storm); ID_D4T_SPELL_SLEET_STORM
+Verlangsamen (Slow); ID_D4T_SPELL_SLOW
+Verschonung der Toten (Spare the Dying); ID_D4T_SPELL_SPARE_THE_DYING
+Mit Tieren sprechen (Speak with Animals); ID_D4T_SPELL_SPEAK_WITH_ANIMALS
+Mit Toten sprechen (Speak with Dead); ID_D4T_SPELL_SPEAK_WITH_DEAD
+Mit Pflanzen sprechen (Speak with Plants); ID_D4T_SPELL_SPEAK_WITH_PLANTS
+Spinnenklettern (Spider Climb); ID_D4T_SPELL_SPIDER_CLIMB
+Dornenwuchs (Spike Growth); ID_D4T_SPELL_SPIKE_GROWTH
+Schutzgeister (Spirit Guardians); ID_D4T_SPELL_SPIRIT_GUARDIANS
+Waffe des Glaubens (Spiritual Weapon); ID_D4T_SPELL_SPIRITUAL_WEAPON
+Wankendmachendes Niederstrecken (Staggering Smite); ID_D4T_SPELL_STAGGERING_SMITE
+Stinkende Wolke (Stinking Cloud); ID_D4T_SPELL_STINKING_CLOUD
+Stein formen (Stone Shape); ID_D4T_SPELL_STONE_SHAPE
+Steinhaut (Stoneskin); ID_D4T_SPELL_STONESKIN
+Sturm der Vergeltung (Storm of Vengeance); ID_D4T_SPELL_STORM_OF_VENGEANCE
+Einflüsterung (Suggestion); ID_D4T_SPELL_SUGGESTION
+Sonnenstrahl (Sunbeam); ID_D4T_SPELL_SUNBEAM
+Sonnenfeuer (Sunburst); ID_D4T_SPELL_SUNBURST
+Schneller Köcher (Swift Quiver); ID_D4T_SPELL_SWIFT_QUIVER
+Symbol (Symbol); ID_D4T_SPELL_SYMBOL
+Tashas fürchterlicher Lachanfall (Tasha’s Hideous Laughter); ID_D4T_SPELL_TASHAS_HIDEOUS_LAUGHTER
+Telekinese (Telekinesis); ID_D4T_SPELL_TELEKINESIS
+Telepathie (Telepathy); ID_D4T_SPELL_TELEPATHY
+Teleportieren (Teleport); ID_D4T_SPELL_TELEPORT
+Kreis der Teleportation (Teleportation Circle); ID_D4T_SPELL_TELEPORTATION_CIRCLE
+Tensers Schwebende Scheibe (Tenser’s Floating Disk); ID_D4T_SPELL_TENSERS_FLOATING_DISK
+Thaumaturgie (Thaumaturgy); ID_D4T_SPELL_THAUMATURGY
+Dornenpeitsche (Thorn Whip); ID_D4T_SPELL_THORN_WHIP
+Donnerndes Niederstrecken (Thunderous Smite); ID_D4T_SPELL_THUNDEROUS_SMITE
+Donnerwoge (Thunderwave); ID_D4T_SPELL_THUNDERWAVE
+Zeitstop (Time Stop); ID_D4T_SPELL_TIME_STOP
+Zungen (Tongues); ID_D4T_SPELL_TONGUES
+Pflanzentor (Transport via Plants); ID_D4T_SPELL_TRANSPORT_VIA_PLANTS
+Baumwandeln (Tree Stride); ID_D4T_SPELL_TREE_STRIDE
+Wahre Verwandlung (True Polymorph); ID_D4T_SPELL_TRUE_POLYMORPH
+Wahre Auferstehung (True Resurrection); ID_D4T_SPELL_TRUE_RESURRECTION
+Wahrer Blick (True Seeing); ID_D4T_SPELL_TRUE_SEEING
+Zielsicherer Schlag (True Strike); ID_D4T_SPELL_TRUE_STRIKE
+Tsunami (Tsunami); ID_D4T_SPELL_TSUNAMI
+Unsichtbarer Diener (Unseen Servant); ID_D4T_SPELL_UNSEEN_SERVANT
+Vampirgriff (Vampiric Touch); ID_D4T_SPELL_VAMPIRIC_TOUCH
+Gehässiger Spott (Vicious Mockery); ID_D4T_SPELL_VICIOUS_MOCKERY
+Feuerwand (Wall of Fire); ID_D4T_SPELL_WALL_OF_FIRE
+Energiewand (Wall of Force); ID_D4T_SPELL_WALL_OF_FORCE
+Eiswand (Wall of Ice); ID_D4T_SPELL_WALL_OF_ICE
+Steinwand (Wall of Stone); ID_D4T_SPELL_WALL_OF_STONE
+Dornenwand (Wall of Thorns); ID_D4T_SPELL_WALL_OF_THORNS
+Schützendes Band (Warding Bond); ID_D4T_SPELL_WARDING_bindung
+Wasser atmen (Water Breathing); ID_D4T_SPELL_WATER_BREATHING
+Wasserwandeln (Water Walk); ID_D4T_SPELL_WATER_WALK
+Spinnennetz (Web); ID_D4T_SPELL_WEB
+Unheimliches Schicksal (Weird); ID_D4T_SPELL_WEIRD
+Windwandeln (Wind Walk); ID_D4T_SPELL_WIND_WALK
+Windwall (Wind Wall); ID_D4T_SPELL_WIND_WALL
+Wish (Wunsch); ID_D4T_SPELL_WISH
+Hexenpfeil (Witch Bolt); ID_D4T_SPELL_WITCH_BOLT
+Word of Recall (Rückruf); ID_D4T_SPELL_WORD_OF_RECALL
+Wrathful Smite (Zorniges Niederstrecken); ID_D4T_SPELL_WRATHFUL_SMITE
+Zone der Wahrheit (Zone of Truth); ID_D4T_SPELL_ZONE_OF_TRUTH

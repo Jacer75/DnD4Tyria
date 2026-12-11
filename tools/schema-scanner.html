@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Aurora .dnd5e Schema-Scanner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    #dropzone { border: 2px dashed #666; border-radius: 8px; padding: 3rem; text-align: center; background: #f9f9f9; cursor: pointer; }
+    #dropzone.dragover { border-color: #0066cc; background: #eef6ff; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 6px; overflow-x: auto; max-height: 400px; }
+    button { padding: 0.6rem 1.2rem; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h2>Aurora .dnd5e Schema-Scanner</h2>
+  <div id="dropzone">Alle <strong>.dnd5e</strong>-Dateien hierher ziehen (oder klicken zum Auswählen)</div>
+  <input type="file" id="fileInput" multiple accept=".dnd5e,.xml" style="display:none">
+  <div id="controls" style="display:none;">
+    <button id="downloadBtn">dnd5e_schema_summary.txt herunterladen</button>
+    <button id="copyBtn">In Zwischenablage kopieren</button>
+  </div>
+  <pre id="output">Noch keine Dateien geladen...</pre>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const outputEl = document.getElementById('output');
+    const controls = document.getElementById('controls');
+    let resultText = '';
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.classList.remove('dragover'); processFiles(e.dataTransfer.files); });
+    fileInput.addEventListener('change', e => processFiles(e.target.files));
+
+    async function processFiles(files) {
+      const structure = new Map();
+      const parser = new DOMParser();
+      let count = 0;
+
+      for (const file of files) {
+        if (!file.name.endsWith('.dnd5e') && !file.name.endsWith('.xml')) continue;
+        const text = await file.text();
+        const doc = parser.parseFromString(text, 'application/xml');
+        if (doc.querySelector('parsererror')) continue;
+        count++;
+        walk(doc.documentElement, [], structure);
+      }
+
+      const lines = [`Analysierte Dateien: ${count}\n`];
+      for (const [path, info] of [...structure.entries()].sort()) {
+        const attrs = info.attrs.size > 0 ? ` [${[...info.attrs].join(', ')}]` : '';
+        const sample = info.sample ? ` -> Beispiel: "${info.sample}"` : '';
+        lines.push(`${path}${attrs}${sample}`);
+      }
+
+      resultText = lines.join('\n');
+      outputEl.textContent = resultText;
+      controls.style.display = 'block';
+    }
+
+    function walk(node, path, structure) {
+      const currentPath = [...path, node.nodeName].join(' > ');
+      if (!structure.has(currentPath)) {
+        structure.set(currentPath, { attrs: new Set(), sample: '' });
+      }
+      const entry = structure.get(currentPath);
+      for (const attr of node.attributes) {
+        entry.attrs.add(attr.name);
+      }
+      // Wenn der Knoten nur reinen Text enthält (keine Unter-Tags), ein kurzes Beispiel merken
+      if (node.children.length === 0) {
+        const cleanText = node.textContent.trim().replace(/\s+/g, ' ');
+        if (cleanText && !entry.sample) {
+          entry.sample = cleanText.length > 40 ? cleanText.slice(0, 40) + '...' : cleanText;
+        }
+      }
+      for (const child of node.children) {
+        walk(child, [...path, node.nodeName], structure);
+      }
+    }
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([resultText], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'dnd5e_schema_summary.txt';
+      a.click();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(resultText);
+      alert('In die Zwischenablage kopiert!');
+    });
+  </script>
+</body>
+</html>

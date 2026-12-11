@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <xs:annotation>
+    <xs:documentation xml:lang="de">
+      DnD4Tyria Bestiarium- &amp; Statblock-Schema (Stand: de/bestiary/, kompatibel mit bestiaryLoader.js,
+      encounterRenderer.js und XSLT).
+
+      Verwendung:
+      - Als vollständige Bestiarium-Datei mit Wurzelelement &lt;bestiary&gt; (z. B. bestiary_nayos.xml)
+      - Als einzelner Statblock mit Wurzelelement &lt;statblock&gt; (z. B. Ausgabe des Statblock-Ersteller-Skills)
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ===================================================================== -->
+  <!-- Wurzelelemente                                                         -->
+  <!-- ===================================================================== -->
+
+  <xs:element name="bestiary" type="BestiaryType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Container-Element für thematische Bestiarium-Dateien in /de/bestiary/.
+      </xs:documentation>
+    </xs:annotation>
+  </xs:element>
+
+  <xs:element name="statblock" type="StatblockType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Einzelner Kreaturen- oder NSC-Statblock. Kann direkt als Wurzelelement oder
+        innerhalb von &lt;bestiary&gt; verwendet werden.
+      </xs:documentation>
+    </xs:annotation>
+  </xs:element>
+
+  <!-- ===================================================================== -->
+  <!-- Einfache Datentypen                                                   -->
+  <!-- ===================================================================== -->
+
+  <xs:simpleType name="NonEmptyStringType">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="collapse"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SignedBonusType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Vorzeichenbehafteter Modifikator bzw. Bonus, z. B. "+3", "+0", "-1".
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[+-]\d+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SizeType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Deutsche D&amp;D-Größenkategorien.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Winzig"/>
+      <xs:enumeration value="Klein"/>
+      <xs:enumeration value="Mittel"/>
+      <xs:enumeration value="Groß"/>
+      <xs:enumeration value="Riesig"/>
+      <xs:enumeration value="Gigantisch"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AbilityCodeType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Englisches 3-Buchstaben-Kürzel der sechs Grundattribute.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Str"/>
+      <xs:enumeration value="Dex"/>
+      <xs:enumeration value="Con"/>
+      <xs:enumeration value="Int"/>
+      <xs:enumeration value="Wis"/>
+      <xs:enumeration value="Cha"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AbilityScoreType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="30"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AttackKindType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Angriffsart: "Nahkampf", "Fernkampf" oder "Nah- oder Fernkampf".
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Nahkampf"/>
+      <xs:enumeration value="Fernkampf"/>
+      <xs:enumeration value="Nah- oder Fernkampf"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SpellIdType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Eindeutige Zauber-ID aus /de/aurora/d4t-spells.xml (z. B. ID_D4T_SPELL_INVISIBILITY).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="ID_D4T_SPELL_[A-Z0-9_]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SpellLevelType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="9"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SpellSlotLevelType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="9"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===================================================================== -->
+  <!-- Beschreibungstypen (inkl. optionaler Zeilenumbrüche)                  -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="DescriptionType" mixed="true">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Regel- oder Beschreibungstext. Erlaubt Fließtext sowie optionale &lt;br/&gt;-Umbrüche.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="br">
+        <xs:complexType/>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RichHtmlContainerType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Optionaler Lore-Block (&lt;public&gt; / &lt;gm&gt;) mit eingebettetem HTML-ähnlichem &lt;description&gt;-Inhalt.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="description">
+        <xs:complexType mixed="true">
+          <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:any processContents="lax"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Bestiarium-Typ                                                        -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="BestiaryType">
+    <xs:sequence>
+      <xs:element name="public" type="RichHtmlContainerType" minOccurs="0"/>
+      <xs:element name="gm" type="RichHtmlContainerType" minOccurs="0"/>
+      <xs:element name="images" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="image" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="href" type="NonEmptyStringType" use="required"/>
+                <xs:attribute name="alt" type="xs:string" use="optional"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="statblock" type="StatblockType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="faction" type="NonEmptyStringType" use="optional"/>
+    <xs:attribute name="name" type="NonEmptyStringType" use="optional"/>
+    <xs:attribute name="id" type="xs:ID" use="optional"/>
+    <xs:attribute name="source" type="NonEmptyStringType" use="optional"/>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Statblock-Typ                                                         -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="StatblockType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Vollständiger DnD4Tyria-Statblock.
+        Attribute:
+        - name: Anzeigename der Kreatur/des NSC (z. B. "Kryptis-Verführerin")
+        - id: Eindeutige ID nach Schema ID_D4T_MONSTER_&lt;NAME&gt; oder ID_D4T_NPC_&lt;NAME&gt;
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="meta" type="MetaType"/>
+      <xs:element name="abilities" type="AbilitiesType"/>
+      <xs:element name="saves" type="SavesType" minOccurs="0"/>
+      <xs:element name="skills" type="SkillsType" minOccurs="0"/>
+      <xs:element name="traits" type="TraitsType" minOccurs="0"/>
+      <xs:element name="actions" type="ActionsType" minOccurs="0"/>
+      <xs:element name="attacks" type="AttacksType" minOccurs="0"/>
+      <xs:element name="reactions" type="ReactionsType" minOccurs="0"/>
+      <xs:element name="legendary" type="LegendaryType" minOccurs="0"/>
+      <xs:element name="spellcasting" type="SpellcastingType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="NonEmptyStringType" use="required"/>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Meta-Block                                                            -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="MetaType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">
+        Grunddaten der Kreatur. Reihenfolge entspricht bestiary_nayos.xml und bestiaryLoader.js.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="size" type="SizeType"/>
+      <xs:element name="type" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Kreaturentyp, optional mit Untertyp in Klammern, z. B. "Unhold (Gestaltwandler)".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="alignment" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Gesinnung auf Deutsch, z. B. "neutral böse", "chaotisch böse", "unparteiisch".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ac" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Rüstungsklasse als Klartext, z. B. "15 (natürliche Rüstung)" oder "13".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="hp" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Trefferpunkte mit Würfelformel, z. B. "66 (12W8 + 12)" oder "120".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="speed" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Bewegungsrate(n) in Metern, z. B. "9 m, Fliegen 18 m".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="initiative" type="SignedBonusType" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Initiativbonus mit Vorzeichen, z. B. "+3" oder "-2".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="senses" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Sinne inkl. Passiver Wahrnehmung, z. B. "Dunkelsicht 18 m, Passive Wahrnehmung 15".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="languages" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Gesprochene/verstandene Sprachen oder "–".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="challenge" type="NonEmptyStringType">
+        <xs:annotation>
+          <xs:documentation xml:lang="de">Herausforderungsgrad inkl. EP, z. B. "4 (1.100 EP)" oder "1/4 (50 EP)".</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="vulnerabilities" type="xs:string" minOccurs="0"/>
+      <xs:element name="resistances" type="xs:string" minOccurs="0"/>
+      <xs:element name="immunities" type="xs:string" minOccurs="0"/>
+      <xs:element name="conditionImmunities" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Attribute, Rettungswürfe, Fertigkeiten                                -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="AbilitiesType">
+    <xs:annotation>
+      <xs:documentation xml:lang="de">Genau 6 Attribute (Str, Dex, Con, Int, Wis, Cha).</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="ability" minOccurs="6" maxOccurs="6">
+        <xs:complexType>
+          <xs:attribute name="name" type="AbilityCodeType" use="required"/>
+          <xs:attribute name="score" type="AbilityScoreType" use="required"/>
+          <xs:attribute name="bonus" type="SignedBonusType" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SavesType">
+    <xs:sequence>
+      <xs:element name="save" minOccurs="0" maxOccurs="6">
+        <xs:complexType>
+          <xs:attribute name="ability" type="AbilityCodeType" use="required"/>
+          <xs:attribute name="bonus" type="SignedBonusType" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SkillsType">
+    <xs:sequence>
+      <xs:element name="skill" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="name" type="NonEmptyStringType" use="required"/>
+          <xs:attribute name="bonus" type="SignedBonusType" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Eigenschaften, Aktionen, Reaktionen                                   -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="NamedDescriptionEntryType">
+    <xs:sequence>
+      <xs:element name="description" type="DescriptionType"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="NonEmptyStringType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TraitsType">
+    <xs:sequence>
+      <xs:element name="trait" type="NamedDescriptionEntryType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ActionsType">
+    <xs:sequence>
+      <xs:element name="action" type="NamedDescriptionEntryType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReactionsType">
+    <xs:sequence>
+      <xs:element name="reaction" type="NamedDescriptionEntryType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Angriffe                                                              -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="AttacksType">
+    <xs:sequence>
+      <xs:element name="attack" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="type" type="AttackKindType"/>
+            <xs:element name="bonus" type="SignedBonusType"/>
+            <xs:element name="range" type="NonEmptyStringType"/>
+            <xs:element name="target" type="NonEmptyStringType"/>
+            <xs:element name="damage" type="NonEmptyStringType"/>
+            <xs:element name="critEffect" type="NonEmptyStringType" minOccurs="0"/>
+          </xs:sequence>
+          <xs:attribute name="name" type="NonEmptyStringType" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Legendäre Resistenzen & Aktionen                                      -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="LegendaryType">
+    <xs:sequence>
+      <xs:element name="resistances" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="resistance" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="description" type="DescriptionType"/>
+                </xs:sequence>
+                <xs:attribute name="uses" type="xs:positiveInteger" use="required"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="actions" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="intro" type="DescriptionType" minOccurs="0"/>
+            <xs:element name="action" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="description" type="DescriptionType"/>
+                </xs:sequence>
+                <xs:attribute name="name" type="NonEmptyStringType" use="required"/>
+                <xs:attribute name="cost" type="xs:positiveInteger" use="optional" default="1"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="perRound" type="xs:positiveInteger" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================================================================== -->
+  <!-- Zauberwirken                                                          -->
+  <!-- ===================================================================== -->
+
+  <xs:complexType name="SpellcastingType">
+    <xs:sequence>
+      <xs:element name="stat" type="AbilityCodeType"/>
+      <xs:element name="saveDC" type="xs:positiveInteger"/>
+      <xs:element name="attackBonus" type="SignedBonusType"/>
+      <xs:element name="spelllist">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="spell" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="NonEmptyStringType">
+                    <xs:attribute name="id" type="SpellIdType" use="required"/>
+                    <xs:attribute name="level" type="SpellLevelType" use="required"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="slots" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="slot" minOccurs="0" maxOccurs="9">
+              <xs:complexType>
+                <xs:attribute name="level" type="SpellSlotLevelType" use="required"/>
+                <xs:attribute name="count" type="xs:positiveInteger" use="required"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

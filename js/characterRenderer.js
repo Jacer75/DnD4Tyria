@@ -1,0 +1,864 @@
+/**
+ * DnD4Tyria Charakterbogen-Renderer (Tablet-optimierte Live-Ansicht)
+ *
+ * Rendert ein geparstes Charakter-ViewModel inklusive interaktivem TP-/Zauberplatz-Tracker,
+ * Inventarfilterung sowie Detail-Karten/Modals für aufgelöste DnD4Tyria-Items, Zauber und Merkmale.
+ */
+
+import { ABILITY_KEYS, formatMod } from './characterParser.js';
+
+/**
+ * Escaped HTML-Sonderzeichen sicher.
+ * @param {string} str
+ * @returns {string}
+ */
+export function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function getInitials(name) {
+    const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function formatSlotLabel(slot) {
+    const map = {
+        body: 'Körper / Rüstung',
+        neck: 'Hals / Amulett',
+        back: 'Rücken / Umhang',
+        shoulders: 'Schultern',
+        head: 'Kopf',
+        ring: 'Ring',
+        onehand: 'Einhändig',
+        twohand: 'Zweihändig',
+        'onehand,secondary': 'Nebenhand / Schild',
+        'primary hand': 'Haupthand',
+        'secondary hand': 'Nebenhand',
+        hands: 'Hände',
+        feet: 'Füße',
+        waist: 'Gürtel',
+        wrists: 'Handgelenke',
+        none: 'Kein Slot'
+    };
+    const key = String(slot || '').trim().toLowerCase();
+    return map[key] || slot || '';
+}
+
+function formatWeight(lb) {
+    if (!lb) return '';
+    const kg = Number((lb * 0.453592).toFixed(2));
+    return `${String(kg).replace('.', ',')} kg (${lb} lb)`;
+}
+
+function formatCost(cost, currency) {
+    if (!cost || cost === '0') return '';
+    const curMap = { gp: 'GM', sp: 'SM', cp: 'KM', ep: 'EM', pp: 'PM' };
+    const unit = curMap[String(currency || '').toLowerCase()] || currency || '';
+    return `${cost}${unit ? ' ' + unit : ''}`;
+}
+
+function createDefaultSessionState(character) {
+    return {
+        currentHp: character.combat.maxHp,
+        tempHp: 0,
+        usedSlots: {},
+        activeTab: 'overview',
+        inventoryFilter: 'all',
+        inventoryQuery: ''
+    };
+}
+
+function renderItemBadges(item) {
+    const badges = [];
+    const r = item.resolved;
+
+    if (item.equipped) {
+        badges.push(`<span class="char-badge char-badge-equipped">Ausgerüstet</span>`);
+    }
+    if (item.attuned) {
+        badges.push(`<span class="char-badge char-badge-attuned">Eingestimmt</span>`);
+    } else if (r?.attunement?.required) {
+        badges.push(`<span class="char-badge char-badge-attunement-req">Einstimmung nötig</span>`);
+    }
+
+    if (r?.rarity?.label) {
+        badges.push(
+            `<span class="char-badge rarity-${escapeHtml(r.rarity.key)}">${escapeHtml(r.rarity.label)}</span>`
+        );
+    }
+
+    const slotText = formatSlotLabel(item.location || r?.slot);
+    if (slotText && slotText !== 'Kein Slot') {
+        badges.push(`<span class="char-badge char-badge-slot">${escapeHtml(slotText)}</span>`);
+    }
+
+    return badges.join('');
+}
+
+function renderItemRow(item, isNested = false) {
+    const r = item.resolved;
+    const amountBadge = item.amount > 1 ? `<strong>${item.amount}×</strong> ` : '';
+    const weightText = r?.weightLb ? formatWeight(r.weightLb * item.amount) : '';
+    const hintText = r
+        ? [r.category, weightText].filter(Boolean).join(' · ')
+        : 'Externes / nicht im DnD4Tyria-Manifest hinterlegtes Item';
+
+    return `
+        <div class="char-item-row ${isNested ? 'is-nested' : ''}"
+             data-item-uid="${escapeHtml(item._uid)}"
+             title="${escapeHtml(r?.plainDescription ? r.plainDescription.slice(0, 180) : item.displayName)}">
+            <div class="char-item-main">
+                <span class="char-item-title">${amountBadge}${escapeHtml(item.displayName)}</span>
+                <span class="char-spell-chip-meta">${escapeHtml(hintText)}</span>
+            </div>
+            <div class="char-item-badges">
+                ${renderItemBadges(item)}
+            </div>
+        </div>
+    `;
+}
+
+function renderSpellCardContent(spell) {
+    const r = spell.resolved;
+    if (!r) {
+        return `
+            <p><em>Dieser Zauber ist nicht in <code>d4t-spells.xml</code> hinterlegt (z. B. aus einer externen Quelle).</em></p>
+            ${spell.id ? `<p><small>ID: <code>${escapeHtml(spell.id)}</code></small></p>` : ''}
+        `;
+    }
+
+    const s = r.setters || {};
+    const level = s.level ?? spell.level ?? '0';
+    const school = s.school || '';
+    const isConc = s.isConcentration === 'true';
+    const isRitual = s.isRitual === 'true';
+    const tags = [];
+    if (isRitual) tags.push('Ritual');
+    if (isConc) tags.push('Konzentration');
+
+    const levelLine =
+        String(level) === '0'
+            ? `${school ? school + '-' : ''}Zaubertrick`
+            : `${level}. Grad ${school}`;
+
+    const comps = [];
+    if (s.hasVerbalComponent === 'true') comps.push('V');
+    if (s.hasSomaticComponent === 'true') comps.push('S');
+    if (s.hasMaterialComponent === 'true') {
+        comps.push(`M (${s.materialComponent || 'Material'})`);
+    }
+
+    return `
+        <p><em>${escapeHtml(levelLine)}${tags.length ? ` (${escapeHtml(tags.join(', '))})` : ''}</em></p>
+        <div class="char-detail-meta-grid">
+            <div><strong>Zeitaufwand:</strong><br>${escapeHtml(s.time || '-')}</div>
+            <div><strong>Reichweite:</strong><br>${escapeHtml(s.range || '-')}</div>
+            <div><strong>Dauer:</strong><br>${escapeHtml(s.duration || '-')}</div>
+            <div><strong>Komponenten:</strong><br>${escapeHtml(comps.join(', ') || '-')}</div>
+        </div>
+        <div class="char-detail-description">${r.descriptionHtml || '<p>Keine Beschreibung.</p>'}</div>
+        ${r.supports?.length ? `<p><small><strong>Klassen:</strong> ${escapeHtml(r.supports.join(', '))}</small></p>` : ''}
+    `;
+}
+
+function renderItemModalContent(item) {
+    const r = item.resolved;
+    if (!r) {
+        return `
+            <p>Dieses Item stammt nicht aus dem DnD4Tyria-Item-Manifest (<code>items_manifest.xml</code>).</p>
+            <div class="char-detail-meta-grid">
+                <div><strong>Name:</strong><br>${escapeHtml(item.displayName)}</div>
+                <div><strong>Menge:</strong><br>${item.amount}</div>
+                <div><strong>Ausgerüstet:</strong><br>${item.equipped ? 'Ja' : 'Nein'}</div>
+                <div><strong>Ort / Slot:</strong><br>${escapeHtml(formatSlotLabel(item.location) || '-')}</div>
+            </div>
+            ${item.notes ? `<p><strong>Notizen:</strong> ${escapeHtml(item.notes)}</p>` : ''}
+            ${item.id ? `<p><small>ID: <code>${escapeHtml(item.id)}</code></small></p>` : ''}
+        `;
+    }
+
+    const attText = r.attunement.required
+        ? `Ja${r.attunement.addition ? ` (${r.attunement.addition})` : ''}`
+        : 'Nein';
+
+    const metaCells = [
+        ['Typ', r.typeLabel],
+        ['Kategorie', r.category || '-'],
+        ['Seltenheit', r.rarity.label || 'Standard'],
+        ['Slot', formatSlotLabel(item.location || r.slot) || '-'],
+        ['Einstimmung', attText],
+        ['Gewicht', formatWeight(r.weightLb) || '-'],
+        ['Wert', formatCost(r.cost, r.costCurrency) || '-']
+    ];
+
+    if (r.damage) {
+        metaCells.push([
+            'Schaden',
+            `${r.damage}${r.damageType ? ' ' + r.damageType : ''}${r.versatile ? ` (Vielseitig ${r.versatile})` : ''}`
+        ]);
+    }
+    if (r.range) metaCells.push(['Reichweite', r.range]);
+    if (r.armorClass) metaCells.push(['Rüstungsklasse', r.armorClass]);
+    if (r.stealth) metaCells.push(['Heimlichkeit', r.stealth]);
+    if (r.charges) {
+        metaCells.push(['Ladungen', `${r.charges}${r.recharge ? ` (Regeneration: ${r.recharge})` : ''}`]);
+    }
+
+    return `
+        <div class="char-item-badges" style="margin-bottom:0.75rem;">
+            ${renderItemBadges(item)}
+        </div>
+        <div class="char-detail-meta-grid">
+            ${metaCells
+                .map(([label, val]) => `<div><strong>${escapeHtml(label)}:</strong><br>${escapeHtml(val)}</div>`)
+                .join('')}
+        </div>
+        <div class="char-detail-description">${r.descriptionHtml || '<p>Keine Beschreibung hinterlegt.</p>'}</div>
+        ${item.notes ? `<p><strong>Charakter-Notiz:</strong> ${escapeHtml(item.notes)}</p>` : ''}
+        <p><small>Quelle: ${escapeHtml(r.sourceFile)} · ID: <code>${escapeHtml(r.id)}</code></small></p>
+    `;
+}
+
+/**
+ * Rendert den Charakterbogen interaktiv in `container`.
+ * @param {HTMLElement} container
+ * @param {object} character - Ergebnis von parseDnd5eCharacter()
+ * @param {Map<string, object>} sessionStates - Zustandsspeicher pro Charakter-ID
+ * @param {string} sessionId
+ */
+export function renderCharacterSheet(container, character, sessionStates, sessionId) {
+    if (!sessionStates.has(sessionId)) {
+        sessionStates.set(sessionId, createDefaultSessionState(character));
+    }
+    const state = sessionStates.get(sessionId);
+
+    // Flache Items mit eindeutiger UI-Referenz versehen und Parent-Kontext für Suche merken
+    const itemLookup = new Map();
+    const indexedFlatItems = [];
+    let uidCounter = 0;
+
+    function indexTree(items, isNested = false) {
+        for (const item of items) {
+            uidCounter += 1;
+            item._uid = `item-${uidCounter}`;
+            item._isNested = isNested;
+            itemLookup.set(item._uid, item);
+            indexedFlatItems.push(item);
+            if (item.children?.length) {
+                indexTree(item.children, true);
+            }
+        }
+    }
+    indexTree(character.equipment.tree, false);
+
+    // Zauber-Lookup für Detail-Modal
+    const spellLookup = new Map();
+    character.spellcasting.forEach((sc, scIdx) => {
+        sc.spells.forEach((sp, spIdx) => {
+            sp._uid = `spell-${scIdx}-${spIdx}`;
+            spellLookup.set(sp._uid, sp);
+        });
+    });
+
+    function openDetailModal(title, bodyHtml) {
+        const backdrop = container.querySelector('.char-modal-backdrop');
+        const titleEl = container.querySelector('.char-modal-title');
+        const bodyEl = container.querySelector('.char-modal-body');
+        if (!backdrop || !titleEl || !bodyEl) return;
+        titleEl.textContent = title;
+        bodyEl.innerHTML = bodyHtml;
+        backdrop.classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+        const backdrop = container.querySelector('.char-modal-backdrop');
+        if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function getFilteredItems() {
+        const q = state.inventoryQuery.trim().toLowerCase();
+        return indexedFlatItems.filter((item) => {
+            if (item.hidden) return false;
+            const r = item.resolved;
+            if (state.inventoryFilter === 'equipped' && !item.equipped) return false;
+            if (state.inventoryFilter === 'magic' && r?.type !== 'Magic Item') return false;
+            if (state.inventoryFilter === 'attunement' && !item.attuned && !r?.attunement?.required) {
+                return false;
+            }
+            if (q) {
+                const hay = [
+                    item.displayName,
+                    r?.category || '',
+                    r?.plainDescription || '',
+                    item.location || ''
+                ]
+                    .join(' ')
+                    .toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+    }
+
+    function render() {
+        const c = character;
+        const m = c.meta;
+        const hpRatio = c.combat.maxHp > 0 ? Math.max(0, Math.min(100, (state.currentHp / c.combat.maxHp) * 100)) : 0;
+        const hpBarClass = hpRatio <= 25 ? 'is-critical' : hpRatio <= 55 ? 'is-wounded' : '';
+        const hasSpells = c.spellcasting.length > 0;
+
+        const isVisible = (tab) => state.activeTab === 'all' || state.activeTab === tab;
+
+        const avatarHtml = m.portraitUrl
+            ? `<img src="${escapeHtml(m.portraitUrl)}" alt="${escapeHtml(m.name)}" onerror="this.remove();" />`
+            : escapeHtml(getInitials(m.name));
+
+        const metaPills = [
+            `Stufe ${m.level}`,
+            m.race !== '-' ? m.race : '',
+            m.background !== '-' ? `Hintergrund: ${m.background}` : '',
+            m.alignment,
+            m.deity ? `Gottheit: ${m.deity}` : '',
+            m.player ? `Spieler: ${m.player}` : '',
+            m.experience ? `${m.experience} EP` : ''
+        ].filter(Boolean);
+
+        // Klassenmerkmale / Völker / Talente gruppieren
+        const featureGroups = [
+            { title: 'Klassen & Merkmale', types: ['Class', 'Class Feature', 'Archetype', 'Archetype Feature'] },
+            { title: 'Volk & Volksmerkmale', types: ['Race', 'Racial Trait'] },
+            { title: 'Hintergrund & Merkmale', types: ['Background', 'Background Feature'] },
+            { title: 'Talente (Feats)', types: ['Feat'] }
+        ];
+
+        container.innerHTML = `
+            <header class="char-hero">
+                <div class="char-hero-identity">
+                    <div class="char-avatar">${avatarHtml}</div>
+                    <div>
+                        <h1 class="char-hero-title">${escapeHtml(m.name)}</h1>
+                        <p class="char-hero-subtitle">${escapeHtml(m.classDisplay)}${m.archetype && !m.classDisplay.includes(m.archetype) ? ` · ${escapeHtml(m.archetype)}` : ''}</p>
+                        <div class="char-hero-meta">
+                            ${metaPills.map((p) => `<span class="char-hero-pill">${escapeHtml(p)}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div class="char-hero-actions">
+                    <button type="button" class="char-btn" data-action="long-rest" title="TP und Zauberplätze zurücksetzen">
+                        🌙 Lange Rast
+                    </button>
+                </div>
+            </header>
+
+            <nav class="char-tabs" role="tablist" aria-label="Charakter-Bereiche">
+                <button type="button" class="char-tab-btn ${state.activeTab === 'overview' ? 'active' : ''}" data-tab="overview">
+                    ⚔️ Kampf &amp; Attribute
+                </button>
+                <button type="button" class="char-tab-btn ${state.activeTab === 'spells' ? 'active' : ''}" data-tab="spells">
+                    ✨ Zauber ${hasSpells ? `(${c.spellcasting.reduce((sum, s) => sum + s.spells.length, 0)})` : ''}
+                </button>
+                <button type="button" class="char-tab-btn ${state.activeTab === 'inventory' ? 'active' : ''}" data-tab="inventory">
+                    🎒 Inventar (${indexedFlatItems.filter((i) => !i.hidden).length})
+                </button>
+                <button type="button" class="char-tab-btn ${state.activeTab === 'features' ? 'active' : ''}" data-tab="features">
+                    📜 Merkmale &amp; Story
+                </button>
+                <button type="button" class="char-tab-btn ${state.activeTab === 'all' ? 'active' : ''}" data-tab="all">
+                    📋 Alles anzeigen
+                </button>
+            </nav>
+
+            <!-- 1. KAMPF & ATTRIBUTE -->
+            <section class="char-section ${isVisible('overview') ? '' : 'hidden'}" data-section="overview">
+                <div class="char-combat-strip">
+                    <div class="char-stat-tile" title="${escapeHtml(c.combat.acBreakdown)}">
+                        <div class="char-stat-tile-label">Rüstungsklasse</div>
+                        <div class="char-stat-tile-val">${c.combat.ac}</div>
+                        <div class="char-stat-tile-sub">${escapeHtml(c.combat.acBreakdown)}</div>
+                    </div>
+                    <div class="char-stat-tile" title="${escapeHtml(c.combat.initiativeBreakdown)}">
+                        <div class="char-stat-tile-label">Initiative</div>
+                        <div class="char-stat-tile-val">${formatMod(c.combat.initiative)}</div>
+                        <div class="char-stat-tile-sub">${escapeHtml(c.combat.initiativeBreakdown)}</div>
+                    </div>
+                    <div class="char-stat-tile">
+                        <div class="char-stat-tile-label">Bewegung</div>
+                        <div class="char-stat-tile-val" style="font-size:1.1rem; padding-top:0.25rem;">${escapeHtml(c.combat.speed)}</div>
+                        <div class="char-stat-tile-sub">Größe: ${escapeHtml(m.size)}</div>
+                    </div>
+                    <div class="char-stat-tile">
+                        <div class="char-stat-tile-label">Übungsbonus</div>
+                        <div class="char-stat-tile-val">+${c.combat.proficiencyBonus}</div>
+                        <div class="char-stat-tile-sub">Trefferwürfel: ${escapeHtml(c.combat.hitDice)}</div>
+                    </div>
+                    <div class="char-stat-tile">
+                        <div class="char-stat-tile-label">Passive Wahrn.</div>
+                        <div class="char-stat-tile-val">${c.combat.passivePerception}</div>
+                        <div class="char-stat-tile-sub">10 + Wahrnehmung</div>
+                    </div>
+                </div>
+
+                <!-- Session-TP-Tracker -->
+                <div class="char-hp-box">
+                    <div class="char-hp-top">
+                        <div class="char-hp-numbers">
+                            <span>TP:</span>
+                            <input type="number" class="char-hp-input" data-action="hp-input" value="${state.currentHp}" min="0" max="${c.combat.maxHp * 2}" aria-label="Aktuelle Trefferpunkte" />
+                            <span>/ ${c.combat.maxHp}</span>
+                            <small style="font-size:0.75rem; font-weight:400; color:#666; margin-left:0.4rem;">(${escapeHtml(c.combat.hpSourceNote)})</small>
+                        </div>
+                        <label class="char-hp-temp">
+                            <span>Temp. TP:</span>
+                            <input type="number" data-action="temp-hp-input" value="${state.tempHp}" min="0" />
+                        </label>
+                    </div>
+                    <div class="char-hp-bar-track">
+                        <div class="char-hp-bar-fill ${hpBarClass}" style="width:${hpRatio}%;"></div>
+                    </div>
+                    <div class="char-hp-actions">
+                        <button type="button" class="char-hp-btn dmg" data-hp-delta="-10">-10</button>
+                        <button type="button" class="char-hp-btn dmg" data-hp-delta="-5">-5</button>
+                        <button type="button" class="char-hp-btn dmg" data-hp-delta="-1">-1</button>
+                        <button type="button" class="char-hp-btn heal" data-hp-delta="1">+1</button>
+                        <button type="button" class="char-hp-btn heal" data-hp-delta="5">+5</button>
+                        <button type="button" class="char-hp-btn heal" data-hp-delta="10">+10</button>
+                        <button type="button" class="char-hp-btn" data-action="hp-full">Voll</button>
+                    </div>
+                </div>
+
+                <div class="char-grid-overview">
+                    <div>
+                        <div class="char-card">
+                            <h2>Attribute</h2>
+                            <div class="char-abilities-grid">
+                                ${ABILITY_KEYS.map((k) => {
+                                    const ab = c.abilities[k];
+                                    const breakdown = ab.override
+                                        ? `Basis ${ab.base} → ${ab.override}`
+                                        : ab.bonus
+                                        ? `Basis ${ab.base} ${ab.bonus >= 0 ? '+' : ''}${ab.bonus}`
+                                        : `Basis ${ab.base}`;
+                                    return `
+                                        <div class="char-ability-box" title="${escapeHtml(ab.sources.map((s) => `${s.label}: ${s.value}`).join(', ') || breakdown)}">
+                                            <div class="char-ability-label">${escapeHtml(ab.short)}</div>
+                                            <div class="char-ability-mod">${formatMod(ab.modifier)}</div>
+                                            <div class="char-ability-score">${ab.total}</div>
+                                            <div class="char-ability-breakdown">${escapeHtml(breakdown)}</div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="char-card">
+                            <h2>Rettungswürfe</h2>
+                            <ul class="char-check-list">
+                                ${ABILITY_KEYS.map((k) => {
+                                    const sv = c.savingThrows[k];
+                                    return `
+                                        <li class="char-check-row ${sv.proficient ? 'is-proficient' : ''}">
+                                            <span class="char-check-name">
+                                                <span class="char-prof-dot ${sv.proficient ? 'filled' : ''}"></span>
+                                                <span>${escapeHtml(sv.label)}</span>
+                                            </span>
+                                            <span class="char-check-bonus">${formatMod(sv.bonus)}</span>
+                                        </li>
+                                    `;
+                                }).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="char-card">
+                            <h2>Sinne, Sprachen &amp; Kompetenzen</h2>
+                            ${c.visions.length ? `<p><strong>Sinne:</strong> ${escapeHtml(c.visions.join(', '))}</p>` : ''}
+                            <p><strong>Sprachen:</strong> ${
+                                c.languages.length
+                                    ? c.languages.map((l) => escapeHtml(l.name)).join(', ')
+                                    : 'Keine hinterlegt'
+                            }</p>
+                            ${
+                                c.otherProficiencies.length
+                                    ? `<div><strong>Rüstungen, Waffen &amp; Werkzeuge:</strong><div class="char-tag-list" style="margin-top:0.35rem;">${c.otherProficiencies
+                                          .map((p) => `<span class="char-tag">${escapeHtml(p)}</span>`)
+                                          .join('')}</div></div>`
+                                    : ''
+                            }
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="char-card">
+                            <h2>Angriffe &amp; Ausgerüstete Waffen</h2>
+                            ${
+                                c.attacks.length > 0
+                                    ? `
+                                <table class="char-attack-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Waffe / Aktion</th>
+                                            <th>Angriff</th>
+                                            <th>Schaden</th>
+                                            <th>Reichweite</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${c.attacks
+                                            .map(
+                                                (atk) => `
+                                            <tr>
+                                                <td><strong>${escapeHtml(atk.name)}</strong> <small>(${escapeHtml(atk.usedAb)}${atk.proficient ? ', geübt' : ''})</small></td>
+                                                <td><strong>${escapeHtml(atk.hitBonus)}</strong></td>
+                                                <td>${escapeHtml(atk.damage)} ${escapeHtml(atk.damageType)}${atk.versatile ? ` <small>(Vielseitig ${escapeHtml(atk.versatile)})</small>` : ''}</td>
+                                                <td>${escapeHtml(atk.range)}</td>
+                                            </tr>
+                                        `
+                                            )
+                                            .join('')}
+                                    </tbody>
+                                </table>`
+                                    : '<p>Keine Waffen aus dem DnD4Tyria-Katalog ausgerüstet.</p>'
+                            }
+                        </div>
+
+                        <div class="char-card">
+                            <h2>Fertigkeiten</h2>
+                            <ul class="char-check-list">
+                                ${c.skills
+                                    .map(
+                                        (sk) => `
+                                    <li class="char-check-row ${sk.proficient || sk.expertise ? 'is-proficient' : ''}">
+                                        <span class="char-check-name">
+                                            <span class="char-prof-dot ${sk.expertise ? 'expertise' : sk.proficient ? 'filled' : ''}"
+                                                  title="${sk.expertise ? 'Expertise (doppelter Übungsbonus)' : sk.proficient ? 'Geübt' : 'Nicht geübt'}"></span>
+                                            <span>${escapeHtml(sk.label)}</span>
+                                            <span class="char-check-ab">(${escapeHtml(sk.abilityShort)})</span>
+                                        </span>
+                                        <span class="char-check-bonus">${formatMod(sk.bonus)}</span>
+                                    </li>
+                                `
+                                    )
+                                    .join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ZAUBER -->
+            <section class="char-section ${isVisible('spells') ? '' : 'hidden'}" data-section="spells">
+                <div class="char-card">
+                    <h2>Zauberwirken &amp; Zauberliste</h2>
+                    ${
+                        !hasSpells
+                            ? '<p>Dieser Charakter hat keine Zauber oder Zauberplätze in der .dnd5e-Datei.</p>'
+                            : c.spellcasting
+                                  .map((sc, scIdx) => {
+                                      const byLevel = new Map();
+                                      for (const sp of sc.spells) {
+                                          const lvl = sp.level || 0;
+                                          if (!byLevel.has(lvl)) byLevel.set(lvl, []);
+                                          byLevel.get(lvl).push(sp);
+                                      }
+                                      const sortedLevels = [...byLevel.keys()].sort((a, b) => a - b);
+                                      const slotLevels = Object.keys(sc.slots)
+                                          .map((n) => Number.parseInt(n, 10))
+                                          .sort((a, b) => a - b);
+
+                                      return `
+                                        <div style="margin-bottom:1.25rem;">
+                                            <h3>${escapeHtml(sc.name)}</h3>
+                                            ${
+                                                sc.ability || sc.attack || sc.dc
+                                                    ? `<div class="char-spellcasting-bar">
+                                                        ${sc.ability ? `<span><strong>Zauberattribut:</strong> ${escapeHtml(sc.ability)}</span>` : ''}
+                                                        ${sc.attack ? `<span><strong>Zauberangriff:</strong> +${escapeHtml(sc.attack)}</span>` : ''}
+                                                        ${sc.dc ? `<span><strong>Rettungswurf-SG:</strong> ${escapeHtml(sc.dc)}</span>` : ''}
+                                                      </div>`
+                                                    : ''
+                                            }
+                                            ${
+                                                slotLevels.length > 0
+                                                    ? `<div class="char-slots-row">
+                                                        ${slotLevels
+                                                            .map((lvl) => {
+                                                                const maxSlots = sc.slots[lvl];
+                                                                const slotKey = `${scIdx}-${lvl}`;
+                                                                const used = state.usedSlots[slotKey] || 0;
+                                                                const pips = Array.from({ length: maxSlots }, (_, idx) => {
+                                                                    const isUsed = idx < used;
+                                                                    return `<button type="button" class="char-slot-pip ${isUsed ? 'used' : ''}" data-slot-key="${slotKey}" data-slot-index="${idx}" data-slot-max="${maxSlots}" title="Zauberplatz Grad ${lvl} umschalten"></button>`;
+                                                                }).join('');
+                                                                return `<div class="char-slot-group"><span class="char-slot-label">Grad ${lvl}:</span>${pips}</div>`;
+                                                            })
+                                                            .join('')}
+                                                      </div>`
+                                                    : ''
+                                            }
+                                            ${sortedLevels
+                                                .map((lvl) => {
+                                                    const header = lvl === 0 ? 'Zaubertricks (Grad 0)' : `${lvl}. Grad`;
+                                                    const spells = byLevel.get(lvl);
+                                                    return `
+                                                        <h4>${header}</h4>
+                                                        <div class="char-spell-list">
+                                                            ${spells
+                                                                .map((sp) => {
+                                                                    const metaTags = [];
+                                                                    if (sp.alwaysPrepared) metaTags.push('Immer vorb.');
+                                                                    else if (sp.prepared) metaTags.push('Vorbereitet');
+                                                                    if (sp.resolved?.setters?.isConcentration === 'true') metaTags.push('Konz.');
+                                                                    if (sp.resolved?.setters?.isRitual === 'true') metaTags.push('Ritual');
+                                                                    return `
+                                                                        <button type="button" class="char-spell-chip" data-spell-uid="${escapeHtml(sp._uid)}">
+                                                                            <div>
+                                                                                <div class="char-spell-chip-name">${escapeHtml(sp.name)}</div>
+                                                                                <div class="char-spell-chip-meta">${escapeHtml(sp.resolved?.setters?.time || 'Details anzeigen')}</div>
+                                                                            </div>
+                                                                            <div class="char-item-badges">
+                                                                                ${metaTags.map((t) => `<span class="char-badge char-badge-prepared">${escapeHtml(t)}</span>`).join('')}
+                                                                            </div>
+                                                                        </button>
+                                                                    `;
+                                                                })
+                                                                .join('')}
+                                                        </div>
+                                                    `;
+                                                })
+                                                .join('')}
+                                        </div>
+                                      `;
+                                  })
+                                  .join('')
+                    }
+                </div>
+            </section>
+
+            <!-- 3. INVENTAR & ITEMS -->
+            <section class="char-section ${isVisible('inventory') ? '' : 'hidden'}" data-section="inventory">
+                <div class="char-card">
+                    <h2>Ausrüstung &amp; Inventar</h2>
+                    <div class="char-currency-bar">
+                        <span class="char-coin-badge">PM: ${c.equipment.currency.pp}</span>
+                        <span class="char-coin-badge">GM: ${c.equipment.currency.gp}</span>
+                        <span class="char-coin-badge">EM: ${c.equipment.currency.ep}</span>
+                        <span class="char-coin-badge">SM: ${c.equipment.currency.sp}</span>
+                        <span class="char-coin-badge">KM: ${c.equipment.currency.cp}</span>
+                        <span class="char-coin-badge" style="margin-left:auto;">Gewicht: ${String(c.equipment.totalWeightKg).replace('.', ',')} kg (${c.equipment.totalWeightLb} lb)</span>
+                        <span class="char-coin-badge">Eingestimmt: ${c.equipment.attunedCount} / 3</span>
+                    </div>
+
+                    <div class="char-inventory-toolbar">
+                        <input type="search" class="char-search-input" data-action="inv-search"
+                               placeholder="Inventar durchsuchen (Name, Kategorie, Beschreibung)..."
+                               value="${escapeHtml(state.inventoryQuery)}" />
+                        <div class="char-filter-pills">
+                            ${[
+                                ['all', 'Alle'],
+                                ['equipped', 'Ausgerüstet'],
+                                ['magic', 'Magisch'],
+                                ['attunement', 'Einstimmung']
+                            ]
+                                .map(
+                                    ([key, label]) => `
+                                <button type="button" class="char-filter-pill ${state.inventoryFilter === key ? 'active' : ''}" data-inv-filter="${key}">
+                                    ${label}
+                                </button>
+                            `
+                                )
+                                .join('')}
+                        </div>
+                    </div>
+
+                    <div class="char-item-list">
+                        ${
+                            getFilteredItems().length > 0
+                                ? getFilteredItems()
+                                      .map((item) => renderItemRow(item, item._isNested && !state.inventoryQuery && state.inventoryFilter === 'all'))
+                                      .join('')
+                                : '<p>Keine passenden Gegenstände gefunden. Tipp: Auf einen Gegenstand klicken, um Lore und Werte anzuzeigen.</p>'
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. MERKMALE & STORY -->
+            <section class="char-section ${isVisible('features') ? '' : 'hidden'}" data-section="features">
+                <div class="char-card">
+                    <h2>Merkmale, Talente &amp; Fähigkeiten</h2>
+                    ${featureGroups
+                        .map((grp) => {
+                            const items = c.features.filter((f) => grp.types.includes(f.type));
+                            if (items.length === 0) return '';
+                            return `
+                                <h3>${escapeHtml(grp.title)}</h3>
+                                ${items
+                                    .map((f) => {
+                                        const desc = f.resolved?.descriptionHtml || (f.resolved?.sheetText ? `<p>${escapeHtml(f.resolved.sheetText)}</p>` : '');
+                                        return `
+                                            <details class="char-feature-details">
+                                                <summary>${escapeHtml(f.name)} <small style="font-weight:400; color:#666;">(${escapeHtml(f.resolved?.typeLabel || f.type)})</small></summary>
+                                                <div>${desc || '<p><em>Kein Regeltext im DnD4Tyria-Katalog hinterlegt.</em></p>'}</div>
+                                            </details>
+                                        `;
+                                    })
+                                    .join('')}
+                            `;
+                        })
+                        .join('')}
+                </div>
+
+                ${
+                    c.companions.length > 0
+                        ? `<div class="char-card">
+                            <h2>Begleiter &amp; Vertraute</h2>
+                            ${c.companions
+                                .map(
+                                    (comp) => `
+                                <details class="char-feature-details">
+                                    <summary>${escapeHtml(comp.name)}</summary>
+                                    <div>${comp.resolved?.descriptionHtml || '<p>Keine Details.</p>'}</div>
+                                </details>
+                            `
+                                )
+                                .join('')}
+                           </div>`
+                        : ''
+                }
+
+                <div class="char-card">
+                    <h2>Persönlichkeit, Erscheinung &amp; Hintergrundgeschichte</h2>
+                    <div class="char-detail-meta-grid">
+                        ${c.appearance.age ? `<div><strong>Alter:</strong> ${escapeHtml(c.appearance.age)}</div>` : ''}
+                        ${c.appearance.height ? `<div><strong>Größe:</strong> ${escapeHtml(c.appearance.height)}</div>` : ''}
+                        ${c.appearance.weight ? `<div><strong>Gewicht:</strong> ${escapeHtml(c.appearance.weight)}</div>` : ''}
+                        ${c.appearance.eyes ? `<div><strong>Augen:</strong> ${escapeHtml(c.appearance.eyes)}</div>` : ''}
+                        ${c.appearance.hair ? `<div><strong>Haare:</strong> ${escapeHtml(c.appearance.hair)}</div>` : ''}
+                        ${c.appearance.skin ? `<div><strong>Haut:</strong> ${escapeHtml(c.appearance.skin)}</div>` : ''}
+                        ${c.personality.organization ? `<div><strong>Organisation:</strong> ${escapeHtml(c.personality.organization)}</div>` : ''}
+                    </div>
+                    ${c.personality.traits ? `<p><strong>Persönlichkeitsmerkmale:</strong> ${escapeHtml(c.personality.traits)}</p>` : ''}
+                    ${c.personality.ideals ? `<p><strong>Ideale:</strong> ${escapeHtml(c.personality.ideals)}</p>` : ''}
+                    ${c.personality.bonds ? `<p><strong>Bindungen:</strong> ${escapeHtml(c.personality.bonds)}</p>` : ''}
+                    ${c.personality.flaws ? `<p><strong>Makel:</strong> ${escapeHtml(c.personality.flaws)}</p>` : ''}
+                    ${c.personality.trinket ? `<p><strong>Andenken:</strong> ${escapeHtml(c.personality.trinket)}</p>` : ''}
+                    ${c.personality.allies ? `<p><strong>Verbündete:</strong> ${escapeHtml(c.personality.allies)}</p>` : ''}
+                    ${c.personality.backstory ? `<h3>Hintergrundgeschichte</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.backstory)}</p>` : ''}
+                    ${c.personality.notes ? `<h3>Notizen</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.notes)}</p>` : ''}
+                </div>
+            </section>
+
+            <!-- Detail-Modal -->
+            <div class="char-modal-backdrop hidden" role="dialog" aria-modal="true">
+                <div class="char-modal">
+                    <div class="char-modal-header">
+                        <h3 class="char-modal-title">Details</h3>
+                        <button type="button" class="char-modal-close" aria-label="Schließen">✕</button>
+                    </div>
+                    <div class="char-modal-body"></div>
+                </div>
+            </div>
+        `;
+
+        bindEvents();
+    }
+
+    function bindEvents() {
+        container.querySelectorAll('[data-tab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.activeTab = btn.dataset.tab;
+                render();
+            });
+        });
+
+        container.querySelector('[data-action="long-rest"]')?.addEventListener('click', () => {
+            state.currentHp = character.combat.maxHp;
+            state.tempHp = 0;
+            state.usedSlots = {};
+            render();
+        });
+
+        container.querySelectorAll('[data-hp-delta]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const delta = Number.parseInt(btn.dataset.hpDelta, 10);
+                state.currentHp = Math.max(0, Math.min(character.combat.maxHp * 2, state.currentHp + delta));
+                render();
+            });
+        });
+
+        container.querySelector('[data-action="hp-full"]')?.addEventListener('click', () => {
+            state.currentHp = character.combat.maxHp;
+            render();
+        });
+
+        container.querySelector('[data-action="hp-input"]')?.addEventListener('change', (e) => {
+            const val = Number.parseInt(e.target.value, 10);
+            if (!Number.isNaN(val)) {
+                state.currentHp = Math.max(0, val);
+                render();
+            }
+        });
+
+        container.querySelector('[data-action="temp-hp-input"]')?.addEventListener('change', (e) => {
+            const val = Number.parseInt(e.target.value, 10);
+            state.tempHp = Number.isNaN(val) ? 0 : Math.max(0, val);
+        });
+
+        container.querySelectorAll('[data-slot-key]').forEach((pip) => {
+            pip.addEventListener('click', () => {
+                const key = pip.dataset.slotKey;
+                const idx = Number.parseInt(pip.dataset.slotIndex, 10);
+                const currentUsed = state.usedSlots[key] || 0;
+                state.usedSlots[key] = idx < currentUsed ? idx : idx + 1;
+                render();
+            });
+        });
+
+        const searchEl = container.querySelector('[data-action="inv-search"]');
+        if (searchEl) {
+            searchEl.addEventListener('input', (e) => {
+                const pos = e.target.selectionStart;
+                state.inventoryQuery = e.target.value;
+                render();
+                const newInput = container.querySelector('[data-action="inv-search"]');
+                if (newInput) {
+                    newInput.focus();
+                    if (typeof pos === 'number') newInput.setSelectionRange(pos, pos);
+                }
+            });
+        }
+
+        container.querySelectorAll('[data-inv-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.inventoryFilter = btn.dataset.invFilter;
+                render();
+            });
+        });
+
+        container.querySelectorAll('[data-item-uid]').forEach((row) => {
+            row.addEventListener('click', () => {
+                const item = itemLookup.get(row.dataset.itemUid);
+                if (item) openDetailModal(item.displayName, renderItemModalContent(item));
+            });
+        });
+
+        container.querySelectorAll('[data-spell-uid]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const spell = spellLookup.get(chip.dataset.spellUid);
+                if (spell) openDetailModal(spell.name, renderSpellCardContent(spell));
+            });
+        });
+
+        container.querySelector('.char-modal-close')?.addEventListener('click', closeDetailModal);
+        container.querySelector('.char-modal-backdrop')?.addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeDetailModal();
+        });
+    }
+
+    render();
+}

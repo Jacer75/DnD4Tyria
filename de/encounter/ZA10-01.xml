@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <encounter id="ID_D4T_ENC_ZA10_01" title="ZA10-01 Showdown in Moritz' Zimmer" difficulty="Deadly" recommended_level="8" adventure="ZA10 Familienfeier" campaign="KA Zhaitan">
-
     <intro>
         Am Montagabend gipfelt Camillas Manipulation in Moritz' Jugendzimmer im Elternhaus der Steinheimers: Nachdem Moritz den Nebulären Kommutator gewirkt hat, reißt hinter Camilla der Riss nach Nayos auf. Während sie Moritz mit dem Entziehenden Kuss schwächt und ihre menschliche Tarnung in ihre wahre Kryptis-Gestalt aufplatzt, stößt der eifersüchtige Cousin Johannes-Waldemar die Zimmertür auf und gerät wehrlos in die Schusslinie der hervorquellenden Dämonen.
     </intro>
-
     <environment>
         <terrain>
             Enges bürgerliches Jugendzimmer im Obergeschoss: Schreibpult, Bücherregale, Bett, die alte Kreidetafel mit dem Kommutator-Symbol sowie der offene Türrahmen zum Treppenflur (Johannes-Waldemar steht zu Kampfbeginn genau in dieser Engstelle). Möbel bieten leichte Deckung, werden im Kampfverlauf aber zunehmend zertrümmert.
@@ -13,7 +11,6 @@
             Gedämpftes Kerzen- und Lampenlicht, durchbrochen vom violett-schwarzen, flackernden Leuchten des Portals nach Nayos (Dämmerlicht im Raum; im Verlauf des Kampfes bersten die Fensterscheiben und kalter Nachtwind strömt herein).
         </lighting>
     </environment>
-
     <special_rules>
         <rule title="Auftakt: Die Kuss-Falle &amp; J-Ws Schockstarre" trigger="Kampfbeginn (Runde 0 / Runde 1)">
             • Entziehender Kuss (Runde 0): Unmittelbar beim Öffnen des Portals setzt Camilla gegen Moritz zum Entziehenden Kuss an (Konstitutionsrettungswurf SG 15: bei Misserfolg 3W10 + 5 psychischer/nekrotischer Schaden, Reduktion der max. TP bis zur nächsten langen Rast und Verlust des höchsten verbliebenen Zauberplatzes, den Camilla als temporäre TP erhält; bei Erfolg halber Schaden und kein Zauberplatzverlust).
@@ -30,84 +27,191 @@
             • 3. Kreidetafel zerstören (Nahkampf-Aktion): Das physische Zerschlagen oder Verwischen der Kreidetafel zählt als 1 Erfolg, löst aber eine 2W6-Energiedruckwelle (3 m Radius) aus, die Fenster und Möbel verwüstet.
         </rule>
     </special_rules>
-
     <lair_actions initiative="20">
         Nayos-Riss-Eskalation (Initiative 20, verliert Gleichstände): Solange das Portal nicht geschlossen ist, strömen weitere Kryptis-Manifestationen durch den Spalt und verwüsten das Obergeschoss:
         • Runde 1: 2 Niedere Kryptis-Schemen kriechen aus dem Riss in das Zimmer; Raureif überzieht die Wände und erstes Porzellan zerspringt.
         • Runde 2: 1 Kryptis-Späher schlüpft durch das Portal und steigt unter die Zimmerdecke auf; ein arkaner Blitz spaltet Möbel und setzt Vorhänge in Brand.
         • Runde 3+: 1 massiver Kryptis-Vollstrecker bricht durch den Riss (reißt Deckenbalken und Parkett auf; jedes weitere Offenbleiben lässt weitere Schemen oder Vollstrecker nachrücken).
     </lair_actions>
-
     <tactics>
         • Camilla (Kryptis-Verführerin): Nutzt ihre Flugbewegungsrate und Bezaubern, um das Schließen des Portals zu verhindern, und zieht sich bei starkem Beschuss mit Schleiergang kurzzeitig in den Schleier zurück, bis ihre Verstärkung eingetroffen ist.
         • Niedere Kryptis-Schemen: Stürzen sich in Runde 1 bevorzugt auf den wehrlosen Johannes-Waldemar im Türrahmen oder setzen Erschrecken ein, um den Zugang für nachrückende Gefährten zu blockieren.
         • Kryptis-Späher: Nutzt Vorbeiflug und seine Schwanzstacheln aus der Luft unter der Zimmerdecke, um gezielt Moritz' Konzentration bei der Kommutator-Inversion zu brechen.
         • Kryptis-Vollstrecker: Bricht ab Runde 3 durch das Tor, setzt Rücksichtslos ein und bindet die eingetroffenen Nahkämpfer der Gruppe auf engstem Raum.
     </tactics>
-
     <encounter_monsters>
-        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_VERFUEHRERIN" count="1" alias="Camilla/Kalytha" />
-        <monster_ref id="ID_D4T_MONSTER_NIEDERER_KRYPTIS_SCHEMEN" count="2" />
-        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_SPAEHER" count="2" />
-        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_VOLLSTRECKER" count="1" alias="Vorgash" />
+        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_VERFUEHRERIN" count="1" alias="Camilla/Kalytha"/>
+        <monster_ref id="ID_D4T_MONSTER_NIEDERER_KRYPTIS_SCHEMEN" count="2"/>
+        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_SPAEHER" count="2"/>
+        <monster_ref id="ID_D4T_MONSTER_KRYPTIS_VOLLSTRECKER" count="1" alias="Vorgash"/>
     </encounter_monsters>
-
     <encounter_npcs>
         <statblock name="Johannes-Waldemar Sonderleitner" id="ID_D4T_NPC_JOHANNES_WALDEMAR_SONDERLEITNER">
-  <meta>
-    <size>Mittel</size>
-    <type>Humanoid (Mensch)</type>
-    <alignment>neutral</alignment>
-    <ac>12 (gepolstertes Reisewams; 15 mit Parade)</ac>
-    <hp>27 (5W8 + 5)</hp>
-    <speed>9 m</speed>
-    <initiative>+1</initiative>
-    <senses>Passive Wahrnehmung 9</senses>
-    <languages>Gemeinsprache</languages>
-    <challenge>1/2 (100 EP)</challenge>
-  </meta>
-
-  <abilities>
-    <ability name="Str" score="11" bonus="+0"/>
-    <ability name="Dex" score="12" bonus="+1"/>
-    <ability name="Con" score="12" bonus="+1"/>
-    <ability name="Int" score="11" bonus="+0"/>
-    <ability name="Wis" score="9" bonus="-1"/>
-    <ability name="Cha" score="14" bonus="+2"/>
-  </abilities>
-
-  <skills>
-    <skill name="Auftreten/Überzeugen" bonus="+4"/>
-    <skill name="Täuschen" bonus="+4"/>
-  </skills>
-
-  <traits>
-    <trait name="Verzärtelter Aufsteiger">
-      <description>Johannes-Waldemar hat Nachteil bei Rettungswürfen gegen Bezauberung und Verängstigung. Sobald er im Kampf Schaden erleidet oder einer übernatürlichen Bedrohung gegenübersteht, nutzt er in seinem Zug bevorzugt die Aktionen Ausweichen oder Rückzug.</description>
-    </trait>
-  </traits>
-
-  <actions>
-    <action name="Verzweifelte Gegenwehr">
-      <description>Johannes-Waldemar greift panisch nach dem nächstbesten schweren Gegenstand (einem dekorativen Brieföffner, Kerzenleuchter oder Stuhl) und führt einen ungeschickten Hieb oder Stoß aus.</description>
-    </action>
-  </actions>
-
-  <attacks>
-    <attack name="Improvisierter Stoß / Hieb">
-      <type>Nahkampf</type>
-      <bonus>+3</bonus>
-      <range>1,5 m</range>
-      <target>ein Ziel</target>
-      <damage>3 (1W4 + 1) Stich- oder Wuchtschaden</damage>
-    </attack>
-  </attacks>
-
-  <reactions>
-    <reaction name="Parade">
-      <description>Johannes-Waldemar addiert +3 zu seiner RK gegen einen Nahkampfangriff, der ihn treffen würde. Dazu muss er den Angreifer sehen und einen Gegenstand oder eine Waffe zur Abwehr in der Hand halten.</description>
-    </reaction>
-  </reactions>
-</statblock>
+            <meta>
+                <size>Mittel</size>
+                <type>Humanoid (Mensch)</type>
+                <alignment>neutral</alignment>
+                <ac>12 (gepolstertes Reisewams; 15 mit Parade)</ac>
+                <hp>27 (5W8 + 5)</hp>
+                <speed>9 m</speed>
+                <initiative>+1</initiative>
+                <senses>Passive Wahrnehmung 9</senses>
+                <languages>Gemeinsprache</languages>
+                <challenge>1/2 (100 EP)</challenge>
+            </meta>
+            <abilities>
+                <ability name="Str" score="11" bonus="+0"/>
+                <ability name="Dex" score="12" bonus="+1"/>
+                <ability name="Con" score="12" bonus="+1"/>
+                <ability name="Int" score="11" bonus="+0"/>
+                <ability name="Wis" score="9" bonus="-1"/>
+                <ability name="Cha" score="14" bonus="+2"/>
+            </abilities>
+            <skills>
+                <skill name="Auftreten/Überzeugen" bonus="+4"/>
+                <skill name="Täuschen" bonus="+4"/>
+            </skills>
+            <traits>
+                <trait name="Verzärtelter Aufsteiger">
+                    <description>Johannes-Waldemar hat Nachteil bei Rettungswürfen gegen Bezauberung und Verängstigung. Sobald er im Kampf Schaden erleidet oder einer übernatürlichen Bedrohung gegenübersteht, nutzt er in seinem Zug bevorzugt die Aktionen Ausweichen oder Rückzug.</description>
+                </trait>
+            </traits>
+            <actions>
+                <action name="Verzweifelte Gegenwehr">
+                    <description>Johannes-Waldemar greift panisch nach dem nächstbesten schweren Gegenstand (einem dekorativen Brieföffner, Kerzenleuchter oder Stuhl) und führt einen ungeschickten Hieb oder Stoß aus.</description>
+                </action>
+            </actions>
+            <attacks>
+                <attack name="Improvisierter Stoß / Hieb">
+                    <type>Nahkampf</type>
+                    <bonus>+3</bonus>
+                    <range>1,5 m</range>
+                    <target>ein Ziel</target>
+                    <damage>3 (1W4 + 1) Stich- oder Wuchtschaden</damage>
+                </attack>
+            </attacks>
+            <reactions>
+                <reaction name="Parade">
+                    <description>Johannes-Waldemar addiert +3 zu seiner RK gegen einen Nahkampfangriff, der ihn treffen würde. Dazu muss er den Angreifer sehen und einen Gegenstand oder eine Waffe zur Abwehr in der Hand halten.</description>
+                </reaction>
+            </reactions>
+        </statblock>
+        <statblock name="Ylva Rabenblick" id="ID_D4T_NPC_YLVA_RABENBLICK">
+            <meta>
+                <size>Mittel</size>
+                <type>Humanoid (Norn)</type>
+                <alignment>neutral gut</alignment>
+                <ac>16 (Schuppenpanzer)</ac>
+                <hp>46 (6W8 + 18)</hp>
+                <speed>9 m</speed>
+                <initiative>-1</initiative>
+                <senses>Passive Wahrnehmung 13</senses>
+                <languages>Tyrianisch, Nornisch, Kodanisch, Quagganisch, Charrisch</languages>
+                <challenge>3 (700 EP)</challenge>
+                <resistances>Kälte</resistances>
+            </meta>
+            <abilities>
+                <ability name="Str" score="12" bonus="+1"/>
+                <ability name="Dex" score="8" bonus="-1"/>
+                <ability name="Con" score="16" bonus="+3"/>
+                <ability name="Int" score="13" bonus="+1"/>
+                <ability name="Wis" score="16" bonus="+3"/>
+                <ability name="Cha" score="12" bonus="+1"/>
+            </abilities>
+            <saves>
+                <save ability="Wis" bonus="+6"/>
+                <save ability="Cha" bonus="+4"/>
+            </saves>
+            <skills>
+                <skill name="Arkane Kunde" bonus="+7"/>
+                <skill name="Geschichte" bonus="+7"/>
+                <skill name="Einsicht" bonus="+6"/>
+                <skill name="Heilkunde" bonus="+6"/>
+                <skill name="Religion" bonus="+4"/>
+                <skill name="Überzeugen" bonus="+4"/>
+            </skills>
+            <traits>
+                <trait name="Geborener Herausforderer">
+                    <description>Ylva hat Vorteil auf alle Charismawürfe (Einschüchtern).</description>
+                </trait>
+                <trait name="Kälteresistenz">
+                    <description>Ylva hat Resistenz gegen Kälteschaden und ignoriert schwieriges Gelände, das durch Schnee oder Eis entsteht.</description>
+                </trait>
+                <trait name="Sturmerprobt">
+                    <description>Ylva hat Vorteil auf Konstitutionsrettungswürfe gegen Erschöpfung durch raue Umweltbedingungen.</description>
+                </trait>
+                <trait name="Rabe (1/Lange Rast)">
+                    <description>Als Bonusaktion kann Ylva den Segen des Raben rufen. Für 1 Minute hat sie Vorteil auf Weisheitswürfe (Wahrnehmung) und Weisheitswürfe (Einsicht).</description>
+                </trait>
+                <trait name="Zauberwirken (Kleriker, 6. Stufe)">
+                    <description>Ylva ist eine Zauberwirkerin der 6. Stufe (Domäne des Wissens). Ihr Zauberwirkungsattribut ist Weisheit (Zauberrettungswurf-SG 14, +6 auf Zauberangriffe). Sie kann Klerikerzauber mit dem Ritual-Tag als Rituale wirken und nutzt ein heiliges Symbol als Zauberfokus.</description>
+                </trait>
+            </traits>
+            <actions>
+                <action name="Göttliche Macht fokussieren: Untote vertreiben (2/Kurze oder Lange Rast)">
+                    <description>Als Aktion präsentiert Ylva ihr heiliges Symbol und spricht ein Gebet. Jeder Untote im Umkreis von 9 m, der sie sehen oder hören kann, muss einen Weisheitsrettungswurf (SG 14) bestehen. Bei einem Misserfolg ist die Kreatur 1 Minute lang vertrieben oder bis sie Schaden erleidet. Untote mit einem Herausforderungsgrad von 1/2 oder niedriger werden bei einem misslungenen Rettungswurf sofort vernichtet (Untote vernichten).</description>
+                </action>
+                <action name="Göttliche Macht fokussieren: Wissen der Zeitalter (2/Kurze oder Lange Rast)">
+                    <description>Als Aktion nutzt Ylva ihre göttliche Macht, um auf einen göttlichen Wissensschatz zuzugreifen, und erhält für 10 Minuten Übung in einer beliebigen Fertigkeit oder einem Werkzeug ihrer Wahl.</description>
+                </action>
+                <action name="Göttliche Macht fokussieren: Gedanken lesen (2/Kurze oder Lange Rast)">
+                    <description>Als Aktion wählt Ylva eine Kreatur im Umkreis von 18 m, die sie sehen kann. Das Ziel muss einen Weisheitsrettungswurf (SG 14) bestehen. Bei einem Misserfolg kann Ylva 1 Minute lang die Oberflächengedanken der Kreatur lesen, solange diese sich innerhalb von 18 m befindet. Während dieser Zeit kann Ylva eine Aktion nutzen, um die Verbindung zu beenden und den Zauber Einflüsterung auf die Kreatur zu wirken, ohne einen Zauberplatz zu verbrauchen; das Ziel scheitert automatisch bei seinem Rettungswurf gegen diesen Zauber.</description>
+                </action>
+            </actions>
+            <attacks>
+                <attack name="Streitkolben">
+                    <type>Nahkampf</type>
+                    <bonus>+4</bonus>
+                    <range>1,5 m</range>
+                    <target>ein Ziel</target>
+                    <damage>4 (1W6 + 1) Wuchtschaden</damage>
+                </attack>
+                <attack name="Kampfstab">
+                    <type>Nahkampf</type>
+                    <bonus>+4</bonus>
+                    <range>1,5 m</range>
+                    <target>ein Ziel</target>
+                    <damage>4 (1W6 + 1) Wuchtschaden oder 5 (1W8 + 1) Wuchtschaden, wenn zweihändig geführt</damage>
+                </attack>
+                <attack name="Dolch">
+                    <type>Nah- oder Fernkampf</type>
+                    <bonus>+4</bonus>
+                    <range>1,5 m oder 6/18 m</range>
+                    <target>ein Ziel</target>
+                    <damage>3 (1W4 + 1) Stichschaden</damage>
+                </attack>
+            </attacks>
+            <spellcasting>
+                <stat>Wis</stat>
+                <saveDC>14</saveDC>
+                <attackBonus>+6</attackBonus>
+                <spelllist>
+                    <spell id="ID_D4T_SPELL_MENDING" level="0">Ausbessern</spell>
+                    <spell id="ID_D4T_SPELL_GUIDANCE" level="0">Göttliche Führung</spell>
+                    <spell id="ID_D4T_SPELL_THAUMATURGY" level="0">Thaumaturgie</spell>
+                    <spell id="ID_D4T_SPELL_SPARE_THE_DYING" level="0">Verschonung der Toten</spell>
+                    <spell id="ID_D4T_SPELL_COMMAND" level="1">Befehl</spell>
+                    <spell id="ID_D4T_SPELL_DETECT_EVIL_AND_GOOD" level="1">Gutes und Böses entdecken</spell>
+                    <spell id="ID_D4T_SPELL_HEALING_WORD" level="1">Heilendes Wort</spell>
+                    <spell id="ID_D4T_SPELL_IDENTIFY" level="1">Identifizieren</spell>
+                    <spell id="ID_D4T_SPELL_PROTECTION_FROM_EVIL_AND_GOOD" level="1">Schutz vor Gut und Böse</spell>
+                    <spell id="ID_D4T_SPELL_INFLICT_WOUNDS" level="1">Wunden verursachen</spell>
+                    <spell id="ID_D4T_SPELL_SUGGESTION" level="2">Einflüsterung</spell>
+                    <spell id="ID_D4T_SPELL_CALM_EMOTIONS" level="2">Gefühle besänftigen</spell>
+                    <spell id="ID_D4T_SPELL_AUGURY" level="2">Vorahnung</spell>
+                    <spell id="ID_D4T_SPELL_SPIRITUAL_WEAPON" level="2">Waffe des Glaubens</spell>
+                    <spell id="ID_D4T_SPELL_BEACON_OF_HOPE" level="3">Leuchtfeuer der Hoffnung</spell>
+                    <spell id="ID_D4T_SPELL_SPEAK_WITH_DEAD" level="3">Mit Toten sprechen</spell>
+                    <spell id="ID_D4T_SPELL_SPIRIT_GUARDIANS" level="3">Schutzgeister</spell>
+                    <spell id="ID_D4T_SPELL_MAGIC_CIRCLE" level="3">Schutzkreis</spell>
+                    <spell id="ID_D4T_SPELL_NONDETECTION" level="3">Unauffindbarkeit</spell>
+                </spelllist>
+                <slots>
+                    <slot level="1" count="4"/>
+                    <slot level="2" count="3"/>
+                    <slot level="3" count="3"/>
+                </slots>
+            </spellcasting>
+        </statblock>
     </encounter_npcs>
 </encounter>

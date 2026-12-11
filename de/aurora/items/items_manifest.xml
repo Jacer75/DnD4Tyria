@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<items_manifest>
+    <!-- Zentrale Manifest-Datei für alle Aurora-Items im Verzeichnis /de/aurora/items/ -->
+    <source href="d4t-items-weapons.xml" />
+    <source href="d4t-items-gear-lightarmor.xml" />
+    <source href="d4t-items-gear-mediumarmor.xml" />
+    <source href="d4t-items-gear-heavyarmor.xml" />
+    <source href="d4t-items-gear-shield.xml" />
+    <source href="d4t-items-gear-clothing.xml" />
+    <source href="d4t-items-gear.xml" />
+    <source href="d4t-items-packs.xml" />
+    <source href="d4t-items-potions.xml" />
+    <source href="d4t-items-tools.xml" />
+    <source href="d4t-items-instrument.xml" />
+    <source href="d4t-items-mounts.xml" />
+    <source href="d4t-items-food-staple.xml" />
+    <source href="d4t-items-gear-mycampaign01.xml" />
+</items_manifest>

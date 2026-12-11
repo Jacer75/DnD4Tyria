@@ -30,13 +30,17 @@ function buildNavNode(xmlNode, container, depth = 0) {
 
     let name = xmlNode.getAttribute('name');
     const id = xmlNode.getAttribute('id');
+    const type = xmlNode.getAttribute('type');
+    const href = xmlNode.getAttribute('href');
     const children = xmlNode.querySelectorAll(':scope > page');
 
     const navItem = document.createElement('div');
     navItem.className = 'nav-item';
     navItem.dataset.depth = depth; // Speichert die Ebene für CSS
 
-    if (children.length > 0) {
+    if (type === 'external' && href) {
+        navItem.innerHTML = `<a href="${href}" class="nav-link">${name}</a>`;
+    } else if (children.length > 0) {
         // Menüpunkt mit Untermenü: Link zur Seite + Toggle-Icon
         navItem.innerHTML = `
             <div class="nav-item-header">

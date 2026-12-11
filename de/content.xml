@@ -21,4 +21,5 @@
             </page>
         </page>
         <page id="campaign" name="Kampagnen" type="landing" href="content/campaign.xml" showInMenu="true" />
+        <page id="character-viewer" name="Charakteranzeige" type="external" href="character.html" showInMenu="true" />
 </site>
