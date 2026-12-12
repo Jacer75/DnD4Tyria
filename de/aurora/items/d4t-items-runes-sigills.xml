@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<elements>
+	<info>
+		<name>DnD4Tyria - Runen und Sigille</name>
+		<description>Magische Runen (für Rüstungen und Schilde) sowie Sigille (für Waffen und Schilde) im Setting Tyria.</description>
+		<author url="https://github.com/DnD4Tyria">DnD4Tyria</author>
+		<update version="1.0.1">
+			<file name="d4t-items-runes-sigills.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/items/d4t-items-runes-sigills.xml" />
+		</update>
+	</info>
+
+	<!-- ===================================================================== -->
+	<!-- KATALOG: RUNEN (RÜSTUNGEN & SCHILDE)                                  -->
+	<!-- ===================================================================== -->
+
+	<!-- 1. Rune der Unerschütterlichkeit (Selten) -->
+	<element name="Rune der Unerschütterlichkeit" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_UNERSCHUETTERLICHKEIT">
+		<description>
+			<p>Eine gravierte Zwergenrune aus Deldrimor-Stein, die Aufprallenergie über die gesamte Rüstung verteilt.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Solange du diese Rune trägst, gelten kritische Treffer gegen dich als normale Treffer.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">1200</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">true</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:crit_immunity">true</set>
+			<set name="d4t:effect_note">Kritische Treffer gegen dich gelten als normale Treffer.</set>
+		</setters>
+	</element>
+
+	<!-- 2. Rune des Wappenschutzes (Ungewöhnlich) -->
+	<element name="Rune des Wappenschutzes" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_WAPPENSCHUTZ">
+		<description>
+			<p>Eine schwere Schutzinschrift der Seraphen-Pioniere, die den Träger fest im Boden verankert.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Du erhältst Vorteil auf Rettungswürfe gegen Effekte, die dich zu Boden werfen (<em>liegend</em>), gegen deinen Willen bewegen oder festsetzen (<em>festgesetzt</em>).</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 50 GM | Extraktions-SG: 14).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">250</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Uncommon</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">50</set>
+			<set name="d4t:extract_dc">14</set>
+			<set name="d4t:save_advantage" condition="prone,forced_movement,restrained">true</set>
+			<set name="d4t:effect_note">Vorteil auf Rettungswürfe gegen Liegend, unfreiwillige Bewegung und Festgesetzt.</set>
+		</setters>
+	</element>
+
+	<!-- 3. Rune des Sturmträgers (Selten) -->
+	<element name="Rune des Sturmträgers" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_STURMTRAEGER">
+		<description>
+			<p>In den Zittergipfeln geschmiedete Norn-Rune, die im Moment des Zusammenbruchs einen letzten Funken Lebensenergie freisetzt.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Wenn du auf 0 Trefferpunkte reduziert wirst, aber nicht sofort getötet wirst, fällst du stattdessen auf 1 Trefferpunkt. Diese Eigenschaft kann erst nach einer langen Rast erneut genutzt werden.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">1000</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">true</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:charges_max">1</set>
+			<set name="d4t:charges_recharge">long-rest</set>
+			<set name="d4t:effect_note">1x pro langer Rast: Bei Reduktion auf 0 TP stattdessen auf 1 TP fallen.</set>
+		</setters>
+	</element>
+
+	<!-- 4. Rune der geisterhaften Silhouette (Ungewöhnlich) -->
+	<element name="Rune der geisterhaften Silhouette" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_GEISTERHAFTE_SILHOUETTE">
+		<description>
+			<p>Eine Mesmer-Glyphe, die Lichtwellen um die Konturen der Rüstung bricht.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Ein schwaches Trugbild umgibt deine Konturen. Fernkampfangriffe gegen dich haben Nachteil, solange du nicht handlungsunfähig bist.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 50 GM | Extraktions-SG: 14).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">350</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Uncommon</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">50</set>
+			<set name="d4t:extract_dc">14</set>
+			<set name="d4t:effect_note">Fernkampfangriffe gegen dich haben Nachteil (solange nicht handlungsunfähig).</set>
+		</setters>
+	</element>
+
+	<!-- 5. Rune des Echsengoldes (Selten) -->
+	<element name="Rune des Echsengoldes" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_ECHSENGOLD">
+		<description>
+			<p>Eine schimmernde Schuppenrune aus den Maguuma-Dschungeln, die elementare Hitze und Toxine abweist.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Als Bonusaktion kannst du die Rune aktivieren, um für 1 Minute Resistenz gegen Feuer- oder Giftschaden (deine Wahl bei Aktivierung) zu erhalten. Einmal pro langer Rast nutzbar.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">850</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:charges_max">1</set>
+			<set name="d4t:charges_recharge">long-rest</set>
+			<set name="d4t:effect_note">Bonusaktion (1x/langer Rast): 1 Min. Resistenz gegen Feuer- oder Giftschaden.</set>
+		</setters>
+	</element>
+
+	<!-- 6. Rune der bewegten Erde (Ungewöhnlich) -->
+	<element name="Rune der bewegten Erde" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_BEWEGTE_ERDE">
+		<description>
+			<p>Eine Erdmagie-Inschrift der Waldläufer, die das Klirren von Metall dämpft und Schritte verwischt.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Deine Schritte verursachen keinen Lärm und hinterlassen auf natürlichem Boden keine Spuren. Du erhältst Vorteil auf Geschicklichkeitswürfe (<em>Heimlichkeit</em>), selbst wenn deine Rüstung normalerweise Nachteil verleiht (dieser hebt sich dann auf).</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 50 GM | Extraktions-SG: 14).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">300</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Uncommon</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">50</set>
+			<set name="d4t:extract_dc">14</set>
+			<set name="d4t:effect_note">Lautlose Schritte, keine Spuren auf natürlichem Boden, Vorteil auf Heimlichkeit.</set>
+		</setters>
+	</element>
+
+	<!-- 7. Rune der Gedankenklarheit (Sehr selten) -->
+	<element name="Rune der Gedankenklarheit" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_GEDANKENKLARHEIT">
+		<description>
+			<p>Ein kristalliner Fokus der Wachsamen, der den Geist des Trägers gegen Drachenflüstern und Gedankenkontrolle abschirmt.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Du bist immun gegen die Zustände <em>verängstigt</em> und <em>bezaubert</em> durch magische Effekte.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 250 GM | Extraktions-SG: 18).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">3500</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Very Rare</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">true</set>
+			<set name="d4t:binding_cost_gp">250</set>
+			<set name="d4t:extract_dc">18</set>
+			<set name="d4t:condition_immunity">frightened,charmed</set>
+			<set name="d4t:effect_note">Immunität gegen Verängstigt und Bezaubert (magische Effekte).</set>
+		</setters>
+	</element>
+
+	<!-- 8. Rune der Nebelbindung (Selten) -->
+	<element name="Rune der Nebelbindung" type="Item" source="DnD4Tyria" id="ID_D4T_RUNE_NEBELBINDUNG">
+		<description>
+			<p>Eine ätherische Glyphe, die die Silhouette des Trägers bei einem Treffer kurzzeitig in die Nebel zieht.</p>
+			<p><strong>Effekt (Rüstung/Schild):</strong> Einmal pro langer Rast kannst du als Reaktion, wenn du von einem Angriff getroffen wirst, bis zum Ende deines nächsten Zuges unsichtbar werden (der auslösende Angriff trifft noch normal).</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">1100</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">rune</set>
+			<set name="d4t:compatible_with">armor,shield</set>
+			<set name="d4t:attunement">true</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:charges_max">1</set>
+			<set name="d4t:charges_recharge">long-rest</set>
+			<set name="d4t:effect_note">Reaktion bei Treffer (1x/langer Rast): Unsichtbar bis Ende des nächsten Zuges.</set>
+		</setters>
+	</element>
+
+	<!-- ===================================================================== -->
+	<!-- KATALOG: SIGILLE (WAFFEN & SCHILDE)                                   -->
+	<!-- ===================================================================== -->
+
+	<!-- 1. Siegel der Wiederkehr (Ungewöhnlich) -->
+	<element name="Siegel der Wiederkehr" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_WIEDERKEHR">
+		<description>
+			<p>Ein magnetisch-arkanisches Luftsigill, das eine geworfene Waffe an die Hand ihres Trägers bindet.</p>
+			<p><strong>Effekt (Waffe):</strong> Besitzt die gesockelte Waffe die Eigenschaft <em>Geworfen</em>, kehrt sie unmittelbar nach einem Fernkampfangriff (egal ob Treffer oder Fehlschlag) in deine freie Hand zurück.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 50 GM | Extraktions-SG: 14).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">250</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Uncommon</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">50</set>
+			<set name="d4t:extract_dc">14</set>
+			<set name="d4t:effect_note">Geworfene Waffen kehren nach jedem Fernkampfangriff sofort in die Hand zurück.</set>
+		</setters>
+	</element>
+
+	<!-- 2. Sigill des wachsamen Blicks (Ungewöhnlich) -->
+	<element name="Sigill des wachsamen Blicks" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_WACHSAMER_BLICK">
+		<description>
+			<p>Ein taktischer Schutzfokus der Wachsamen, der gegnerische Hiebe im letzten Augenblick ablenkt.</p>
+			<p><strong>Effekt (Waffe/Schild):</strong> Solange du diese Waffe oder diesen Schild führst, kannst du deine Reaktion nutzen, um dir selbst oder einem Verbündeten innerhalb von 1,5 Metern einen Bonus von <strong>+2 auf die Rüstungsklasse</strong> gegen einen einzelnen Angriff zu verleihen, den du sehen kannst.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 50 GM | Extraktions-SG: 14).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">300</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Uncommon</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon,shield</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">50</set>
+			<set name="d4t:extract_dc">14</set>
+			<set name="d4t:effect_note">Reaktion: +2 RK für dich oder Verbündeten innerhalb von 1,5 m gegen einen sichtbaren Angriff.</set>
+		</setters>
+	</element>
+
+	<!-- 3. Sigill des Feuers (Selten) -->
+	<element name="Sigill des Feuers" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_FEUER">
+		<description>
+			<p>Eine glühende Charr-Flammengravur, die bei einem Schlag eine explosive Hitzewelle freisetzt.</p>
+			<p><strong>Effekt (Waffe):</strong> Bei einem Treffer mit dieser Waffe kannst du eine Flammenentladung auslösen: Das Ziel und jede Kreatur deiner Wahl innerhalb von 1,5 Metern um das Ziel erleiden <strong>1W6 Feuerschaden</strong>. Diese Eigenschaft hat <strong>3 Ladungen</strong> und lädt sich bei Sonnenaufgang vollständig wieder auf.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">950</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:charges_max">3</set>
+			<set name="d4t:charges_recharge">dawn</set>
+			<set name="d4t:extra_damage" type="fire" condition="1 Ladung bei Treffer (Ziel + 1,5 m Umkreis)">1d6</set>
+			<set name="d4t:effect_note">3 Ladungen (Sonnenaufgang): Bei Treffer 1W6 Feuerschaden am Ziel und gewählten Zielen in 1,5 m.</set>
+		</setters>
+	</element>
+
+	<!-- 4. Sigill der Blutlust (Selten) -->
+	<element name="Sigill der Blutlust" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_BLUTLUST">
+		<description>
+			<p>Ein blutroter Kristall, der die Lebensessenz gefallener Gegner aufnimmt und die Waffe schärft.</p>
+			<p><strong>Effekt (Waffe):</strong> Jedes Mal, wenn du mit dieser Waffe eine Kreatur (mindestens HG 1/4) auf 0 Trefferpunkte reduzierst, sammelt die Waffe einen Blutstropfen (maximal 3). Für jeden gesammelten Blutstropfen verursachen deine Angriffe mit dieser Waffe <strong>+1 zusätzlichen Schaden</strong> desselben Schadenstyps. Alle gesammelten Ladungen verfallen am Ende einer kurzen oder langen Rast.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">1100</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon</set>
+			<set name="d4t:attunement">true</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:charges_max">3</set>
+			<set name="d4t:charges_recharge">combat-stack</set>
+			<set name="d4t:effect_note">+1 Schaden pro besiegtem Gegner (HG 1/4+, max. +3), verfällt bei kurzer/langer Rast.</set>
+		</setters>
+	</element>
+
+	<!-- 5. Sigill der Lähmung (Selten) -->
+	<element name="Sigill der Lähmung" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_LAEHMUNG">
+		<description>
+			<p>Eine nervenschockende Inschrift, die die Muskeln des Gegners bei einem harten Treffer verkrampfen lässt.</p>
+			<p><strong>Effekt (Waffe):</strong> Wenn du mit dieser Waffe einen kritischen Treffer landest oder einmal pro langer Rast als Bonusaktion nach einem Treffer, muss das Ziel einen <strong>Konstitutionsrettungswurf (SG 14)</strong> ablegen. Bei einem Misserfolg wird seine Bewegungsrate bis zum Ende seines nächsten Zuges halbiert und es kann keine Reaktionen ausführen.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">900</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:charges_max">1</set>
+			<set name="d4t:charges_recharge">long-rest</set>
+			<set name="d4t:effect_note">Bei Krit oder 1x/langer Rast (Bonusaktion): KON-RW SG 14 oder halbe Bewegung + keine Reaktionen.</set>
+		</setters>
+	</element>
+
+	<!-- 6. Sigill des Geisterbanns (Ungewöhnlich) -->
+	<element name="Sigill des Geisterbanns" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_GEISTERBANN">
+		<description>
+			<p>Eine gesegnete Glyphe aus den Katakomben von Kryta, die auf die Nähe der Auferstandenen Orrianer und verlorener Seelen reagiert.</p>
+			<p><strong>Effekt (Waffe):</strong> Die Klinge leuchtet schwach türkis, sobald Untote oder Wesen aus den Nebeln innerhalb von 18 Metern sind. Gegen Untote sowie Geisterwesen verursacht diese Waffe <strong>+1W4 zusätzlichen gleißenden Schaden</strong>.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 50 GM | Extraktions-SG: 14).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">350</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Uncommon</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">50</set>
+			<set name="d4t:extract_dc">14</set>
+			<set name="d4t:extra_damage" type="radiant" condition="gegen Untote und Geisterwesen">1d4</set>
+			<set name="d4t:effect_note">Leuchtet bei Untoten/Nebelwesen in 18 m; +1W4 gleißender Schaden gegen Untote &amp; Geisterwesen.</set>
+		</setters>
+	</element>
+
+	<!-- 7. Sigill des Luftstoßes (Selten) -->
+	<element name="Sigill des Luftstoßes" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_LUFTSTOSS">
+		<description>
+			<p>Eine sturmgeladene Glyphe, die beim Aufprall eine Druckwelle entfesselt.</p>
+			<p><strong>Effekt (Waffe):</strong> Einmal pro Zug, wenn du eine Kreatur der Größe <em>Groß</em> oder kleiner mit dieser Waffe triffst, kannst du sie mit einem elektrischen Impuls bis zu <strong>3 Meter gerade von dir wegstoßen</strong> (Stärkerettungswurf SG 14 verhindert das Wegstoßen; der zusätzliche <strong>1W4 Blitzschaden</strong> wirkt dennoch).</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 100 GM | Extraktions-SG: 16).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">1050</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Rare</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon</set>
+			<set name="d4t:attunement">false</set>
+			<set name="d4t:binding_cost_gp">100</set>
+			<set name="d4t:extract_dc">16</set>
+			<set name="d4t:extra_damage" type="lightning" condition="1x pro Zug bei Treffer">1d4</set>
+			<set name="d4t:effect_note">1x/Zug bei Treffer: +1W4 Blitzschaden und 3 m zurückstoßen (STÄ-RW SG 14 gegen Stoß).</set>
+		</setters>
+	</element>
+
+	<!-- 8. Sigill der Überlegenheit (Sehr selten) -->
+	<element name="Sigill der Überlegenheit" type="Item" source="DnD4Tyria" id="ID_D4T_SIGIL_UEBERLEGENHEIT">
+		<description>
+			<p>Ein meisterhaftes Kampfsigill, das die Präzision der Klinge an die Schwachstellen des Gegners lenkt.</p>
+			<p><strong>Effekt (Waffe):</strong> Diese Waffe erzielt bereits bei einem W20-Wurf von <strong>19 oder 20</strong> einen kritischen Treffer. Zusätzlich kannst du bei einem kritischen Treffer einen der Schadenswürfel der Waffe ein weiteres Mal würfeln und zum Schaden addieren.</p>
+			<p><em>Voraussetzung zum Einsetzen/Entfernen:</em> Lange Rast, passende Werkzeug-Übung und der Zaubertrick <em>Flicken</em> (Bindungskosten: 250 GM | Extraktions-SG: 18).</p>
+		</description>
+		<setters>
+			<set name="category">Runen und Sigille</set>
+			<set name="cost" currency="gp">3800</set>
+			<set name="weight" lb="0">0</set>
+			<set name="d4t:rarity">Very Rare</set>
+			<set name="d4t:upgrade_type">sigil</set>
+			<set name="d4t:compatible_with">weapon</set>
+			<set name="d4t:attunement">true</set>
+			<set name="d4t:binding_cost_gp">250</set>
+			<set name="d4t:extract_dc">18</set>
+			<set name="d4t:crit_range">19</set>
+			<set name="d4t:crit_extra_dice">1</set>
+			<set name="d4t:effect_note">Kritischer Treffer bei 19–20; +1 zusätzlicher Waffenschadenswürfel bei Krit.</set>
+		</setters>
+	</element>
+
+</elements>

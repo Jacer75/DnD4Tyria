@@ -4,7 +4,7 @@
         <name>Kleidung</name>
         <description>Kleidung als Rüstungsersatz</description>
         <author url="">Aurora4Tyria</author>
-        <update version="1.0.0">
+        <update version="1.0.1">
             <file name="d4t-items-gear-clothing.xml" url=""/>
         </update>
     </info>
@@ -13,7 +13,7 @@
             <p>Einfache Alltagskleidung ohne jegliche Schutzwirkung – weit verbreitet unter Bauern und Handwerkern.</p>
         </description>
         <setters>
-            <set name="category">Rüstung, Kleidung</set>
+            <set name="category">Kleidung</set>
             <set name="cost" currency="sp">5</set>
             <set name="weight" lb="4">4 Pfund</set>
             <set name="slot">body</set>
@@ -29,7 +29,7 @@
             <p>Elegante Kleidung aus feinsten Stoffen, getragen von Adeligen, Diplomaten und anderen Personen mit Stand.</p>
         </description>
         <setters>
-            <set name="category">Rüstung, Kleidung</set>
+            <set name="category">Kleidung</set>
             <set name="cost" currency="gp">15</set>
             <set name="weight" lb="6">6 Pfund</set>
             <set name="slot">body</set>
@@ -45,7 +45,7 @@
             <p>Diese mit mystischen Symbolen verzierte Robe wird häufig von Zauberwirkern getragen. Sie bietet keinen physischen Schutz, erleichtert aber das Wirken von Magie.</p>
         </description>
         <setters>
-            <set name="category">Rüstung, Kleidung</set>
+            <set name="category">Kleidung</set>
             <set name="cost" currency="gp">12</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="slot">body</set>
@@ -61,7 +61,7 @@
             <p>Ein schlichtes, bodenlanges Gewand aus Wolle oder Leinen, das den Anhängern religiöser Orden vorbehalten ist.</p>
         </description>
         <setters>
-            <set name="category">Rüstung, Kleidung</set>
+            <set name="category">Kleidung</set>
             <set name="cost" currency="sp">10</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="slot">body</set>

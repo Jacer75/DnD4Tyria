@@ -4,78 +4,10 @@
       <name>Reittiere und Fahrzeuge</name>
       <description/>
         <author url="">Aurora4Tyria</author>
-      <update version="1.0">
+      <update version="1.1">
         <file name="d4t-items-mounts.xml" url="" />
       </update>
     </info>
-    <element name="Dolyak" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_DOLYAK">
-        <description>
-            <p>
-                <strong>
-                    <em>Geschwindigkeit:</em>
-                </strong> 9 m<br/>
-                <strong>
-                    <em>Tragkraft:</em>
-                </strong> 250 kg</p>
-        </description>
-        <setters>
-            <set name="category">Reittiere und Fahrzeuge</set>
-            <set name="cost" currency="gp">20</set>
-            <set name="weight" lb="0" excludeEncumbrance="true">—</set>
-            <set name="type">Mount</set>
-        </setters>
-    </element>
-    <element name="Lindwurm" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_LINDWURM">
-        <description>
-            <p>
-                <strong>
-                    <em>Geschwindigkeit:</em>
-                </strong> 9 m<br/>
-                <strong>
-                    <em>Tragkraft:</em>
-                </strong> 150 kg</p>
-        </description>
-        <setters>
-            <set name="category">Reittiere und Fahrzeuge</set>
-            <set name="cost" currency="gp">150</set>
-            <set name="weight" lb="0" excludeEncumbrance="true">—</set>
-            <set name="type">Mount</set>
-        </setters>
-    </element>
-    <element name="Asura-Konstrukt" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_ASURA_KONSTRUKT">
-        <description>
-            <p>
-                <strong>
-                    <em>Geschwindigkeit:</em>
-                </strong> 15 m<br/>
-                <strong>
-                    <em>Tragkraft:</em>
-                </strong> 100 kg</p>
-        </description>
-        <setters>
-            <set name="category">Reittiere und Fahrzeuge</set>
-            <set name="cost" currency="gp">500</set>
-            <set name="weight" lb="0" excludeEncumbrance="true">—</set>
-            <set name="type">Mount</set>
-        </setters>
-    </element>
-    <element name="Pack-Skritt" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_PACKSKRITT">
-        <description>
-            <p>
-                <strong>
-                    <em>Geschwindigkeit:</em>
-                </strong> 9 m<br/>
-                <strong>
-                    <em>Tragkraft:</em>
-                </strong> 90 kg</p>
-        </description>
-        <setters>
-            <set name="category">Reittiere und Fahrzeuge</set>
-            <set name="cost" currency="gp">10</set>
-            <set name="weight" lb="0" excludeEncumbrance="true">—</set>
-            <set name="type">Mount</set>
-        </setters>
-    </element>
     <element name="Dolyak" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_DOLYAK">
         <description>
             <p>

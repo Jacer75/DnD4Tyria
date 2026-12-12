@@ -4,7 +4,7 @@
 		<name>Tränke</name>
 		<description></description>
 		<author url="">DnD4Tyria</author>
-		<update version="0.0.3">
+		<update version="0.0.4">
 			<file name="d4t-items-potions.xml" url="" />
 		</update>
 	</info>
@@ -15,7 +15,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde eine Klettergeschwindigkeit in Höhe deiner Bewegungsrate. Während dieser Zeit hast du Vorteil auf Stärkewürfe (Athletik), die du zum Klettern ablegst.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Common</set>
@@ -29,7 +29,7 @@
 		</description>
 		<setters>
 			<set name="keywords">healing</set>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="cost" currency="gp">50</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
@@ -44,7 +44,7 @@
 		</description>
 		<setters>
 			<set name="keywords">healing</set>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -58,7 +58,7 @@
 		</description>
 		<setters>
 			<set name="keywords">healing</set>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -72,7 +72,7 @@
 		</description>
 		<setters>
 			<set name="keywords">healing</set>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Very rare</set>
@@ -85,7 +85,7 @@
 			<p><strong>Funktion:</strong> Das nächste Mal, wenn du innerhalb von 10 Minuten nach dem Trinken dieses Elixiers eine Kreatur siehst, bist du dieser Kreatur gegenüber für 1 Stunde bezaubert. Falls die Kreatur zu einer Spezies und einem Geschlecht gehört, zu denen du dich normalerweise hingezogen fühlst, betrachtest du sie für die Dauer der Bezauberung als deine wahre Liebe.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -98,7 +98,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, kannst du für 1 Stunde den Zauber Tierfreundschaft (Animal Friendship) nach Belieben wirken (Rettungswurf SG 13).</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -111,7 +111,7 @@
 			<p><strong>Funktion:</strong> Nachdem du diesen Trank getrunken hast, kannst du als Bonusaktion Feuer auf ein Ziel innerhalb von 9 m ausatmen. Das Ziel muss einen Geschicklichkeitsrettungswurf gegen SG 13 bestehen. Bei einem misslungenen Rettungswurf erleidet es 4W6 Feuerschaden, bei einem erfolgreichen halb so viel. Der Effekt endet, nachdem du das Feuer dreimal ausgeatmet hast oder nach 1 Stunde.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -124,7 +124,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1W4 Stunden den Vergrößern-Effekt des Zaubers Vergrößern/Verkleinern (Enlarge/Reduce), ohne dass Konzentration erforderlich ist.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -137,7 +137,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, verändert sich dein Stärkewert für 1 Stunde. Der Riesentyp bestimmt den Wert: Hügelriese 21, Frost- oder Steinriese 23, Feuerriese 25, Wolkenriese 27, Sturmriese 29. Hat dein Stärkewert bereits denselben oder einen höheren Wert, hat der Trank keine Wirkung.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -150,7 +150,7 @@
 			<p><strong>Funktion:</strong> Wenn du ihn trinkst, erleidest du 3W6 Giftschaden und musst einen Konstitutionsrettungswurf gegen SG 13 bestehen, andernfalls bist du vergiftet. Zu Beginn jedes deiner Züge, solange du auf diese Weise vergiftet bist, erleidest du 3W6 Giftschaden. Am Ende jedes deiner Züge kannst du den Rettungswurf wiederholen. Bei einem erfolgreichen Rettungswurf verringert sich der Giftschaden in deinen folgenden Zügen um 1W6. Das Gift endet, wenn der Schaden auf 0 sinkt.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -163,7 +163,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Säureschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -176,7 +176,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Kälteschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -189,7 +189,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Feuerschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -202,7 +202,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Machtschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -215,7 +215,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Blitzschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -228,7 +228,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen nekrotischen Schaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -241,7 +241,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Giftschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -254,7 +254,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen psychischen Schaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -267,7 +267,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Strahlenschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -280,7 +280,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde Resistenz gegen Donnerschaden.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -293,7 +293,7 @@
 			<p><strong>Funktion:</strong> Nachdem du diesen Trank getrunken hast, kannst du für 1 Stunde unter Wasser atmen.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Uncommon</set>
@@ -307,7 +307,7 @@
 		</description>
 		<setters>
 			<set name="keywords">disease</set>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -320,7 +320,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du die Wirkung des Zaubers Hellsehen (Clairvoyance).</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -333,7 +333,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1W4 Stunden den Verkleinern-Effekt des Zaubers Vergrößern/Verkleinern (Enlarge/Reduce), ohne dass Konzentration erforderlich ist.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -346,7 +346,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, verändert sich dein Stärkewert für 1 Stunde. Der Riesentyp bestimmt den Wert: Hügelriese 21, Frost- oder Steinriese 23, Feuerriese 25, Wolkenriese 27, Sturmriese 29. Hat dein Stärkewert bereits denselben oder einen höheren Wert, hat der Trank keine Wirkung.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -359,7 +359,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, verändert sich dein Stärkewert für 1 Stunde. Der Riesentyp bestimmt den Wert: Hügelriese 21, Frost- oder Steinriese 23, Feuerriese 25, Wolkenriese 27, Sturmriese 29. Hat dein Stärkewert bereits denselben oder einen höheren Wert, hat der Trank keine Wirkung.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -372,7 +372,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde die Wirkung des Zaubers Gasförmige Gestalt (Gaseous Form), ohne dass Konzentration erforderlich ist, oder bis du den Effekt als Bonusaktion beendest.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -385,7 +385,7 @@
 			<p><strong>Funktion:</strong> Für 1 Stunde, nachdem du diesen Trank getrunken hast, erhältst du 10 temporäre Trefferpunkte, die für 1 Stunde bestehen bleiben. Für dieselbe Dauer stehst du außerdem unter der Wirkung des Zaubers Segnen (Bless), ohne dass Konzentration erforderlich ist.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -399,7 +399,7 @@
 		</description>
 		<setters>
 			<set name="keywords">resistance</set>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -412,7 +412,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du die Wirkung des Zaubers Gedanken entdecken (Detect Thoughts) mit Rettungswurf SG 13.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -425,7 +425,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, verändert sich dein Stärkewert für 1 Stunde. Der Riesentyp bestimmt den Wert: Hügelriese 21, Frost- oder Steinriese 23, Feuerriese 25, Wolkenriese 27, Sturmriese 29. Hat dein Stärkewert bereits denselben oder einen höheren Wert, hat der Trank keine Wirkung.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Rare</set>
@@ -438,7 +438,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, verändert sich dein Stärkewert für 1 Stunde. Der Riesentyp bestimmt den Wert: Hügelriese 21, Frost- oder Steinriese 23, Feuerriese 25, Wolkenriese 27, Sturmriese 29. Hat dein Stärkewert bereits denselben oder einen höheren Wert, hat der Trank keine Wirkung.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Very Rare</set>
@@ -451,7 +451,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Stunde eine Fluggeschwindigkeit in Höhe deiner Bewegungsrate und kannst schweben. Befindest du dich in der Luft, wenn die Wirkung endet, fällst du, sofern du keine andere Möglichkeit hast, dich in der Luft zu halten.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Very Rare</set>
@@ -464,7 +464,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, wirst du für 1 Stunde unsichtbar. Alles, was du trägst oder bei dir führst, wird ebenfalls unsichtbar. Die Wirkung endet vorzeitig, wenn du angreifst oder einen Zauber wirkst.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Very Rare</set>
@@ -477,7 +477,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, verringert sich dein körperliches Alter um 1W6 + 6 Jahre, bis zu einem Minimum von 13 Jahren. Jedes Mal, wenn du danach erneut einen Trank der Langlebigkeit (Potion of Longevity) trinkst, besteht eine kumulative Chance von 10 Prozent, dass du stattdessen um 1W6 + 6 Jahre alterst.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Very Rare</set>
@@ -490,7 +490,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, erhältst du für 1 Minute die Wirkung des Zaubers Hast (Haste), ohne dass Konzentration erforderlich ist.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Very Rare</set>
@@ -504,7 +504,7 @@
 		</description>
 		<setters>
 			<set name="keywords">disease, poison</set>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Very Rare</set>
@@ -517,7 +517,7 @@
 			<p><strong>Funktion:</strong> Wenn du diesen Trank trinkst, verändert sich dein Stärkewert für 1 Stunde. Der Riesentyp bestimmt den Wert: Hügelriese 21, Frost- oder Steinriese 23, Feuerriese 25, Wolkenriese 27, Sturmriese 29. Hat dein Stärkewert bereits denselben oder einen höheren Wert, hat der Trank keine Wirkung.</p>
 		</description>
 		<setters>
-			<set name="category">Potions</set>
+			<set name="category">Tränke und Elixiere</set>
 			<set name="weight" lb="0.5">0,25 kg</set>
 			<set name="type">Potion</set>
 			<set name="rarity">Legendary</set>

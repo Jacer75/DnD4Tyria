@@ -3,7 +3,7 @@
     <info>
         <name>Werkzeuge</name>
         <author url="">Aurora4Tyria</author>
-        <update version="1.0">
+        <update version="1.1">
             <file name="d4t-items-tools.xml" url="" />
         </update>
     </info>
@@ -27,7 +27,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">50</set>
             <set name="weight" lb="8">8 Pfund</set>
             <set name="type">Tool</set>
@@ -54,7 +54,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">1</set>
             <set name="weight" lb="8">8 Pfund</set>
             <set name="type">Tool</set>
@@ -80,7 +80,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">20</set>
             <set name="weight" lb="9">9 Pfund</set>
             <set name="type">Tool</set>
@@ -106,7 +106,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">10</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -135,7 +135,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">8</set>
             <set name="weight" lb="6">6 Pfund</set>
             <set name="type">Tool</set>
@@ -162,7 +162,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">15</set>
             <set name="weight" lb="6">6 Pfund</set>
             <set name="type">Tool</set>
@@ -187,7 +187,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">5</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -215,7 +215,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">25</set>
             <set name="weight" lb="3">3 Pfund</set>
             <set name="type">Tool</set>
@@ -242,7 +242,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">15</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -266,7 +266,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">30</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -292,7 +292,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">5</set>
             <set name="weight" lb="3">3 Pfund</set>
             <set name="type">Tool</set>
@@ -316,7 +316,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">25</set>
             <set name="weight" lb="2">2 Pfund</set>
             <set name="type">Tool</set>
@@ -340,7 +340,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">5</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -365,7 +365,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">10</set>
             <set name="weight" lb="8">8 Pfund</set>
             <set name="type">Tool</set>
@@ -388,7 +388,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">25</set>
             <set name="weight" lb="2">2 Pfund</set>
             <set name="type">Tool</set>
@@ -412,7 +412,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">10</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -438,7 +438,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">50</set>
             <set name="weight" lb="2">2 Pfund</set>
             <set name="type">Tool</set>
@@ -463,7 +463,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">10</set>
             <set name="weight" lb="3">3 Pfund</set>
             <set name="type">Tool</set>
@@ -488,7 +488,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">20</set>
             <set name="weight" lb="8">8 Pfund</set>
             <set name="type">Tool</set>
@@ -512,7 +512,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">25</set>
             <set name="weight" lb="1">1 Pfund</set>
             <set name="type">Tool</set>
@@ -537,7 +537,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">50</set>
             <set name="weight" lb="10">10 Pfund</set>
             <set name="type">Tool</set>
@@ -563,7 +563,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">1</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -588,7 +588,7 @@
             </table>
         </description>
         <setters>
-            <set name="category">Werkzeuge</set>
+            <set name="category">Werkzeuge und Spiele</set>
             <set name="cost" currency="gm">1</set>
             <set name="weight" lb="5">5 Pfund</set>
             <set name="type">Tool</set>
@@ -601,7 +601,7 @@
   </description>
   <setters>
     <set name="keywords">spiel, würfel, glücksspiel</set>
-    <set name="category">Spiele</set>
+    <set name="category">Werkzeuge und Spiele</set>
     <set name="cost" currency="sp">1</set>
     <set name="weight" lb="0">—</set>
     <set name="type">Gaming Set</set>
@@ -615,7 +615,7 @@
   </description>
   <setters>
     <set name="keywords">spiel, polymock, strategie</set>
-    <set name="category">Spiele</set>
+    <set name="category">Werkzeuge und Spiele</set>
     <set name="cost" currency="gp">1</set>
     <set name="weight" lb="0.5">½ lb.</set>
     <set name="type">Gaming Set</set>
@@ -629,7 +629,7 @@
   </description>
   <setters>
     <set name="keywords">spiel, sandsturm, kartenspiel</set>
-    <set name="category">Spiele</set>
+    <set name="category">Werkzeuge und Spiele</set>
     <set name="cost" currency="sp">5</set>
     <set name="weight" lb="0">—</set>
     <set name="type">Gaming Set</set>

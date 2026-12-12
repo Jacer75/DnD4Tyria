@@ -4,7 +4,7 @@
         <name>Magische Gegenstände für meine Kampagne</name>
         <description>Diese Datei enthält magische Gegenstände, die in meiner Kampagne auf den Tisch kamen.</description>
         <author url="">Aurora4Tyria</author>
-        <update version="1.4.7">
+        <update version="1.4.8">
             <file name="d4t-items-gear-mycampaign01.xml" url=""/>
         </update>
     </info>
@@ -27,12 +27,14 @@
             <set name="strength">13</set>
             <set name="stealth">Nachteil</set>
             <set name="proficiency">ID_PROFICIENCY_ARMOR_PROFICIENCY_CHAIN_MAIL</set>
+            <set name="d4t:socket_slots">1</set>
+            <set name="d4t:crit_immunity">true</set>
+            <set name="d4t:effect_note">Kritische Treffer gegen dich gelten als normale Treffer.</set>
         </setters>
         <rules>
             <grant type="Grants" id="ID_INTERNAL_GRANTS_STEALTH_DISADVANTAGE"/>
             <stat name="ac:armored:armor" value="16"/>
             <stat name="speed" value="-10" bonus="armor" requirements="![str:13]"/>
-            <!--<grant type="Grants" id="ID_INTERNAL_GRANTS_CRIT_TO_NORMAL"/>-->
         </rules>
     </element>
     <element name="Stahldolch mit Siegel der Wiederkehr" type="Weapon" source="DnD4Tyria" id="ID_D4T_ITEM_DAGGER_RETURNING">
@@ -44,7 +46,7 @@
                 <strong>Funktion:</strong> Wenn der Dolch als Waffe gezogen war, kehrt er am Ende der Runde in die Hand des Trägers wieder zurück.</p>
         </description>
         <setters>
-            <set name="category">Magische Waffen</set>
+            <set name="category">Waffen</set>
             <set name="keywords">dagger</set>
             <set name="type" addition="dagger">Weapon</set>
             <set name="rarity">Uncommon</set>
@@ -53,13 +55,11 @@
             <set name="slot">onehand</set>
             <set name="range">6/18 m</set>
             <set name="damage" type="Stich">1W4</set>
-            <!--<set name="enhancement">1</set>-->
             <set name="proficiency">ID_PROFICIENCY_WEAPON_PROFICIENCY_DAGGER</set>
+            <set name="d4t:socket_slots">1</set>
+            <set name="d4t:socket">ID_D4T_SIGIL_WIEDERKEHR</set>
+            <set name="d4t:effect_note">Kehrt nach dem Werfen bzw. am Ende der Runde in die Hand des Trägers zurück.</set>
         </setters>
-        <!--<rules>
-            <stat name="weapon:attack" value="1"/>
-            <stat name="weapon:damage" value="1"/>
-        </rules>-->
     </element>
     <element name="Dolch aus Mithril" type="Weapon" source="DnD4Tyria" id="ID_D4T_ITEM_DAGGER_MITHRIL">
         <supports>ID_INTERNAL_WEAPON_CATEGORY_SIMPLE_MELEE, ID_INTERNAL_DAMAGE_TYPE_PIERCING, ID_INTERNAL_WEAPON_PROPERTY_FINESSE, ID_INTERNAL_WEAPON_PROPERTY_LIGHT, ID_INTERNAL_WEAPON_PROPERTY_THROWN</supports>
@@ -70,7 +70,7 @@
                 <strong>Funktion:</strong> Der Dolch gibt auf Angriffs- und Schadenswürfe einen Bonus von +1.</p>
         </description>
         <setters>
-            <set name="category">Magische Waffen</set>
+            <set name="category">Waffen</set>
             <set name="keywords">dagger</set>
             <set name="type" addition="dagger">Weapon</set>
             <set name="rarity">Uncommon</set>
@@ -81,11 +81,10 @@
             <set name="damage" type="Stich">1W4</set>
             <set name="enhancement">1</set>
             <set name="proficiency">ID_PROFICIENCY_WEAPON_PROFICIENCY_DAGGER</set>
+            <set name="d4t:material">mithril</set>
+            <set name="d4t:attack_bonus">1</set>
+            <set name="d4t:damage_bonus">1</set>
         </setters>
-        <!--<rules>
-            <stat name="weapon:attack" value="1"/>
-            <stat name="weapon:damage" value="1"/>
-        </rules>-->
     </element>
     <element name="Amulett der Jotun-Sternwächter" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_MAGIC_AMULET_JOTUN_STARWARDEN">
         <supports>ID_INTERNAL_ITEM_TYPE_WONDEROUS</supports>
@@ -96,11 +95,13 @@
                 <strong>Funktion:</strong> Solange du dieses Amulett trägst, erhältst du einen Bonus von +1 auf deine Zauberangriffswürfe und auf den SG deiner Zauber. Es ersetzt keinen Fokus.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Uncommon</set>
             <set name="slot">neck</set>
             <set name="weight">0</set>
             <set name="cost" currency="gp">0</set>
+            <set name="d4t:spell_attack_bonus">1</set>
+            <set name="d4t:spell_dc_bonus">1</set>
         </setters>
         <rules>
             <stat name="spellcasting:attack" value="1"/>
@@ -117,11 +118,12 @@
             <p/>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Uncommon</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="15">15 Pfund</set>
             <set name="stash" lb="500" weightless="true">true</set>
+            <set name="d4t:effect_note">Fasst bis zu 225 kg (500 Pfund) ohne Gewichtszunahme; Zugriff erfordert eine Aktion.</set>
         </setters>
     </element>
     <element name="Schild mit Sigill des wachsamen Blicks" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_MAGIC_SHIELD_WACHSAMER_BLICK">
@@ -140,6 +142,9 @@
             <set name="slot">onehand,secondary</set>
             <set name="armorClass">+2</set>
             <set name="proficiency">ID_PROFICIENCY_ARMOR_PROFICIENCY_SHIELD</set>
+            <set name="d4t:socket_slots">1</set>
+            <set name="d4t:socket">ID_D4T_SIGIL_WACHSAMER_BLICK</set>
+            <set name="d4t:effect_note">Vorteil auf Initiativewürfe.</set>
         </setters>
         <rules>
             <stat name="ac:shield" value="2" bonus="shield"/>
@@ -155,12 +160,13 @@
         </description>
         <setters>
             <set name="keywords">dunkelsicht, brille</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="0">0 Pfund</set>
             <set name="slot">head</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Ungewöhnlich</set>
+            <set name="d4t:effect_note">Dunkelsicht 18 m (oder +18 m bei vorhandener Dunkelsicht).</set>
         </setters>
         <rules>
             <grant type="Vision" id="ID_VISION_DARKVISION"/>
@@ -175,12 +181,14 @@
         </description>
         <setters>
             <set name="keywords">kontakt, mithril, signal, cox</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">10</set>
             <set name="weight" lb="0">0 Pfund</set>
             <set name="slot">none</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Ungewöhnlich</set>
+            <set name="d4t:material">mithril</set>
+            <set name="d4t:effect_note">Vibriert und leuchtet schwach als Signal von Magistra Cox.</set>
         </setters>
     </element>
     <element name="Ring der tierischen Beeinflussung" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_RING_ANIMAL_INFLUENCE">
@@ -198,12 +206,15 @@
         </description>
         <setters>
             <set name="keywords">ring, animal, influence</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">10</set>
             <set name="weight" lb="0">0 Pfund</set>
             <set name="slot">none</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Ungewöhnlich</set>
+            <set name="d4t:charges_max">3</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:effect_note">1 Ladung (Aktion, SG 13): Tierfreundschaft, Furcht (Bestien INT ≤ 3) oder Mit Tieren sprechen (1W3 bei Sonnenaufgang).</set>
         </setters>
     </element>
     <element name="Asurischer Impulsstein" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_SENDING_STONE">
@@ -215,12 +226,15 @@
         </description>
         <setters>
             <set name="keywords">kontakt, stone, sending, cox</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">10</set>
             <set name="weight" lb="0">0 Pfund</set>
             <set name="slot">none</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Ungewöhnlich</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:effect_note">1× pro Tag (Aktion): Nachricht bis 25 Wörter an Tara Cox inkl. Antwort.</set>
         </setters>
     </element>
     <element name="Großschwert der Grafen Vael" type="Weapon" source="DnD4Tyria" id="ID_D4T_ITEM_TWOHANDER_VAEL">
@@ -237,10 +251,6 @@
             <set name="damage" type="Hieb">2W6</set>
             <set name="proficiency">ID_PROFICIENCY_WEAPON_PROFICIENCY_GREATSWORD</set>
         </setters>
-        <!--<rules>
-            <stat name="weapon:attack" value="1"/>
-            <stat name="weapon:damage" value="1"/>
-        </rules>-->
     </element>
     <element name="Sylvari-Streitkolben" type="Weapon" source="DnD4Tyria" id="ID_D4T_WEAPON_SIMPLE_MELEE_SYLVARI_MACE">
         <supports>ID_INTERNAL_WEAPON_CATEGORY_SIMPLE_MELEE, ID_INTERNAL_DAMAGE_TYPE_BLUDGEONING, ID_INTERNAL_WEAPON_GROUP_MACES</supports>
@@ -283,7 +293,7 @@
                 <strong>Funktion:</strong> Du erhältst einen Bonus von +1 auf Angriffs- und Schadenswürfe mit dieser Waffe sowie einen Bonus von +1 auf Initiativewürfe.</p>
         </description>
         <setters>
-            <set name="category">Magische Waffen</set>
+            <set name="category">Waffen</set>
             <set name="rarity">Uncommon</set>
             <set name="type" addition="any">Weapon</set>
             <set name="cost" currency="gp">500</set>
@@ -292,6 +302,9 @@
             <set name="damage" type="Stich">1W8</set>
             <set name="enhancement">1</set>
             <set name="proficiency">ID_PROFICIENCY_WEAPON_PROFICIENCY_RAPIER</set>
+            <set name="d4t:attack_bonus">1</set>
+            <set name="d4t:damage_bonus">1</set>
+            <set name="d4t:effect_note">+1 auf Initiativewürfe.</set>
         </setters>
         <rules>
             <stat name="initiative" value="1"/>
@@ -306,7 +319,7 @@
                 <strong>Funktion:</strong> Du erhältst einen Bonus von +1 auf Angriffs- und Schadenswürfe mit dieser Waffe sowie einen Bonus von +1 auf Initiativewürfe. Zudem erhältst du Vorteil auf Rettungswürfe gegen die Zustände Charmed (Bezaubert) und Frightened (Verängstigt). Erfordert Einstimmung (Bindung an den Träger).</p>
         </description>
         <setters>
-            <set name="category">Magische Waffen</set>
+            <set name="category">Waffen</set>
             <set name="rarity">Rare</set>
             <set name="cost" currency="gp">1500</set>
             <set name="weight" lb="2">2 Pfund</set>
@@ -314,6 +327,11 @@
             <set name="damage" type="Stich">1W8</set>
             <set name="enhancement">1</set>
             <set name="proficiency">ID_PROFICIENCY_WEAPON_PROFICIENCY_RAPIER</set>
+            <set name="d4t:attack_bonus">1</set>
+            <set name="d4t:damage_bonus">1</set>
+            <set name="d4t:save_advantage" condition="charmed,frightened">true</set>
+            <set name="d4t:attunement">true</set>
+            <set name="d4t:effect_note">+1 auf Initiativewürfe; Vorteil auf Rettungswürfe gegen Bezaubert und Verängstigt.</set>
         </setters>
         <rules>
             <stat name="initiative" value="1"/>
@@ -330,7 +348,7 @@
                 <strong>Ranken-Fessel:</strong> Diese Waffe verfügt über 3 Ladungen. Sie erhält täglich im Morgengrauen 1d3 verbrauchte Ladungen zurück. Du kannst als Aktion eine Ladung aufwenden und eine Kreatur in einer Reichweite von 15 Fuß (4,5 m) wählen. Das Ziel muss einen Stärkerettungswurf (SG 14) bestehen. Bei einem Fehlschlag erleidet das Ziel 1d6 Stichschaden und erhält den Zustand Restrained (Festgehalten). Die Kreatur kann ihre Aktion nutzen, um den Rettungswurf am Ende ihres Zuges zu wiederholen, um den Effekt zu beenden.</p>
         </description>
         <setters>
-            <set name="category">Magische Waffen</set>
+            <set name="category">Waffen</set>
             <set name="rarity">Rare</set>
             <set name="cost" currency="gp">4000</set>
             <set name="weight" lb="2">2 Pfund</set>
@@ -354,7 +372,7 @@
                 <strong>Ranken-Fessel:</strong> Diese Waffe verfügt über 3 Ladungen. Sie erhält täglich im Morgengrauen 1d3 verbrauchte Ladungen zurück. Du kannst als Aktion eine Ladung aufwenden und eine Kreatur in einer Reichweite von 15 Fuß (4,5 m) wählen. Das Ziel muss einen Stärkerettungswurf (SG 14) bestehen. Bei einem Fehlschlag erleidet das Ziel 1d6 Stichschaden und erhält den Zustand Restrained (Festgehalten). Die Kreatur kann ihre Aktion nutzen, um den Rettungswurf am Ende ihres Zuges zu wiederholen, um den Effekt zu beenden.</p>
         </description>
         <setters>
-            <set name="category">Magische Waffen</set>
+            <set name="category">Waffen</set>
             <set name="rarity">Very Rare</set>
             <set name="cost" currency="gp">8000</set>
             <set name="weight" lb="2">2 Pfund</set>
@@ -380,7 +398,7 @@
                 <strong>Einswerden mit der Natur (Commune with Nature):</strong> Du kannst über die Waffe 1x pro Tag den Zauber <em>Einswerden mit der Natur</em> wirken. Du wirst kurzzeitig eins mit der Natur und erhältst Wissen über das umliegende Gebiet. Im Freien vermittelt dir der Zauber Kenntnisse über die Umgebung im Umkreis von 5 Kilometern. In Höhlen oder anderen natürlichen unterirdischen Umgebungen ist der Radius auf 90 Meter begrenzt. Der Zauber funktioniert nicht an Orten, an denen die Natur durch Bauwerke ersetzt wurde, etwa in Städten oder Verliesen. Du erhältst augenblicklich Kenntnis über bis zu drei Fakten deiner Wahl in Bezug auf das Gebiet, bezogen auf eines der folgenden Themen: Gelände und Gewässer; verbreitete Pflanzen, Mineralien, Tiere oder Völker; mächtige Himmlische, Feenwesen, Teufel, Elementare oder Untote; Einflüsse anderer Daseinsebenen; Gebäude.</p>
         </description>
         <setters>
-            <set name="category">Magische Waffen</set>
+            <set name="category">Waffen</set>
             <set name="rarity">Legendary</set>
             <set name="cost" currency="gp">25000</set>
             <set name="weight" lb="2">2 Pfund</set>
@@ -402,16 +420,15 @@
                 <strong>Funktion:</strong> (1× pro langer Rast): Wenn der Träger Schaden erleidet, kann er seine Reaktion verwenden, um den erlittenen Schaden zu halbieren.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Uncommon</set>
             <set name="slot">neck</set>
             <set name="weight">0</set>
             <set name="cost" currency="gp">0</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:charges_recharge">long-rest</set>
+            <set name="d4t:effect_note">Reaktion (1×/langer Rast): Erlittenen Schaden halbieren.</set>
         </setters>
-        <!--<rules>
-            <stat name="spellcasting:attack" value="1"/>
-            <stat name="spellcasting:dc" value="1"/>
-        </rules>-->
     </element>
     <element name="Pater Kallwyns Wanderbeutel" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_MAGIC_BAG_OF_HOLDING_KALLWYN">
         <supports>ID_INTERNAL_ITEM_TYPE_WONDEROUS</supports>
@@ -423,11 +440,12 @@
             <p/>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Uncommon</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="15">15 Pfund</set>
             <set name="stash" lb="500" weightless="true">true</set>
+            <set name="d4t:effect_note">Fasst bis zu 225 kg (500 Pfund) ohne Gewichtszunahme; Zugriff erfordert eine Aktion.</set>
         </setters>
     </element>
     <element name="Königliches Medaillon von Kryta" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_MEDAILLON_KRYTA">
@@ -440,27 +458,11 @@
             <p/>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Legendary</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="15">1 Pfund</set>
-            <!--<set name="stash" lb="500" weightless="true">true</set>-->
-        </setters>
-    </element>
-    <element name="Medaillon" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_MEDAILLON_KRYTA">
-        <supports>ID_INTERNAL_ITEM_TYPE_WONDEROUS</supports>
-        <description>
-            <p>
-                <strong>Beschreibung:</strong> Ein schweres Medaillon aus Gold und weißem Stein, mit einer Gravur des alten krytanischen Wappens.</p>
-            <!--<p>
-                <strong>Funktion:</strong> Das Medaillon zeigt das Abbild des legitimen Herrsches von Kryta.</p>-->
-        </description>
-        <setters>
-            <set name="category">Magische Gegenstände</set>
-            <set name="rarity">Legendary</set>
-            <set name="cost" currency="gp">0</set>
-            <set name="weight" lb="15">1 Pfund</set>
-            <!--<set name="stash" lb="500" weightless="true">true</set>-->
+            <set name="d4t:effect_note">Zeigt das Abbild des legitimen Herrschers von Kryta.</set>
         </setters>
     </element>
     <element name="Symbol der Dwayna-Priesterschaft" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_DWAYNA_SYMBOL">
@@ -477,16 +479,14 @@
                 oder eine beliebige Kombination, deren Gesamtstufe 4 nicht überschreitet. Nur Zauber, die Leben schützen, stärken oder bewahren, können im Symbol gespeichert werden (z. B. Heilzauber, Schutzzauber, unterstützende Magie nach Ermessen des Spielleiters). Ein gespeicherter Zauber kann als Aktion gewirkt werden. Das Symbol entlädt sich nicht von selbst. Gespeicherte Magie verbleibt im Kristall, bis sie gewirkt wird.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Rare</set>
             <set name="slot">neck</set>
             <set name="weight">0</set>
             <set name="cost" currency="gp">0</set>
+            <set name="d4t:charges_max">4</set>
+            <set name="d4t:effect_note">Speichert bis zu 4 Zaubergrade (Heil-/Schutz-/Unterstützungsmagie); gespeicherter Zauber als Aktion wirkbar.</set>
         </setters>
-        <!--<rules>
-            <stat name="spellcasting:attack" value="1"/>
-            <stat name="spellcasting:dc" value="1"/>
-        </rules>-->
     </element>
     <element name="Trank des Frostzorns" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_POTION_FROSTMIGHT">
         <description>
@@ -497,12 +497,13 @@
         </description>
         <setters>
             <set name="keywords">might</set>
-            <set name="category">Potions</set>
+            <set name="category">Tränke und Elixiere</set>
             <set name="cost" currency="gp">50</set>
             <set name="weight" lb="0.5">0,25 kg</set>
             <set name="type">Potion</set>
             <set name="rarity">Common</set>
             <set name="stackable">true</set>
+            <set name="d4t:effect_note">1 Std.: Vorteil auf STÄ-Würfe, +2 Nahkampfschaden, Kälteresistenz; danach 1 Stufe Erschöpfung.</set>
         </setters>
     </element>
     <element name="Trank der Winterstandhaftigkeit" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_POTION_FROSTRESISTANCE">
@@ -514,12 +515,13 @@
         </description>
         <setters>
             <set name="keywords">might</set>
-            <set name="category">Potions</set>
+            <set name="category">Tränke und Elixiere</set>
             <set name="cost" currency="gp">50</set>
             <set name="weight" lb="0.5">0,25 kg</set>
             <set name="type">Potion</set>
             <set name="rarity">Common</set>
             <set name="stackable">true</set>
+            <set name="d4t:effect_note">10 Min.: Vorteil auf KON-Rettungswürfe, 2W6 + KON-Mod temporäre Trefferpunkte.</set>
         </setters>
     </element>
     <element name="Elementarjuwel (Blauer Saphir)" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_ELEMENTAL_GEM_BLUE_SAPPHIRE">
@@ -532,10 +534,12 @@
             <p/>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Uncommon</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="0">0</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:effect_note">Aktion (einmalig): Beschwört ein Luftelementar (wie Elementar beschwören), zerfällt danach.</set>
         </setters>
     </element>
     <element name="Stab der Magieentdeckung" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_WAND_MAGIC_DETECTION">
@@ -548,10 +552,13 @@
             <p/>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Uncommon</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="0">0</set>
+            <set name="d4t:charges_max">3</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:effect_note">1 Ladung (Aktion): Magie entdecken (Regeneration: 1W3 im Morgengrauen).</set>
         </setters>
     </element>
     <element name="Schlüsselstein der Ekklesiarchie" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_SCHLUESSELSTEIN_EKKLESIARCHIE">
@@ -564,11 +571,11 @@
             <p/>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Legendary</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="1">1 Pfund</set>
-            <!--<set name="stash" lb="500" weightless="true">true</set>-->
+            <set name="d4t:effect_note">Uralter göttlicher Fokus/Schlüssel (außerweltlicher Mechanismus).</set>
         </setters>
     </element>
     <element name="Fragmentiertes Stadtbuch von Lethan" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_STADTBUCH_LETHAN">
@@ -603,12 +610,16 @@
         </description>
         <setters>
             <set name="keywords">perle, kraft, pearl, power</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Uncommon</set>
             <set name="cost" currency="gp">500</set>
             <set name="weight" lb="0">0 Pfund</set>
             <set name="attunement">true</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:attunement" requirement="Zauberwirker">true</set>
+            <set name="d4t:effect_note">Aktion (1×/Morgengrauen): Stellt einen verbrauchten Zauberplatz bis zum 3. Grad wieder her.</set>
         </setters>
     </element>
     <element name="Amulett der Gesundheit (Amulet of Health)" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_AMULET_OF_HEALTH">
@@ -620,13 +631,15 @@
         </description>
         <setters>
             <set name="keywords">amulett, gesundheit, constitution</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">4000</set>
             <set name="weight" lb="1">1 Pfund</set>
             <set name="slot">neck</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Rare</set>
             <set name="attunement">true</set>
+            <set name="d4t:attunement">true</set>
+            <set name="d4t:effect_note">Setzt den Konstitutionswert auf 19 (wenn niedriger).</set>
         </setters>
         <rules>
             <stat name="constitution:score:set" value="19" bonus="base"/>
@@ -643,7 +656,7 @@
         </description>
         <setters>
             <set name="keywords">staff, withering, necro</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">8000</set>
             <set name="weight" lb="4">4 Pfund</set>
             <set name="slot">onehand</set>
@@ -655,6 +668,11 @@
             <set name="damage" type="Wucht">1W6</set>
             <set name="versatile">1W8</set>
             <set name="proficiency">ID_PROFICIENCY_WEAPON_PROFICIENCY_QUARTERSTAFF</set>
+            <set name="d4t:charges_max">3</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:attunement" requirement="Kleriker, Druide oder Hexenmeister">true</set>
+            <set name="d4t:extra_damage" type="necrotic" condition="1 Ladung bei Treffer">2d10</set>
+            <set name="d4t:effect_note">1 Ladung bei Treffer: +2W10 nekrotischer Schaden und KON-RW SG 15 oder 1 Std. Nachteil auf STÄ-/KON-Würfe und -Rettungswürfe.</set>
         </setters>
     </element>
     <element name="Gewand der Hundert Augen (Robe of Eyes)" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_ROBE_OF_EYES">
@@ -666,17 +684,17 @@
                 <strong>Funktion:</strong> Du hast Vorteil auf Wahrnehmungsprobem, die auf Sicht basieren. Du kannst nicht überrascht werden. Du hast Dunkelsicht mit einer Reichweite von 120 Fuß (36 m). Du kannst unsichtbare Kreaturen und Objekte sowie in die Ätherische Ebene sehen, ebenfalls bis zu 120 Fuß. Wenn der Zauber Light auf die Robe oder Daylight innerhalb von 5 Fuß gewirkt wird, bist du für 1 Minute blind (Konstitution SG 11 bzw. 15 am Ende deines Zugs, um den Effekt zu beenden). Die Augen der Robe können nicht geschlossen werden.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Rare</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="4">4 Pfund</set>
 			<set name="slot">shoulders</set>
             <set name="attunement">true</set>
+            <set name="d4t:attunement">true</set>
+            <set name="d4t:effect_note">Vorteil auf Sicht-Wahrnehmung; nicht überraschbar; Dunkelsicht und Sicht auf Unsichtbares/Ätherebene 36 m.</set>
         </setters>
         <rules>
             <grant type="Vision" id="ID_VISION_DARKVISION" />
-            <!--<grant type="Vision" id="ID_VISION_SEE_INVISIBILITY"/>-->
-            <!--<grant type="Grants" id="ID_INTERNAL_GRANTS_PERCEPTION_ADVANTAGE"/>-->
         </rules>
     </element>
     <element name="Gewand der Ewigen Sterne (Robe of Stars)" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_ROBE_OF_STARS">
@@ -688,12 +706,17 @@
                 <strong>Funktion:</strong> Du erhältst einen Bonus von +1 auf alle Rettungswürfe. Du kannst eine Aktion nutzen, um in die Astralebene zu wechseln oder von dort zurückzukehren. Zudem kannst du als Aktion einen Brokat-Stern abziehen, um den Zauber Magic Missile auf dem 5. Grad zu wirken. Täglich in der Abenddämmerung erscheinen 1d6 verbrauchte Sterne wieder auf der Robe.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Very Rare</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="4">4 Pfund</set>
             <set name="slot">body</set>
             <set name="attunement">true</set>
+            <set name="d4t:save_bonus" ability="all">1</set>
+            <set name="d4t:charges_max">6</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:attunement">true</set>
+            <set name="d4t:effect_note">+1 auf alle Rettungswürfe; Astralebenenwechsel (Aktion); 6 Sterne für Magisches Geschoss (5. Grad, 1W6 bei Abenddämmerung).</set>
         </setters>
         <rules>
             <stat name="save:all" value="1"/>
@@ -708,29 +731,16 @@
                 <strong>Funktion:</strong> Die Robe hat 3 Ladungen (Regeneration: 1d3 im Morgengrauen). Als Aktion kannst du 1 Ladung nutzen: Bis zum Ende deines nächsten Zuges strahlst du helles Licht (30 Fuß) und dämmriges Licht (weitere 30 Fuß) aus. Angreifer, die dich sehen können, haben Nachteil auf Angriffswürfe gegen dich. Kreaturen im hellen Licht müssen einen Weisheits-Rettungswurf (SG 15) bestehen oder sind betäubt (Stunned).</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Very Rare</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="4">4 Pfund</set>
             <set name="slot">body</set>
             <set name="attunement">true</set>
-        </setters>
-    </element>
-    <element name="Trank der Vitalität (Potion of Vitality)" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_POTION_OF_VITALITY">
-        <description>
-            <p>
-                <strong>Beschreibung:</strong> Die purpurrote Flüssigkeit dieses Tranks pulsiert regelmäßig mit dumpfem Licht und erinnert an einen Herzschlag.</p>
-            <p>
-                <strong>Funktion:</strong> Wenn du diesen Trank trinkst, entfernt er jede Erschöpfung, unter der du leidest, und heilt jede Krankheit oder Vergiftung, die dich betrifft. Für die nächsten 24 Stunden erhältst du bei jedem Trefferwürfel, den du ausgibst, die maximale Anzahl an Trefferpunkten zurück.</p>
-        </description>
-        <setters>
-            <set name="keywords">vitality, heartbeat</set>
-            <set name="category">Potions</set>
-            <set name="cost" currency="gp">1000</set>
-            <set name="weight" lb="0.5">0,25 kg</set>
-            <set name="type">Potion</set>
-            <set name="rarity">Very Rare</set>
-            <set name="stackable">true</set>
+            <set name="d4t:charges_max">3</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:attunement">true</set>
+            <set name="d4t:effect_note">1 Ladung (Aktion): Helles Licht (9 m), Angreifer haben Nachteil, WEI-RW SG 15 oder betäubt (1W3 im Morgengrauen).</set>
         </setters>
     </element>
     <element name="Schutzschriftrolle (Untote)" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_SCROLL_OF_PROTECTION_UNDEAD">
@@ -742,11 +752,13 @@
                 <strong>Funktion:</strong> Das Lesen der Schriftrolle als Aktion hüllt dich in eine unsichtbare Barriere ein, die sich von dir ausbreitet und einen Zylinder mit einem Radius von 1,5m und einer Höhe von 3m bildet. Für 5 Minuten verhindert diese Barriere, dass Kreaturen des angegebenen Typs den Zylinder betreten oder irgendetwas darin beeinflussen. Der Zylinder bewegt sich mit dir und bleibt auf dich zentriert. Wenn du dich jedoch so bewegst, dass sich eine Kreatur des angegebenen Typs innerhalb des Zylinders befinden würde, endet der Effekt. Eine Kreatur kann versuchen, die Barriere zu überwinden, indem sie eine Aktion nutzt, um einen Charisma-Wurf (SG 15) durchzuführen. Bei Erfolg wird die Kreatur nicht mehr von der Barriere beeinflusst.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">500</set>
             <set name="weight" lb="0">0 kg</set>
             <set name="type">Scroll</set>
             <set name="rarity">Rare</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:effect_note">Aktion (einmalig): 5 Min. Schutzbarriere (1,5 m Radius) gegen Untote (CHA-Wurf SG 15 zum Überwinden).</set>
         </setters>
     </element>
     <element name="Amulett der Seelenwacht" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_MAGIC_AMULET_SOUL_WARD">
@@ -758,11 +770,13 @@
                 <strong>Funktion:</strong> Dieses Amulett besitzt 1 Ladung. Wenn du Schaden erleidest, der deine Trefferpunkte auf 0 reduzieren würde, sinken sie stattdessen auf 1 und die Ladung wird verbraucht. Das Amulett ist dann nicht mehr magisch und hat noch einen Wert von 50gp.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Rare</set>
             <set name="slot">neck</set>
             <set name="weight" lb="1">0,45 kg</set>
             <set name="cost" currency="gp">0</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:effect_note">1 Ladung (einmalig): Bei Reduktion auf 0 TP stattdessen auf 1 TP fallen.</set>
         </setters>
     </element>
     <element name="Umhang des Wolfs" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_WONDEROUS_UMHANG_DES_WOLFS">
@@ -774,12 +788,15 @@
                 <strong>Funktion:</strong> Du erhältst einen Bonus von +1 auf deine RK und deine Rettungswürfe, solange du diesen Umhang trägst. Erfordert Einstimmung.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Uncommon</set>
             <set name="slot">back</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="3">3 Pfund</set>
+            <set name="d4t:ac_bonus">1</set>
+            <set name="d4t:save_bonus" ability="all">1</set>
+            <set name="d4t:attunement">true</set>
         </setters>
         <rules>
             <stat name="ac:misc" value="1"/>
@@ -800,12 +817,13 @@
                 <strong>Funktion:</strong> Während sie brennt, verbraucht diese Kapuzenlaterne in 6 Stunden 0,5 l Öl. Sie wirft helles Licht in einem Radius von 9 m und dämmriges Licht in weiteren 9 m. Unsichtbare Kreaturen und Objekte werden sichtbar, solange sie sich im hellen Licht der Laterne befinden. Du kannst eine Aktion nutzen, um die Haube zu senken, wodurch sich das Licht auf dämmriges Licht in einem Radius von 1,5 m reduziert.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="keywords">licht, unsichtbarkeit, laterne</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Uncommon</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="2">2 Pfund</set>
+            <set name="d4t:effect_note">Macht unsichtbare Kreaturen und Objekte im hellen Licht (9 m Radius) sichtbar.</set>
         </setters>
     </element>
     <element name="Siegelring der Stalskjeggs" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_RING_STALSKJEGGS">
@@ -817,11 +835,14 @@
                 <strong>Funktion:</strong> Der Ring besitzt 3 Ladungen und regeneriert täglich bei Sonnenaufgang 1W3 verbrauchte Ladungen. Während du den Ring trägst, kannst du eine Aktion verwenden und 1 Ladung ausgeben, um den Zauber Tierfreundschaft (Rettungswurf-SG 13) zu wirken. Das Ziel (ein Tier mit Intelligenz 3 oder niedriger) muss einen Weisheitsrettungswurf gegen SG 13 bestehen oder wird für 24 Stunden bezaubert (Charmed). Der Zauber endet vorzeitig, wenn du oder deine Gefährten dem Tier Schaden zufügen.</p>
         </description>
         <setters>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Unique</set>
             <set name="cost" currency="gp">500</set>
             <set name="weight" lb="0">—</set>
             <set name="slot">ring</set>
+            <set name="d4t:charges_max">3</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:effect_note">1 Ladung (Aktion): Tierfreundschaft (WEI-RW SG 13, 24 Std.; Regeneration: 1W3 bei Sonnenaufgang).</set>
         </setters>
     </element>
     <element name="Robe der Anpassung" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_ROBE_DER_ANPASSUNG">
@@ -833,11 +854,13 @@
                 <strong>Funktion:</strong> Diese Robe erfordert Einstimmung. Du kannst als Aktion die Magie des Gewandes nutzen, um die Effekte des Zaubers Selbstverkleidung (Disguise Self) auf dich zu wirken. Dieser Effekt hält so lange an, bis du ihn willentlich beendest, die Robe ablegst oder stirbst. Solange du die Robe trägst, hast du Vorteil auf Geschicklichkeitsprüfungen für Heimlichkeit, um dich zu verstecken. Wenn du versuchst, dich während der Bewegung zu verstecken, wird deine Bewegungsrate dabei nicht halbiert.</p>
         </description>
         <setters>
-            <set name="category">Wundergegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Uncommon</set>
             <set name="cost" currency="gp">1500</set>
             <set name="weight" lb="4">4 Pfund</set>
             <set name="slot">body</set>
+            <set name="d4t:attunement">true</set>
+            <set name="d4t:effect_note">Aktion: Selbstverkleidung; Vorteil auf Heimlichkeit zum Verstecken ohne halbierte Bewegung.</set>
         </setters>
     </element>
     <element name="Robe der Verschiebung" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_ROBE_DER_VERSCHIEBUNG">
@@ -849,11 +872,13 @@
                 <strong>Funktion:</strong> Diese Robe erfordert Einstimmung. Das Gewebe projiziert eine optische Täuschung deiner selbst direkt neben deiner tatsächlichen Position, wodurch alle Kreaturen Nachteil auf Angriffswürfe gegen dich haben. Wenn du Schaden erleidest, wird dieser Verschiebungseffekt deaktiviert und bleibt bis zum Beginn du deines nächsten Zuges inaktiv. Der Effekt funktioniert ebenfalls nicht, wenn du kampfunfähig bist, deine Bewegungsrate 0 beträgt oder du anderweitig an der Bewegung gehindert wirst, beispielsweise durch den Zustand festgesetzt.</p>
         </description>
         <setters>
-            <set name="category">Wundergegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="rarity">Rare</set>
             <set name="cost" currency="gp">4000</set>
             <set name="weight" lb="4">4 Pfund</set>
             <set name="slot">body</set>
+            <set name="d4t:attunement">true</set>
+            <set name="d4t:effect_note">Angriffe gegen dich haben Nachteil (setzt nach erlittenem Schaden bis Beginn des nächsten Zuges aus).</set>
         </setters>
     </element>
     <element name="Ring der Botschaft (Ring of Message)" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_RING_OF_MESSAGE">
@@ -866,12 +891,14 @@
         </description>
         <setters>
             <set name="keywords">ring, message, botschaft</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">10</set>
             <set name="weight" lb="0">0 Pfund</set>
             <set name="slot">none</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Ungewöhnlich</set>
+            <set name="d4t:attunement">false</set>
+            <set name="d4t:effect_note">Aktion: Wirkt den Zaubertrick Botschaft (Reichweite 120 Fuß / 36 m).</set>
         </setters>
     </element>
     <element name="Visage des Terrors" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_VISAGE_DES_TERRORS">
@@ -884,12 +911,13 @@
         </description>
         <setters>
             <set name="keywords">maske, terror, visage, furcht, reaktion</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="2">2 Pfund</set>
             <set name="slot">head</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Uncommon</set>
+            <set name="d4t:effect_note">Reaktion: Nahkampfangreifer hat Nachteil (falls nicht furchtimmun); Gedankenschild; Dunkelsicht 18 m.</set>
         </setters>
     </element>
     <element name="Maske des Schattens" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_MASKE_DES_SCHATTENS">
@@ -902,12 +930,15 @@
         </description>
         <setters>
             <set name="keywords">maske, schatten, unsichtbarkeit, heimlichkeit, dunkelsicht, gedankenschild</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="2">2 Pfund</set>
             <set name="slot">head</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Rare</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:effect_note">Vorteil auf Heimlichkeit; 1×/Tag Unsichtbarkeit (selbst); Gedankenschild; Dunkelsicht 18 m.</set>
         </setters>
         <rules>
             <grant type="Vision" id="ID_VISION_DARKVISION"/>
@@ -923,12 +954,13 @@
         </description>
         <setters>
             <set name="keywords">kommunikation, orr, nekromantie, stein, tharal</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="1">1 Pfund</set>
             <set name="slot">none</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Rare</set>
+            <set name="d4t:effect_note">Zweiwege-Kommunikationsanker an Tharal, den flüsternden Wind.</set>
         </setters>
     </element>
     <element name="Ring der Zuflucht" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_RING_DER_ZUFLUCHT">
@@ -941,12 +973,15 @@
         </description>
         <setters>
             <set name="keywords">ring, zuflucht, teleportation, reaktion, ruestungsklasse</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="0">0 Pfund</set>
             <set name="slot">ring</set>
             <set name="type">Ring</set>
             <set name="rarity">Rare</set>
+            <set name="d4t:charges_max">1</set>
+            <set name="d4t:charges_recharge">dawn</set>
+            <set name="d4t:effect_note">Reaktion bei Schaden (1×/Tag): Bis 9 m teleportieren und +5 RK bis Beginn des nächsten Zuges.</set>
         </setters>
     </element>
     <element name="Amulett der Zungen" type="Magic Item" source="DnD4Tyria" id="ID_D4T_MAGIC_ITEM_AMULETT_DER_ZUNGEN_UND_BEEINFLUSSUNG">
@@ -959,12 +994,15 @@
         </description>
         <setters>
             <set name="keywords">amulett, zungen, beeinflussung, person bezaubern, befehl, zauber</set>
-            <set name="category">Magische Gegenstände</set>
+            <set name="category">Wundergegenstände &amp; Magie</set>
             <set name="cost" currency="gp">0</set>
             <set name="weight" lb="1">1 Pfund</set>
             <set name="slot">neck</set>
             <set name="type">Wondrous Item</set>
             <set name="rarity">Rare</set>
+            <set name="d4t:charges_max">4</set>
+            <set name="d4t:charges_recharge">long-rest</set>
+            <set name="d4t:effect_note">Je 2× pro Rast ohne Komponenten: Person bezaubern (SG 15) und Befehl (SG 15).</set>
         </setters>
     </element>
 </elements>

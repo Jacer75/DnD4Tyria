@@ -13,6 +13,7 @@
     <source href="d4t-items-tools.xml" />
     <source href="d4t-items-instrument.xml" />
     <source href="d4t-items-mounts.xml" />
+    <source href="d4t-items-runes-sigills.xml" />
     <source href="d4t-items-food-staple.xml" />
     <source href="d4t-items-gear-mycampaign01.xml" />
 </items_manifest>

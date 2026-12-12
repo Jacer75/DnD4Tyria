@@ -4,7 +4,7 @@
         <name>Ausrüstung</name>
         <description>Alltags- und Abenteurerausrüstung für das DnD4Tyria-Projekt</description>
         <author url="">Aurora4Tyria</author>
-        <update version="1.0.0">
+        <update version="1.0.1">
             <file name="d4t-items-gear.xml" url=""/>
         </update>
     </info>
@@ -361,46 +361,6 @@
             <set name="cost" currency="gp">25</set>
             <set name="weight" lb="12">5,4 kg</set>
             <set name="stackable">true</set>
-        </setters>
-    </element>
-    <element name="Kleidung, gewöhnlich" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_CLOTHES_COMMON">
-        <description>
-            <p>Einfache Kleidung, wie sie von Handwerkern oder Bauern getragen wird.</p>
-        </description>
-        <setters>
-            <set name="category">Abenteuerausrüstung</set>
-            <set name="cost" currency="sp">5</set>
-            <set name="weight" lb="3">1,4 kg</set>
-        </setters>
-    </element>
-    <element name="Kleidung, Kostüm" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_CLOTHES_COSTUME">
-        <description>
-            <p>Auffällige oder thematische Kleidung für Auftritte, Verkleidungen oder gesellschaftliche Anlässe.</p>
-        </description>
-        <setters>
-            <set name="category">Abenteuerausrüstung</set>
-            <set name="cost" currency="gp">5</set>
-            <set name="weight" lb="4">1,8 kg</set>
-        </setters>
-    </element>
-    <element name="Kleidung, fein" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_CLOTHES_FINE">
-        <description>
-            <p>Kleidung aus edlen Stoffen, wie sie von Adligen oder reichen Händlern getragen wird.</p>
-        </description>
-        <setters>
-            <set name="category">Abenteuerausrüstung</set>
-            <set name="cost" currency="gp">15</set>
-            <set name="weight" lb="6">2,7 kg</set>
-        </setters>
-    </element>
-    <element name="Kleidung, Reisende" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_CLOTHES_TRAVELERS">
-        <description>
-            <p>Robuste Kleidung für lange Reisen – wetterfest und funktional.</p>
-        </description>
-        <setters>
-            <set name="category">Abenteuerausrüstung</set>
-            <set name="cost" currency="gp">2</set>
-            <set name="weight" lb="4">1,8 kg</set>
         </setters>
     </element>
     <element name="Komponententasche" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_COMPONENTPOUCH">
@@ -835,17 +795,6 @@
             <set name="category">Abenteuerausrüstung</set>
             <set name="cost" currency="gp">2</set>
             <set name="weight" lb="10">4,5 kg</set>
-            <set name="stackable">true</set>
-        </setters>
-    </element>
-    <element name="Heiltrank" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_POTIONOFHEALING">
-        <description>
-            <p>Wer diese rote Flüssigkeit trinkt, stellt 2W4 + 2 Trefferpunkte wieder her. Einnahme oder Verabreichung dauert eine Aktion.</p>
-        </description>
-        <setters>
-            <set name="category">Abenteuerausrüstung</set>
-            <set name="cost" currency="gp">50</set>
-            <set name="weight" lb="0.5">0,23 kg</set>
             <set name="stackable">true</set>
         </setters>
     </element>

@@ -3,8 +3,9 @@
     <info>
         <author>Aurora4Tyria</author>
         <author url=""/>
-        <update/>
-        <file name="d4t-items-food-staple.xml" url=""/>
+        <update version="1.0.1">
+            <file name="d4t-items-food-staple.xml" url=""/>
+        </update>
         <supports>Item</supports>
     </info>
     <!-- Grade 1: Grundnahrungsmittel / Zutaten -->
@@ -412,22 +413,6 @@
     <set name="grade">3</set>
     <set name="region">Kühle Regionen und Wintergärten (Zittergipfel-Vorland, Ascalon).</set>
     <set name="dc">15</set>
-  </setters>
-</element>
-
-<element name="Portobellopilz" type="Item" source="DnD4Tyria" id="ID_D4T_ITEM_FOOD_STAPLE_PORTOBELLO_G3">
-  <description>
-    <p>Fleischiger Speisepilz mit kräftigem Aroma und „Biss“.</p>
-  </description>
-  <setters>
-    <set name="category">Grundnahrungsmittel</set>
-    <set name="cost" currency="cp">5</set>
-    <set name="weight" lb="0.3">0,15 kg</set>
-    <set name="stackable">true</set>
-    <set name="type">Wachsamkeit und Instinkt (Wisdom)</set>
-    <set name="grade">3</set>
-    <set name="region">Schattige Wälder (Caledon, Maguuma-Rand), nicht überall zuverlässig.</set>
-    <set name="dc">14</set>
   </setters>
 </element>
 

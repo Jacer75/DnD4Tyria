@@ -4,8 +4,8 @@
         <name>Kleidung</name>
         <description>Kleidung als Rüstungsersatz</description>
         <author url="">Aurora4Tyria</author>
-        <update version="1.0.0">
-            <file name="d4t-gear-clothing.xml" url=""/>
+        <update version="1.0.1">
+            <file name="d4t-items-gear-lightarmor.xml" url=""/>
         </update>
     </info>
     <!-- Leichte Rüstungen als Items definiert -->
@@ -15,7 +15,7 @@
             <p>Gepolsterte Rüstung besteht aus gesteppten Lagen Stoff und Wattierung.</p>
         </description>
         <setters>
-            <set name="category">Rüstung. leicht</set>
+            <set name="category">Rüstung, leicht</set>
             <set name="cost" currency="gp">5</set>
             <set name="weight" lb="8">8 Pfund</set>
             <set name="slot">body</set>
@@ -36,7 +36,7 @@
             <p>Der Brustpanzer und die Schulterstücke dieser Rüstung bestehen aus Leder, das durch Kochen in Öl gehärtet wurde. Der Rest der Rüstung besteht aus weicheren, flexibleren Materialien.</p>
         </description>
         <setters>
-            <set name="category">Rüstung. leicht</set>
+            <set name="category">Rüstung, leicht</set>
             <set name="cost" currency="gp">10</set>
             <set name="weight" lb="10">10 Pfund</set>
             <set name="slot">body</set>
@@ -55,7 +55,7 @@
             <p>Diese Rüstung besteht aus robustem, aber flexiblem Leder und ist mit eng gesetzten Nieten oder Metallstiften verstärkt.</p>
         </description>
         <setters>
-            <set name="category">Rüstung. leicht</set>
+            <set name="category">Rüstung, leicht</set>
             <set name="cost" currency="gp">45</set>
             <set name="weight" lb="13">13 Pfund</set>
             <set name="slot">body</set>
