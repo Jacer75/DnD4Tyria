@@ -18,12 +18,12 @@ export const ABILITY_KEYS = [
 ];
 
 export const ABILITY_META = {
-    strength: { key: 'strength', short: 'STR', label: 'Stärke' },
-    dexterity: { key: 'dexterity', short: 'GES', label: 'Geschicklichkeit' },
-    constitution: { key: 'constitution', short: 'KON', label: 'Konstitution' },
-    intelligence: { key: 'intelligence', short: 'INT', label: 'Intelligenz' },
-    wisdom: { key: 'wisdom', short: 'WEI', label: 'Weisheit' },
-    charisma: { key: 'charisma', short: 'CHA', label: 'Charisma' }
+    strength: { key: 'strength', short: 'STR', label: 'Stärke', en: 'Strength' },
+    dexterity: { key: 'dexterity', short: 'GES', label: 'Geschicklichkeit', en: 'Dexterity' },
+    constitution: { key: 'constitution', short: 'KON', label: 'Konstitution', en: 'Constitution' },
+    intelligence: { key: 'intelligence', short: 'INT', label: 'Intelligenz', en: 'Intelligence' },
+    wisdom: { key: 'wisdom', short: 'WEI', label: 'Weisheit', en: 'Wisdom' },
+    charisma: { key: 'charisma', short: 'CHA', label: 'Charisma', en: 'Charisma' }
 };
 
 export const SKILLS_LIST = [
@@ -49,7 +49,7 @@ export const SKILLS_LIST = [
 
 const SKILL_ID_MATCHERS = [
     { key: 'acrobatics', pattern: /SKILL_ACROBATICS$/i },
-    { key: 'animal handling', pattern: /SKILL_ANIMAL_HANDLING$/i },
+    { key: 'animal handling', pattern: /SKILL_ANIMAL_?HANDLING$/i },
     { key: 'arcana', pattern: /SKILL_ARCANA$/i },
     { key: 'athletics', pattern: /SKILL_ATHLETICS$/i },
     { key: 'deception', pattern: /SKILL_DECEPTION$/i },
@@ -63,7 +63,7 @@ const SKILL_ID_MATCHERS = [
     { key: 'performance', pattern: /SKILL_PERFORMANCE$/i },
     { key: 'persuasion', pattern: /SKILL_PERSUASION$/i },
     { key: 'religion', pattern: /SKILL_RELIGION$/i },
-    { key: 'sleight of hand', pattern: /SKILL_SLEIGHT_OF_HAND$/i },
+    { key: 'sleight of hand', pattern: /SKILL_SLEIGHT_?OF_?HAND$/i },
     { key: 'stealth', pattern: /SKILL_STEALTH$/i },
     { key: 'survival', pattern: /SKILL_SURVIVAL$/i }
 ];
@@ -115,6 +115,38 @@ function sanitizePortraitUrl(rawPortrait) {
     return val;
 }
 
+function detectBase64ImageMime(b64) {
+    if (b64.startsWith('/9j/')) return 'image/jpeg';
+    if (b64.startsWith('iVBOR')) return 'image/png';
+    if (b64.startsWith('R0lGOD')) return 'image/gif';
+    if (b64.startsWith('UklGR')) return 'image/webp';
+    return 'image/png';
+}
+
+function parsePortraitUrl(displayEl, appearanceEl) {
+    const portraitNode =
+        getDirectChild(displayEl, 'portrait') || getDirectChild(appearanceEl, 'portrait');
+    if (!portraitNode) {
+        const fallbackText = getChildText(appearanceEl, 'portrait');
+        return sanitizePortraitUrl(fallbackText);
+    }
+
+    const base64Text = getChildText(portraitNode, 'base64').replace(/\s+/g, '');
+    if (base64Text) {
+        if (base64Text.startsWith('data:image/')) return base64Text;
+        const mime = detectBase64ImageMime(base64Text);
+        return `data:${mime};base64,${base64Text}`;
+    }
+
+    const urlText = getChildText(portraitNode, 'url');
+    if (urlText) return sanitizePortraitUrl(urlText);
+
+    if (portraitNode.children.length === 0) {
+        return sanitizePortraitUrl(portraitNode.textContent);
+    }
+    return '';
+}
+
 function parseCurrency(buildEl, inputEl, equipmentEl) {
     const currencyNode =
         getDirectChild(equipmentEl, 'currency') ||
@@ -154,7 +186,7 @@ function parseBuildElementsTree(elementsRoot) {
             if (child.tagName !== 'element') continue;
 
             const type = child.getAttribute('type') || '';
-            const id = child.getAttribute('id')?.trim() || '';
+            const id = (child.getAttribute('id') || child.getAttribute('registered') || '').trim();
             const name = child.getAttribute('name')?.trim() || '';
             const levelAttr = child.getAttribute('level');
             const rndhpAttr = child.getAttribute('rndhp');
@@ -190,14 +222,32 @@ function parseBuildElementsTree(elementsRoot) {
             let nextClass = currentClass;
             if (type === 'Class') {
                 const levelCount = child.querySelectorAll(':scope > element[type="Level"]').length;
+                const explicit = levelAttr ? toInt(levelAttr, 0) : levelCount || 0;
                 const clsEntry = {
                     id,
                     name,
-                    level: levelAttr ? toInt(levelAttr, levelCount || 1) : levelCount || 1,
+                    level: explicit || 1,
+                    hasExplicitLevel: explicit > 0,
                     archetype: ''
                 };
                 classes.push(clsEntry);
                 nextClass = clsEntry;
+            } else if (type === 'Multiclass') {
+                const existing = classes.find((c) => c.id === id);
+                if (existing) {
+                    existing.level += 1;
+                    existing.hasExplicitLevel = true;
+                } else {
+                    const clsEntry = {
+                        id,
+                        name,
+                        level: 1,
+                        hasExplicitLevel: true,
+                        archetype: ''
+                    };
+                    classes.push(clsEntry);
+                    nextClass = clsEntry;
+                }
             } else if (type === 'Archetype' && nextClass) {
                 nextClass.archetype = name;
             }
@@ -219,12 +269,22 @@ function parseEquipmentNode(equipmentEl, itemsMap) {
             const id = itemEl.getAttribute('id')?.trim() || '';
             const identifier = itemEl.getAttribute('identifier')?.trim() || '';
             const attrName = itemEl.getAttribute('name')?.trim() || '';
-            const equipped = itemEl.getAttribute('equipped') === 'true';
-            const attuned =
-                itemEl.getAttribute('attuned') === 'true' ||
-                itemEl.getAttribute('attunement') === 'true';
+
+            const equippedNode = getDirectChild(itemEl, 'equipped');
+            const attunementNode = getDirectChild(itemEl, 'attunement') || getDirectChild(itemEl, 'attuned');
+
+            const equipped = equippedNode
+                ? equippedNode.textContent.trim().toLowerCase() === 'true'
+                : itemEl.getAttribute('equipped') === 'true';
+            const attuned = attunementNode
+                ? attunementNode.textContent.trim().toLowerCase() === 'true'
+                : itemEl.getAttribute('attuned') === 'true' ||
+                  itemEl.getAttribute('attunement') === 'true';
             const hidden = itemEl.getAttribute('hidden') === 'true';
-            const location = itemEl.getAttribute('location')?.trim() || '';
+            const location =
+                equippedNode?.getAttribute('location')?.trim() ||
+                itemEl.getAttribute('location')?.trim() ||
+                '';
             const amount = Math.max(1, toInt(itemEl.getAttribute('amount'), 1));
 
             const detailsEl = getDirectChild(itemEl, 'details');
@@ -269,7 +329,71 @@ function flattenItems(items) {
     return out;
 }
 
-function parseMagicBlocks(magicEl, spellsMap, elementsMap, sumElements) {
+function evaluatePrepareMax(scSourceEl, scName, scAbility, abilities, classes, totalLevel) {
+    const clsMatch = classes.find((c) => {
+        const scLower = scName.toLowerCase();
+        const cLower = (c.name || '').toLowerCase();
+        const idLower = (c.id || '').toLowerCase();
+        return (cLower && scLower.includes(cLower)) || (idLower && idLower.includes(scLower));
+    });
+    const classLevel = clsMatch ? clsMatch.level : totalLevel;
+
+    const prepareStats = (scSourceEl?.rules?.stats || []).filter((st) =>
+        /:spellcasting:prepare$/i.test(st.name || '')
+    );
+
+    let sum = 0;
+    const parts = [];
+
+    if (prepareStats.length > 0) {
+        for (const st of prepareStats) {
+            const val = String(st.value || '').trim().toLowerCase();
+            if (val.endsWith(':modifier')) {
+                const abKey = val.replace(/:modifier$/i, '');
+                const mod = abilities[abKey]?.modifier ?? 0;
+                const abShort = ABILITY_META[abKey]?.short || abKey.toUpperCase();
+                sum += mod;
+                parts.push(`${abShort}-Mod (${formatMod(mod)})`);
+            } else if (/^level:.*:half$/i.test(val)) {
+                const half = Math.floor(classLevel / 2);
+                sum += half;
+                parts.push(`½ Klassenstufe (${half})`);
+            } else if (/^level(?::|$)/i.test(val)) {
+                sum += classLevel;
+                parts.push(`Klassenstufe (${classLevel})`);
+            } else {
+                const num = Number.parseInt(val, 10);
+                if (!Number.isNaN(num)) {
+                    sum += num;
+                    parts.push(String(num));
+                }
+            }
+        }
+    } else {
+        const abKey = String(scAbility || '').toLowerCase();
+        const mod = abilities[abKey]?.modifier ?? 0;
+        const abShort = ABILITY_META[abKey]?.short || abKey.toUpperCase();
+        const isHalfCaster = /wächter|paladin|waldläufer|ranger/i.test(scName);
+        const lvlContrib = isHalfCaster ? Math.floor(classLevel / 2) : classLevel;
+        sum = mod + lvlContrib;
+        parts.push(`${abShort}-Mod (${formatMod(mod)})`);
+        parts.push(`${isHalfCaster ? '½ ' : ''}Klassenstufe (${lvlContrib})`);
+    }
+
+    const maxPrepared = Math.max(1, sum);
+    return {
+        maxPrepared,
+        prepareFormula: `${parts.join(' + ')} = ${maxPrepared}`
+    };
+}
+
+function parseMagicBlocks(magicEl, spellsMap, elementsMap, sumElements, context = {}) {
+    const {
+        abilities = {},
+        classes = [],
+        totalLevel = 1,
+        alwaysPreparedSpellIds = new Set()
+    } = context;
     const blocks = [];
     const seenSpellIds = new Set();
 
@@ -280,6 +404,15 @@ function parseMagicBlocks(magicEl, spellsMap, elementsMap, sumElements) {
             const ability = sc.getAttribute('ability')?.trim() || '';
             const attack = sc.getAttribute('attack')?.trim() || '';
             const dc = sc.getAttribute('dc')?.trim() || '';
+            const sourceId = sc.getAttribute('source')?.trim() || '';
+            const scSourceEl = sourceId ? elementsMap.get(sourceId) || null : null;
+
+            const requiresPreparation = Boolean(
+                scSourceEl?.spellcastingMeta?.prepare || sc.getAttribute('prepare') === 'true'
+            );
+            const { maxPrepared, prepareFormula } = requiresPreparation
+                ? evaluatePrepareMax(scSourceEl, name, ability, abilities, classes, totalLevel)
+                : { maxPrepared: 0, prepareFormula: '' };
 
             const slots = {};
             const slotsEl = getDirectChild(sc, 'slots');
@@ -297,28 +430,81 @@ function parseMagicBlocks(magicEl, spellsMap, elementsMap, sumElements) {
                 }
             }
 
+            const cantripsEl = getDirectChild(sc, 'cantrips');
             const spellsEl = getDirectChild(sc, 'spells');
-            const spellNodes = spellsEl ? getDirectChildren(spellsEl, 'spell') : [];
+            const spellNodes = [
+                ...(cantripsEl ? getDirectChildren(cantripsEl, 'spell') : []),
+                ...(spellsEl ? getDirectChildren(spellsEl, 'spell') : [])
+            ];
             const spells = spellNodes.map((sp) => {
                 const id = sp.getAttribute('id')?.trim() || '';
                 const spName = sp.getAttribute('name')?.trim() || id;
-                const level = toInt(sp.getAttribute('level'), 0);
-                const prepared = sp.getAttribute('prepared') === 'true';
-                const alwaysPrepared = sp.getAttribute('always-prepared') === 'true';
+                const rawLevel = toInt(sp.getAttribute('level'), 0);
                 const resolved = id ? spellsMap.get(id) || elementsMap.get(id) || null : null;
+                const level =
+                    resolved?.setters?.level !== undefined
+                        ? toInt(resolved.setters.level, rawLevel)
+                        : rawLevel;
+
+                const xmlPrepared = sp.getAttribute('prepared') === 'true';
+                const xmlAlways = sp.getAttribute('always-prepared') === 'true';
+                const isGrantedAlways = id ? alwaysPreparedSpellIds.has(id) : false;
+
+                // Zaubertricks (Grad 0) müssen nicht vorbereitet werden.
+                // Bei Klassen mit prepare="true" (z. B. Zaubergelehrter) exportiert Aurora Zauberbuch-Einträge
+                // teils mit always-prepared="true" + known="true" ohne prepared="true" – diese bleiben frei vorbereitbar.
+                const alwaysPrepared =
+                    level > 0 &&
+                    requiresPreparation &&
+                    (isGrantedAlways || (xmlAlways && xmlPrepared));
+                const prepared =
+                    level > 0 && requiresPreparation ? alwaysPrepared || xmlPrepared : false;
+
                 if (id) seenSpellIds.add(id);
 
                 return {
                     id,
                     name: resolved?.name || spName,
-                    level: resolved?.setters?.level !== undefined ? toInt(resolved.setters.level, level) : level,
+                    level,
                     prepared,
                     alwaysPrepared,
                     resolved
                 };
             });
 
-            blocks.push({ name, ability, attack, dc, slots, spells });
+            blocks.push({
+                name,
+                ability,
+                attack,
+                dc,
+                sourceId,
+                requiresPreparation,
+                maxPrepared,
+                prepareFormula,
+                slots,
+                spells
+            });
+        }
+    }
+
+    // Immer vorbereitete Domänen-/Eid-Zauber aus <sum> in den Haupt-Zauberblock einfügen,
+    // falls Aurora sie wegen abweichendem spellcasting-Namen (z. B. "Paladin" vs. "Wächter") nicht zugeordnet hat
+    const primaryPrepBlock = blocks.find((b) => b.requiresPreparation) || blocks[0];
+    if (primaryPrepBlock) {
+        for (const el of sumElements) {
+            if (el.type !== 'Spell' || !el.id || seenSpellIds.has(el.id)) continue;
+            if (!alwaysPreparedSpellIds.has(el.id)) continue;
+            seenSpellIds.add(el.id);
+            const resolved = spellsMap.get(el.id) || elementsMap.get(el.id) || null;
+            const lvl = resolved?.setters?.level !== undefined ? toInt(resolved.setters.level, 0) : 0;
+            primaryPrepBlock.spells.push({
+                id: el.id,
+                name: resolved?.name || el.name || el.id,
+                level: lvl,
+                prepared: lvl > 0,
+                alwaysPrepared: lvl > 0,
+                resolved
+            });
         }
     }
 
@@ -332,8 +518,8 @@ function parseMagicBlocks(magicEl, spellsMap, elementsMap, sumElements) {
             id: el.id,
             name: resolved?.name || el.name || el.id,
             level: resolved?.setters?.level !== undefined ? toInt(resolved.setters.level, 0) : 0,
-            prepared: true,
-            alwaysPrepared: true,
+            prepared: false,
+            alwaysPrepared: false,
             resolved
         });
     }
@@ -344,6 +530,9 @@ function parseMagicBlocks(magicEl, spellsMap, elementsMap, sumElements) {
             ability: '',
             attack: '',
             dc: '',
+            requiresPreparation: false,
+            maxPrepared: 0,
+            prepareFormula: '',
             slots: {},
             spells: extraSpells
         });
@@ -354,7 +543,10 @@ function parseMagicBlocks(magicEl, spellsMap, elementsMap, sumElements) {
 
 function humanizeId(id) {
     return String(id || '')
-        .replace(/^ID_(D4T_|WOTC_|PHB_|INTERNAL_|PROFICIENCY_|LANGUAGE_)+/i, '')
+        .replace(
+            /^ID_(?:(?:D4T|WOTC|SCAG|ERLW|PHB|INTERNAL|PROFICIENCY|LANGUAGE|ARMOR_PROFICIENCY|WEAPON_PROFICIENCY|TOOL_PROFICIENCY)_)+/i,
+            ''
+        )
         .replace(/_/g, ' ')
         .toLowerCase()
         .replace(/\b\w/g, (c) => c.toUpperCase());
@@ -386,7 +578,7 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
     const buildElementsEl = getDirectChild(buildEl, 'elements');
     const magicEl = getDirectChild(buildEl, 'magic');
     const equipmentEl = getDirectChild(buildEl, 'equipment');
-    const sumEl = getDirectChild(root, 'sum');
+    const sumEl = getDirectChild(buildEl, 'sum') || getDirectChild(root, 'sum');
 
     const { flatSelections, classes: treeClasses, listSelections, rndHpValues } =
         parseBuildElementsTree(buildElementsEl);
@@ -433,8 +625,7 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
         getChildText(inputEl, 'name') ||
         fileName.replace(/\.dnd5e$/i, '');
 
-    const rawPortrait =
-        getChildText(displayEl, 'portrait') || getChildText(appearanceEl, 'portrait');
+    const portraitUrl = parsePortraitUrl(displayEl, appearanceEl);
 
     const raceText =
         getChildText(displayEl, 'race') ||
@@ -448,6 +639,11 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
         '-';
     const archetypeText =
         getChildText(displayEl, 'archetype') ||
+        activeSourceElements
+            .filter((e) => e.type === 'Archetype')
+            .map((e) => e.name)
+            .filter(Boolean)
+            .join(' / ') ||
         treeClasses.map((c) => c.archetype).filter(Boolean).join(' / ');
     const backgroundText =
         getChildText(displayEl, 'background') ||
@@ -465,6 +661,9 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
 
     // Regeln aus aktiven Elementen und ausgerüsteten Items einsammeln
     const statBonuses = new Map();
+    const statSymbolicBonuses = new Map();
+    const doubleProficiencyTargets = new Set();
+
     const addStatBonus = (statName, value, label) => {
         if (!statName || Number.isNaN(value)) return;
         const key = statName.toLowerCase();
@@ -477,9 +676,16 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
     const processRules = (resolvedEl, sourceLabel) => {
         if (!resolvedEl?.rules) return;
         for (const st of resolvedEl.rules.stats) {
+            const lowerName = (st.name || '').toLowerCase();
+            if (st.bonus === 'double' && lowerName.endsWith(':proficiency')) {
+                doubleProficiencyTargets.add(lowerName.replace(/:proficiency$/i, '').trim());
+            }
             const num = Number.parseInt(st.value, 10);
-            if (!Number.isNaN(num)) {
+            if (!Number.isNaN(num) && String(num) === String(st.value).trim()) {
                 addStatBonus(st.name, num, sourceLabel);
+            } else if (st.value) {
+                if (!statSymbolicBonuses.has(lowerName)) statSymbolicBonuses.set(lowerName, []);
+                statSymbolicBonuses.get(lowerName).push({ value: st.value.trim(), label: sourceLabel });
             }
         }
         for (const gr of resolvedEl.rules.grants) {
@@ -597,14 +803,29 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
 
     const proficientSkills = new Set();
     const expertiseSkills = new Set();
+
+    // 1. Aus aufgelösten <stat bonus="double" name="...:proficiency" /> Regeln
+    for (const target of doubleProficiencyTargets) {
+        const matchedSkill = SKILLS_LIST.find((s) => s.id === target);
+        if (matchedSkill) {
+            expertiseSkills.add(matchedSkill.id);
+            proficientSkills.add(matchedSkill.id);
+        }
+    }
+
+    // 2. Aus Element-IDs in <sum> / <rules> (inkl. Varianten ohne Unterstrich wie SLEIGHTOFHAND)
     for (const id of allIdsSet) {
         for (const matcher of SKILL_ID_MATCHERS) {
             if (matcher.pattern.test(id)) proficientSkills.add(matcher.key);
         }
         if (/EXPERTISE/i.test(id)) {
+            const compactId = id.toUpperCase().replace(/[^A-Z]/g, '');
             for (const s of SKILLS_LIST) {
-                const token = s.id.replace(/\s+/g, '_').toUpperCase();
-                if (id.toUpperCase().includes(token)) expertiseSkills.add(s.id);
+                const compactToken = s.id.toUpperCase().replace(/[^A-Z]/g, '');
+                if (compactId.endsWith(compactToken) || compactId.includes(`SKILL${compactToken}`)) {
+                    expertiseSkills.add(s.id);
+                    proficientSkills.add(s.id);
+                }
             }
         }
     }
@@ -693,34 +914,108 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
         acFormulaParts.push(`${acMisc >= 0 ? '+' : ''}${acMisc} (Magie/Sonst.)`);
     }
 
-    // Trefferpunkte (aus rndhp wenn vorhanden, sonst Durchschnitt aus Klassen-Trefferwürfeln)
+    // Trefferpunkte & Trefferwürfel-Pools (unterstützt auch Multiclassing)
     const primaryClassEl = activeSourceElements.find((e) => e.type === 'Class');
     const hdText = primaryClassEl?.resolved?.setters?.hd || 'd8';
     const hdSides = toInt(hdText.replace(/^[dw]/i, ''), 8);
     const avgPerLevel = Math.floor(hdSides / 2) + 1;
+
+    const hitDicePoolMap = new Map();
+    if (treeClasses.length === 1 && !treeClasses[0].hasExplicitLevel) {
+        treeClasses[0].level = level;
+    } else if (treeClasses.length > 1) {
+        const assignedTotal = treeClasses.reduce((s, c) => s + c.level, 0);
+        if (assignedTotal < level && !treeClasses[0].hasExplicitLevel) {
+            treeClasses[0].level += level - assignedTotal;
+        }
+    }
+
+    if (treeClasses.length > 0) {
+        for (const cls of treeClasses) {
+            const clsEl = cls.id ? elementsMap.get(cls.id) : null;
+            const rawHd = clsEl?.setters?.hd || hdText;
+            const die = rawHd.replace(/^d/i, 'W').toUpperCase();
+            hitDicePoolMap.set(die, (hitDicePoolMap.get(die) || 0) + Math.max(1, cls.level || 1));
+        }
+    }
+    if (hitDicePoolMap.size === 0) {
+        hitDicePoolMap.set(hdText.replace(/^d/i, 'W').toUpperCase(), level);
+    }
+    const hitDicePools = Array.from(hitDicePoolMap.entries()).map(([die, count]) => ({
+        die,
+        count
+    }));
+    const hitDiceSummary = hitDicePools.map((p) => `${p.count}${p.die}`).join(' + ');
     const conMod = abilities.constitution.modifier;
     let maxHp = 0;
     let hpSourceNote = '';
 
+    // Symbolische HP-Boni auswerten (z. B. Zäh / Tough: tough:hp = level * 2)
+    function resolveSymbolicValue(expr, depth = 0) {
+        if (depth > 4 || !expr) return 0;
+        const lower = String(expr).trim().toLowerCase();
+        if (lower === 'level') return level;
+        const num = Number.parseInt(lower, 10);
+        if (!Number.isNaN(num) && String(num) === lower) return num;
+        const referenced = statSymbolicBonuses.get(lower) || [];
+        return referenced.reduce((sum, entry) => sum + resolveSymbolicValue(entry.value, depth + 1), 0);
+    }
+
+    const hpNumericBonus = (statBonuses.get('hp') || []).reduce((s, b) => s + b.value, 0);
+    const hpSymbolicList = statSymbolicBonuses.get('hp') || [];
+    const hpSymbolicBonus = hpSymbolicList.reduce((s, b) => s + resolveSymbolicValue(b.value), 0);
+    const totalHpBonus = hpNumericBonus + hpSymbolicBonus;
+    const hpBonusLabels = [
+        ...(statBonuses.get('hp') || []).map((b) => b.label),
+        ...hpSymbolicList.map((b) => b.label)
+    ];
+
     if (rndHpValues.length >= level) {
         const rolledSum = rndHpValues.slice(0, level).reduce((a, b) => a + b, 0);
-        maxHp = Math.max(1, rolledSum + conMod * level);
+        maxHp = Math.max(1, rolledSum + conMod * level + totalHpBonus);
         hpSourceNote = 'Aus Charakter-Stufenwürfen + KON';
     } else {
         const baseLvl1 = hdSides + conMod;
         const restLvls = Math.max(0, level - 1) * (avgPerLevel + conMod);
-        maxHp = Math.max(1, baseLvl1 + restLvls);
+        maxHp = Math.max(1, baseLvl1 + restLvls + totalHpBonus);
         hpSourceNote = `Durchschnitt (${level}${hdText.replace('d', 'W')} + KON)`;
     }
+    if (totalHpBonus !== 0) {
+        hpSourceNote += ` ${totalHpBonus >= 0 ? '+' : ''}${totalHpBonus} (${[...new Set(hpBonusLabels)].join(', ') || 'Bonus'})`;
+    }
 
-    // Ausgerüstete Waffen als Angriffe aufbereiten
+    // Angriffe primär aus <input><attacks> übernehmen (enthält exakt berechnete Aurora-Werte),
+    // ansonsten aus ausgerüsteten Waffen ableiten
+    const inputAttacksEl = getDirectChild(inputEl, 'attacks');
+    const parsedInputAttacks = inputAttacksEl
+        ? getDirectChildren(inputAttacksEl, 'attack')
+              .filter((a) => a.getAttribute('displayed') !== 'false')
+              .map((a) => {
+                  const abRaw = (a.getAttribute('ability') || '').toLowerCase();
+                  const abShort = ABILITY_META[abRaw]?.short || a.getAttribute('ability') || '';
+                  const hitRaw = (a.getAttribute('attack') || '').replace(/\s*vs\s*AC/i, '').trim();
+                  return {
+                      id: a.getAttribute('identifier') || '',
+                      name: a.getAttribute('name') || 'Angriff',
+                      hitBonus: hitRaw || '-',
+                      damage: a.getAttribute('damage') || '-',
+                      damageType: '',
+                      versatile: '',
+                      range: a.getAttribute('range') || '1,5 m (Nahkampf)',
+                      usedAb: abShort,
+                      proficient: true,
+                      properties: a.textContent.trim()
+                  };
+              })
+        : [];
+
     const weaponProficiencies = new Set(
         Array.from(allIdsSet).filter((id) => /WEAPON_PROFICIENCY/i.test(id))
     );
     const hasAllSimple = weaponProficiencies.has('ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_WEAPONS');
     const hasAllMartial = weaponProficiencies.has('ID_PROFICIENCY_WEAPON_PROFICIENCY_MARTIAL_WEAPONS');
 
-    const attacks = equippedItems
+    const calculatedAttacks = equippedItems
         .filter((it) => it.resolved && it.resolved.type === 'Weapon')
         .map((it) => {
             const w = it.resolved;
@@ -763,29 +1058,89 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
                 range: w.range || '1,5 m (Nahkampf)',
                 usedAb,
                 proficient,
-                enhancement
+                enhancement,
+                properties: ''
             };
         });
+
+    const attacks = parsedInputAttacks.length > 0 ? parsedInputAttacks : calculatedAttacks;
 
     // Merkmale, Sprachen, Kompetenzen gruppieren
     const languages = activeSourceElements
         .filter((e) => e.type === 'Language')
         .map((e) => ({ id: e.id, name: e.name, resolved: e.resolved }));
 
-    const features = activeSourceElements.filter((e) =>
-        ['Class', 'Class Feature', 'Archetype', 'Archetype Feature', 'Race', 'Racial Trait', 'Background', 'Background Feature', 'Feat'].includes(
-            e.type
-        )
-    );
+    const FEATURE_TYPES = new Set([
+        'Class',
+        'Class Feature',
+        'Archetype',
+        'Archetype Feature',
+        'Race',
+        'Racial Trait',
+        'Background',
+        'Background Variant',
+        'Background Feature',
+        'Feat',
+        'Feat Feature'
+    ]);
+    const seenFeatureIds = new Set();
+    const features = activeSourceElements.filter((e) => {
+        if (!FEATURE_TYPES.has(e.type)) return false;
+        // Interne Auswahl-Slots und reine Gesinnungs-/Skill-Pick-Wrapper ausfiltern
+        if (/IMPROVEMENT_OPTION_/i.test(e.id)) return false;
+        if (/_ALIGNMENT_/i.test(e.id)) return false;
+        if (/_PROFICIENCY_/i.test(e.id) && !/_CLASS_FEATURE_/i.test(e.id)) return false;
+        if (e.id && seenFeatureIds.has(e.id)) return false;
+        if (e.id) seenFeatureIds.add(e.id);
+        return true;
+    });
 
-    const otherProficiencies = activeSourceElements
-        .filter(
-            (e) =>
-                e.type === 'Proficiency' &&
-                !/SKILL_/i.test(e.id) &&
-                !/SAVINGTHROW_/i.test(e.id)
-        )
-        .map((e) => e.name);
+    function cleanProficiencyLabel(rawName) {
+        const str = String(rawName || '').trim();
+        const match = str.match(/^(?:Armor|Weapon|Tool)\s+Proficiency\s*\((.+)\)$/i);
+        return match ? match[1].trim() : str;
+    }
+
+    const seenProficiencyIds = new Set();
+    const proficiencies = {
+        armor: [],
+        weapons: [],
+        tools: [],
+        other: []
+    };
+
+    for (const e of activeSourceElements) {
+        if (e.type !== 'Proficiency') continue;
+        if (/SKILL_/i.test(e.id) || /SAVINGTHROW_/i.test(e.id)) continue;
+        if (e.id && seenProficiencyIds.has(e.id)) continue;
+        if (e.id) seenProficiencyIds.add(e.id);
+
+        const isThievesTools = /THIEVES_TOOLS$/i.test(e.id);
+        let label = cleanProficiencyLabel(e.name);
+        if (isThievesTools && doubleProficiencyTargets.has('thieves tools')) {
+            label = `${label} (2× Expertise)`;
+        }
+
+        if (/ARMOR_PROFICIENCY/i.test(e.id) || /^Armor Proficiency/i.test(e.name)) {
+            proficiencies.armor.push(label);
+        } else if (/WEAPON_PROFICIENCY/i.test(e.id) || /^Weapon Proficiency/i.test(e.name)) {
+            proficiencies.weapons.push(label);
+        } else if (
+            /TOOL_PROFICIENCY|GAMING|MUSICAL|INSTRUMENT/i.test(e.id) ||
+            /^Tool Proficiency/i.test(e.name)
+        ) {
+            proficiencies.tools.push(label);
+        } else {
+            proficiencies.other.push(label);
+        }
+    }
+
+    const otherProficiencies = [
+        ...proficiencies.armor,
+        ...proficiencies.weapons,
+        ...proficiencies.tools,
+        ...proficiencies.other
+    ];
 
     const visions = activeSourceElements
         .filter((e) => e.type === 'Vision')
@@ -795,24 +1150,45 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
         .filter((e) => e.type === 'Companion')
         .map((e) => ({ id: e.id, name: e.name, resolved: e.resolved }));
 
-    // Zauberwirken
-    const spellcasting = parseMagicBlocks(magicEl, spellsMap, elementsMap, activeSourceElements);
+    // Zauberwirken (inkl. Vorbereitungspflicht, Maximum & immer vorbereiteten Domänen-/Eid-Zaubern)
+    const alwaysPreparedSpellIds = new Set();
+    for (const gr of collectedGrants) {
+        if (gr.type === 'Spell' && gr.prepared && gr.id && (!gr.level || gr.level <= level)) {
+            alwaysPreparedSpellIds.add(gr.id);
+        }
+    }
+    const spellcasting = parseMagicBlocks(magicEl, spellsMap, elementsMap, activeSourceElements, {
+        abilities,
+        classes: treeClasses,
+        totalLevel: level,
+        alwaysPreparedSpellIds
+    });
 
-    // Gesamtgewicht & Attunement
-    const totalWeightLb = allItemsFlat.reduce((sum, it) => {
+    // Gesamtgewicht & Attunement (ohne interne hidden Spell-Proxy-Items)
+    const visibleItemsFlat = allItemsFlat.filter((it) => !it.hidden);
+    const totalWeightLb = visibleItemsFlat.reduce((sum, it) => {
         const w = it.resolved?.weightLb || 0;
         return sum + w * it.amount;
     }, 0);
-    const attunedCount = allItemsFlat.filter((it) => it.equipped && it.attuned).length ||
-        allItemsFlat.filter((it) => it.attuned).length;
+    const attunedCount =
+        visibleItemsFlat.filter((it) => it.equipped && it.attuned).length ||
+        visibleItemsFlat.filter((it) => it.attuned).length;
 
     const currency = parseCurrency(buildEl, inputEl, equipmentEl);
 
     const backstory = getChildText(inputEl, 'backstory');
-    const notes = getChildText(inputEl, 'notes');
+    const notesEl = getDirectChild(inputEl, 'notes');
+    const noteChildren = notesEl
+        ? getDirectChildren(notesEl, 'note')
+              .map((n) => n.textContent.trim())
+              .filter(Boolean)
+        : [];
+    const notes = noteChildren.length > 0 ? noteChildren.join('\n\n') : getChildText(inputEl, 'notes');
+
+    const orgEl = getDirectChild(inputEl, 'organization');
     const organization =
-        getDirectChild(inputEl, 'organization')?.getAttribute('name')?.trim() ||
-        getChildText(inputEl, 'organization');
+        getChildText(orgEl, 'name') || orgEl?.getAttribute('name')?.trim() || getChildText(inputEl, 'organization');
+    const allies = getChildText(orgEl, 'allies') || getChildText(inputEl, 'allies');
 
     return {
         fileName,
@@ -830,7 +1206,7 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
             alignment: alignmentEl?.name || '',
             deity: deityEl?.name || '',
             size: sizeEl?.name || 'Mittel',
-            portraitUrl: sanitizePortraitUrl(rawPortrait),
+            portraitUrl,
             classes: treeClasses
         },
         appearance: {
@@ -847,7 +1223,8 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
             acBreakdown: acFormulaParts.join(' '),
             maxHp,
             hpSourceNote,
-            hitDice: `${level}${hdText.replace(/^d/i, 'W')}`,
+            hitDice: hitDiceSummary,
+            hitDicePools,
             initiative,
             initiativeBreakdown,
             speed: speedDisplay,
@@ -868,6 +1245,7 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
         },
         features,
         languages,
+        proficiencies,
         otherProficiencies,
         visions,
         companions,
@@ -878,7 +1256,7 @@ export function parseDnd5eCharacter(xmlText, fileName, catalog) {
             flaws: getChildText(inputEl, 'background-flaws') || listSelections.flaws.join(' / '),
             trinket: getChildText(inputEl, 'background-trinket') || getChildText(inputEl, 'trinket'),
             organization,
-            allies: getChildText(inputEl, 'allies'),
+            allies,
             backstory,
             notes
         }

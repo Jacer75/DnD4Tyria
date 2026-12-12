@@ -226,19 +226,20 @@
 }
 
 .char-avatar {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.45);
+  width: 82px;
+  height: 82px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
   background-color: rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   flex-shrink: 0;
   overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
 .char-avatar img {
@@ -357,7 +358,7 @@
 /* Attribute */
 .char-abilities-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.55rem;
 }
 
@@ -365,15 +366,22 @@
   background: #fff;
   border: 1px solid #d9cfc4;
   border-radius: 8px;
-  padding: 0.55rem 0.35rem;
+  padding: 0.55rem 0.45rem;
   text-align: center;
 }
 
 .char-ability-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #666;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #555;
   letter-spacing: 0.05em;
+}
+
+.char-ability-names {
+  font-size: 0.74rem;
+  color: #444;
+  line-height: 1.25;
+  margin-top: 0.1rem;
 }
 
 .char-ability-mod {
@@ -544,6 +552,63 @@
   background: #f4fbf6;
 }
 
+/* Trefferwürfel-Leiste nahe TP */
+.char-hitdice-row {
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #e3dcd3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.char-hitdice-pool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.char-hitdice-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.char-hitdice-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.char-hitdice-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.char-hd-pip {
+  min-width: 34px;
+  height: 28px;
+  padding: 0 0.45rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--accent-color, #4d0422);
+  background: var(--accent-color, #4d0422);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.char-hd-pip.used {
+  background: #fff;
+  color: #999;
+  border-color: #c9bcc0;
+  text-decoration: line-through;
+}
+
 /* Rettungswürfe & Fertigkeiten */
 .char-check-list {
   list-style: none;
@@ -598,6 +663,20 @@
   font-size: 0.75rem;
   color: #777;
   font-weight: 400;
+}
+
+.char-check-en {
+  font-size: 0.8em;
+  color: #6f666a;
+  font-weight: 400;
+}
+
+.char-prof-group {
+  margin-top: 0.75rem;
+}
+
+.char-prof-group .char-tag-list {
+  margin-top: 0.35rem;
 }
 
 .char-check-bonus {
@@ -713,6 +792,102 @@
 .char-spell-chip-meta {
   font-size: 0.76rem;
   color: #666;
+}
+
+/* Zaubervorbereitung */
+.char-prep-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #edf5ef;
+  border: 1px solid #b4dec0;
+  color: #1c6430;
+  font-size: 0.88rem;
+}
+
+.char-prep-counter.is-full {
+  background: #e6f0fa;
+  border-color: #b7d2f0;
+  color: #164f8a;
+}
+
+.char-prep-counter.is-over-limit {
+  background: #fff3e0;
+  border-color: #f0b060;
+  color: #9e4700;
+}
+
+.char-prep-optional {
+  color: #666;
+  font-size: 0.88rem;
+  margin-left: auto;
+}
+
+.char-spell-item {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid #d9cfc4;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.char-spell-item.is-prepared {
+  border-color: #2f7d44;
+  background: #f6fbf7;
+}
+
+.char-spell-item:hover {
+  border-color: var(--accent-color, #4d0422);
+  box-shadow: 0 2px 8px rgba(77, 4, 34, 0.12);
+}
+
+.char-prep-toggle {
+  min-width: 40px;
+  border: none;
+  border-right: 1px solid #e2d8cd;
+  background: #faf6f0;
+  color: #777;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.char-prep-toggle.is-prepared {
+  background: #2f7d44;
+  color: #fff;
+  border-right-color: #266937;
+}
+
+.char-spell-chip-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.char-spell-chip.is-always-prepared {
+  border-color: #b7d2f0;
+  background: #f5f9fe;
+}
+
+.char-badge-always-prepared {
+  background: #dcebfa;
+  color: #134a85;
+  border-color: #9fc4ec;
 }
 
 /* Inventar & Items */
@@ -859,6 +1034,22 @@
   background: #e6f0fa;
   color: #164f8a;
   border-color: #b7d2f0;
+}
+
+.char-badge-expertise {
+  background: #fdf3dc;
+  color: #7a5100;
+  border-color: #e4c474;
+  font-size: 0.68rem;
+  padding: 0.06rem 0.4rem;
+}
+
+.char-feature-sheet-note {
+  background: #f5efe7;
+  border-left: 3px solid var(--accent-color, #4d0422);
+  padding: 0.45rem 0.7rem;
+  border-radius: 4px;
+  margin-top: 0.25rem;
 }
 
 .rarity-common { background: #f2f2f2; color: #555; border-color: #d9d9d9; }

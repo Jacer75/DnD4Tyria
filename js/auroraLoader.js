@@ -139,8 +139,11 @@ export function extractInnerHtmlSafe(containerNode) {
         }
     }
 
-    // Potenziell unsichere Tags/Event-Handler entfernen
+    // Potenziell unsichere Tags/Event-Handler sowie leere Aurora-Embed-Platzhalter (<div element="..."/>) entfernen
     wrapper.querySelectorAll('script, iframe, object, embed').forEach((n) => n.remove());
+    wrapper.querySelectorAll('div[element]').forEach((n) => {
+        if (!n.textContent.trim() && n.children.length === 0) n.remove();
+    });
     wrapper.querySelectorAll('*').forEach((el) => {
         for (const attr of Array.from(el.attributes)) {
             if (attr.name.toLowerCase().startsWith('on')) {
@@ -262,7 +265,9 @@ function parseRules(el) {
                 type: child.getAttribute('type') || '',
                 id: child.getAttribute('id') || '',
                 level: child.getAttribute('level') ? Number.parseInt(child.getAttribute('level'), 10) : null,
-                requirements: child.getAttribute('requirements') || ''
+                requirements: child.getAttribute('requirements') || '',
+                prepared: child.getAttribute('prepared') === 'true',
+                spellcasting: child.getAttribute('spellcasting') || ''
             });
         }
     }
@@ -317,6 +322,16 @@ export function normalizeAuroraElement(el, sourceFile, isItemSource = false) {
         : null;
     const sheetText = sheetDescNode ? sheetDescNode.textContent.trim() : '';
 
+    const scNode = Array.from(el.children).find((c) => c.tagName === 'spellcasting');
+    const spellcastingMeta = scNode
+        ? {
+              name: scNode.getAttribute('name')?.trim() || '',
+              ability: scNode.getAttribute('ability')?.trim() || '',
+              prepare: scNode.getAttribute('prepare') === 'true',
+              allowReplace: scNode.getAttribute('allowReplace') === 'true'
+          }
+        : null;
+
     const { setters, setterAttrs } = parseSetters(el);
     const rules = parseRules(el);
     const { type, label: typeLabel } = normalizeElementType(rawType, setters);
@@ -363,6 +378,7 @@ export function normalizeAuroraElement(el, sourceFile, isItemSource = false) {
         enhancement: setters.enhancement || '',
         stackable: setters.stackable === 'true',
         proficiencyId: setters.proficiency || '',
+        spellcastingMeta,
         rules,
         xmlNode: el
     };

@@ -68,6 +68,9 @@ function createDefaultSessionState(character) {
         currentHp: character.combat.maxHp,
         tempHp: 0,
         usedSlots: {},
+        usedHitDice: {},
+        preparedSpells: null,
+        onlyPreparedSpells: false,
         activeTab: 'overview',
         inventoryFilter: 'all',
         inventoryQuery: ''
@@ -257,12 +260,17 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
     }
     indexTree(character.equipment.tree, false);
 
-    // Zauber-Lookup für Detail-Modal
+    // Zauber-Lookup für Detail-Modal und Vorbereitungszustand initialisieren
     const spellLookup = new Map();
+    const shouldSeedPrepared = state.preparedSpells === null;
+    if (shouldSeedPrepared) state.preparedSpells = {};
     character.spellcasting.forEach((sc, scIdx) => {
         sc.spells.forEach((sp, spIdx) => {
             sp._uid = `spell-${scIdx}-${spIdx}`;
             spellLookup.set(sp._uid, sp);
+            if (shouldSeedPrepared && sc.requiresPreparation && sp.level > 0 && !sp.alwaysPrepared && sp.prepared) {
+                state.preparedSpells[sp._uid] = true;
+            }
         });
     });
 
@@ -333,8 +341,8 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
         const featureGroups = [
             { title: 'Klassen & Merkmale', types: ['Class', 'Class Feature', 'Archetype', 'Archetype Feature'] },
             { title: 'Volk & Volksmerkmale', types: ['Race', 'Racial Trait'] },
-            { title: 'Hintergrund & Merkmale', types: ['Background', 'Background Feature'] },
-            { title: 'Talente (Feats)', types: ['Feat'] }
+            { title: 'Hintergrund & Merkmale', types: ['Background', 'Background Variant', 'Background Feature'] },
+            { title: 'Talente (Feats)', types: ['Feat', 'Feat Feature'] }
         ];
 
         container.innerHTML = `
@@ -395,7 +403,7 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                     <div class="char-stat-tile">
                         <div class="char-stat-tile-label">Übungsbonus</div>
                         <div class="char-stat-tile-val">+${c.combat.proficiencyBonus}</div>
-                        <div class="char-stat-tile-sub">Trefferwürfel: ${escapeHtml(c.combat.hitDice)}</div>
+                        <div class="char-stat-tile-sub">Stufe ${m.level}</div>
                     </div>
                     <div class="char-stat-tile">
                         <div class="char-stat-tile-label">Passive Wahrn.</div>
@@ -430,6 +438,33 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                         <button type="button" class="char-hp-btn heal" data-hp-delta="10">+10</button>
                         <button type="button" class="char-hp-btn" data-action="hp-full">Voll</button>
                     </div>
+
+                    <!-- Trefferwürfel-Verwaltung -->
+                    <div class="char-hitdice-row">
+                        ${c.combat.hitDicePools
+                            .map((pool) => {
+                                const used = Math.min(pool.count, Math.max(0, state.usedHitDice[pool.die] || 0));
+                                const remaining = pool.count - used;
+                                const pips = Array.from({ length: pool.count }, (_, idx) => {
+                                    const isUsed = idx < used;
+                                    return `<button type="button" class="char-hd-pip ${isUsed ? 'used' : ''}" data-hd-die="${escapeHtml(pool.die)}" data-hd-index="${idx}" data-hd-max="${pool.count}" title="Trefferwürfel ${escapeHtml(pool.die)} verbrauchen/wiederherstellen">${escapeHtml(pool.die)}</button>`;
+                                }).join('');
+                                return `
+                                    <div class="char-hitdice-pool">
+                                        <div class="char-hitdice-header">
+                                            <span><strong>Trefferwürfel (${escapeHtml(pool.die)}):</strong> ${remaining} / ${pool.count}</span>
+                                            <div class="char-hitdice-controls">
+                                                <button type="button" class="char-hp-btn" data-hd-delta="-1" data-hd-die="${escapeHtml(pool.die)}" data-hd-max="${pool.count}" title="Einen Trefferwürfel verbrauchen">-1</button>
+                                                <button type="button" class="char-hp-btn" data-hd-delta="1" data-hd-die="${escapeHtml(pool.die)}" data-hd-max="${pool.count}" title="Einen Trefferwürfel wiederherstellen">+1</button>
+                                                <button type="button" class="char-hp-btn" data-hd-reset="${escapeHtml(pool.die)}">Voll</button>
+                                            </div>
+                                        </div>
+                                        <div class="char-hitdice-pips">${pips}</div>
+                                    </div>
+                                `;
+                            })
+                            .join('')}
+                    </div>
                 </div>
 
                 <div class="char-grid-overview">
@@ -447,6 +482,7 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                     return `
                                         <div class="char-ability-box" title="${escapeHtml(ab.sources.map((s) => `${s.label}: ${s.value}`).join(', ') || breakdown)}">
                                             <div class="char-ability-label">${escapeHtml(ab.short)}</div>
+                                            <div class="char-ability-names">${escapeHtml(ab.label)} <span class="char-check-en">(${escapeHtml(ab.en)})</span></div>
                                             <div class="char-ability-mod">${formatMod(ab.modifier)}</div>
                                             <div class="char-ability-score">${ab.total}</div>
                                             <div class="char-ability-breakdown">${escapeHtml(breakdown)}</div>
@@ -465,7 +501,7 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                         <li class="char-check-row ${sv.proficient ? 'is-proficient' : ''}">
                                             <span class="char-check-name">
                                                 <span class="char-prof-dot ${sv.proficient ? 'filled' : ''}"></span>
-                                                <span>${escapeHtml(sv.label)}</span>
+                                                <span>${escapeHtml(sv.label)} <span class="char-check-en">(${escapeHtml(sv.en)})</span></span>
                                             </span>
                                             <span class="char-check-bonus">${formatMod(sv.bonus)}</span>
                                         </li>
@@ -483,8 +519,29 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                     : 'Keine hinterlegt'
                             }</p>
                             ${
-                                c.otherProficiencies.length
-                                    ? `<div><strong>Rüstungen, Waffen &amp; Werkzeuge:</strong><div class="char-tag-list" style="margin-top:0.35rem;">${c.otherProficiencies
+                                c.proficiencies.armor.length
+                                    ? `<div class="char-prof-group"><strong>Rüstungen (Armor Proficiency):</strong><div class="char-tag-list">${c.proficiencies.armor
+                                          .map((p) => `<span class="char-tag">${escapeHtml(p)}</span>`)
+                                          .join('')}</div></div>`
+                                    : ''
+                            }
+                            ${
+                                c.proficiencies.weapons.length
+                                    ? `<div class="char-prof-group"><strong>Waffen (Weapon Proficiency):</strong><div class="char-tag-list">${c.proficiencies.weapons
+                                          .map((p) => `<span class="char-tag">${escapeHtml(p)}</span>`)
+                                          .join('')}</div></div>`
+                                    : ''
+                            }
+                            ${
+                                c.proficiencies.tools.length
+                                    ? `<div class="char-prof-group"><strong>Werkzeuge (Tool Proficiency):</strong><div class="char-tag-list">${c.proficiencies.tools
+                                          .map((p) => `<span class="char-tag">${escapeHtml(p)}</span>`)
+                                          .join('')}</div></div>`
+                                    : ''
+                            }
+                            ${
+                                c.proficiencies.other.length
+                                    ? `<div class="char-prof-group"><strong>Sonstige Kompetenzen:</strong><div class="char-tag-list">${c.proficiencies.other
                                           .map((p) => `<span class="char-tag">${escapeHtml(p)}</span>`)
                                           .join('')}</div></div>`
                                     : ''
@@ -509,16 +566,22 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                     </thead>
                                     <tbody>
                                         ${c.attacks
-                                            .map(
-                                                (atk) => `
+                                            .map((atk) => {
+                                                const atkMeta = [
+                                                    atk.usedAb,
+                                                    atk.proficient ? 'geübt' : ''
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(', ');
+                                                return `
                                             <tr>
-                                                <td><strong>${escapeHtml(atk.name)}</strong> <small>(${escapeHtml(atk.usedAb)}${atk.proficient ? ', geübt' : ''})</small></td>
+                                                <td><strong>${escapeHtml(atk.name)}</strong>${atkMeta ? ` <small>(${escapeHtml(atkMeta)})</small>` : ''}${atk.properties ? `<br><small style="color:#666;">${escapeHtml(atk.properties)}</small>` : ''}</td>
                                                 <td><strong>${escapeHtml(atk.hitBonus)}</strong></td>
                                                 <td>${escapeHtml(atk.damage)} ${escapeHtml(atk.damageType)}${atk.versatile ? ` <small>(Vielseitig ${escapeHtml(atk.versatile)})</small>` : ''}</td>
                                                 <td>${escapeHtml(atk.range)}</td>
                                             </tr>
-                                        `
-                                            )
+                                        `;
+                                            })
                                             .join('')}
                                     </tbody>
                                 </table>`
@@ -536,8 +599,9 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                         <span class="char-check-name">
                                             <span class="char-prof-dot ${sk.expertise ? 'expertise' : sk.proficient ? 'filled' : ''}"
                                                   title="${sk.expertise ? 'Expertise (doppelter Übungsbonus)' : sk.proficient ? 'Geübt' : 'Nicht geübt'}"></span>
-                                            <span>${escapeHtml(sk.label)}</span>
+                                            <span>${escapeHtml(sk.label)} <span class="char-check-en">(${escapeHtml(sk.en)})</span></span>
                                             <span class="char-check-ab">(${escapeHtml(sk.abilityShort)})</span>
+                                            ${sk.expertise ? '<span class="char-badge char-badge-expertise">2× Expertise</span>' : ''}
                                         </span>
                                         <span class="char-check-bonus">${formatMod(sk.bonus)}</span>
                                     </li>
@@ -559,9 +623,30 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                             ? '<p>Dieser Charakter hat keine Zauber oder Zauberplätze in der .dnd5e-Datei.</p>'
                             : c.spellcasting
                                   .map((sc, scIdx) => {
+                                      const preparedCount = sc.requiresPreparation
+                                          ? sc.spells.filter(
+                                                (sp) =>
+                                                    sp.level > 0 &&
+                                                    !sp.alwaysPrepared &&
+                                                    Boolean(state.preparedSpells[sp._uid])
+                                            ).length
+                                          : 0;
+                                      const alwaysPreparedCount = sc.requiresPreparation
+                                          ? sc.spells.filter((sp) => sp.level > 0 && sp.alwaysPrepared).length
+                                          : 0;
+
                                       const byLevel = new Map();
                                       for (const sp of sc.spells) {
                                           const lvl = sp.level || 0;
+                                          if (
+                                              sc.requiresPreparation &&
+                                              state.onlyPreparedSpells &&
+                                              lvl > 0 &&
+                                              !sp.alwaysPrepared &&
+                                              !state.preparedSpells[sp._uid]
+                                          ) {
+                                              continue;
+                                          }
                                           if (!byLevel.has(lvl)) byLevel.set(lvl, []);
                                           byLevel.get(lvl).push(sp);
                                       }
@@ -570,18 +655,34 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                           .map((n) => Number.parseInt(n, 10))
                                           .sort((a, b) => a - b);
 
+                                      const prepStatusClass =
+                                          preparedCount > sc.maxPrepared
+                                              ? 'is-over-limit'
+                                              : preparedCount === sc.maxPrepared
+                                              ? 'is-full'
+                                              : '';
+
                                       return `
                                         <div style="margin-bottom:1.25rem;">
                                             <h3>${escapeHtml(sc.name)}</h3>
-                                            ${
-                                                sc.ability || sc.attack || sc.dc
-                                                    ? `<div class="char-spellcasting-bar">
-                                                        ${sc.ability ? `<span><strong>Zauberattribut:</strong> ${escapeHtml(sc.ability)}</span>` : ''}
-                                                        ${sc.attack ? `<span><strong>Zauberangriff:</strong> +${escapeHtml(sc.attack)}</span>` : ''}
-                                                        ${sc.dc ? `<span><strong>Rettungswurf-SG:</strong> ${escapeHtml(sc.dc)}</span>` : ''}
-                                                      </div>`
-                                                    : ''
-                                            }
+                                            <div class="char-spellcasting-bar">
+                                                ${sc.ability ? `<span><strong>Zauberattribut:</strong> ${escapeHtml(sc.ability)}</span>` : ''}
+                                                ${sc.attack ? `<span><strong>Zauberangriff:</strong> +${escapeHtml(sc.attack)}</span>` : ''}
+                                                ${sc.dc ? `<span><strong>Rettungswurf-SG:</strong> ${escapeHtml(sc.dc)}</span>` : ''}
+                                                ${
+                                                    sc.requiresPreparation
+                                                        ? `<span class="char-prep-counter ${prepStatusClass}" title="${escapeHtml(sc.prepareFormula)}">
+                                                            <strong>Vorbereitet:</strong> ${preparedCount} / ${sc.maxPrepared}
+                                                            ${alwaysPreparedCount > 0 ? `<small>(+${alwaysPreparedCount} immer vorb.)</small>` : ''}
+                                                           </span>
+                                                           <button type="button" class="char-filter-pill ${state.onlyPreparedSpells ? 'active' : ''}" data-action="toggle-only-prepared" style="margin-left:auto;">
+                                                            ${state.onlyPreparedSpells ? '✓ Nur vorbereitete' : 'Nur vorbereitete'}
+                                                           </button>`
+                                                        : sc.sourceId
+                                                        ? `<span class="char-prep-optional"><em>Bekannte Zauber (keine Vorbereitung nötig)</em></span>`
+                                                        : ''
+                                                }
+                                            </div>
                                             ${
                                                 slotLevels.length > 0
                                                     ? `<div class="char-slots-row">
@@ -600,28 +701,59 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                                       </div>`
                                                     : ''
                                             }
-                                            ${sortedLevels
-                                                .map((lvl) => {
-                                                    const header = lvl === 0 ? 'Zaubertricks (Grad 0)' : `${lvl}. Grad`;
-                                                    const spells = byLevel.get(lvl);
-                                                    return `
+                                            ${
+                                                sortedLevels.length === 0
+                                                    ? '<p><em>Keine Zauber für diesen Filter aktiv. Deaktiviere „Nur vorbereitete“, um Zauber vorzubereiten.</em></p>'
+                                                    : sortedLevels
+                                                          .map((lvl) => {
+                                                              const header = lvl === 0 ? 'Zaubertricks (Grad 0)' : `${lvl}. Grad`;
+                                                              const spells = byLevel.get(lvl);
+                                                              return `
                                                         <h4>${header}</h4>
                                                         <div class="char-spell-list">
                                                             ${spells
                                                                 .map((sp) => {
+                                                                    const isPrep =
+                                                                        sp.alwaysPrepared ||
+                                                                        Boolean(state.preparedSpells[sp._uid]);
                                                                     const metaTags = [];
-                                                                    if (sp.alwaysPrepared) metaTags.push('Immer vorb.');
-                                                                    else if (sp.prepared) metaTags.push('Vorbereitet');
+                                                                    if (sc.requiresPreparation && lvl > 0 && sp.alwaysPrepared) {
+                                                                        metaTags.push('Immer vorb.');
+                                                                    }
                                                                     if (sp.resolved?.setters?.isConcentration === 'true') metaTags.push('Konz.');
                                                                     if (sp.resolved?.setters?.isRitual === 'true') metaTags.push('Ritual');
+
+                                                                    if (sc.requiresPreparation && lvl > 0 && !sp.alwaysPrepared) {
+                                                                        return `
+                                                                            <div class="char-spell-item ${isPrep ? 'is-prepared' : ''}">
+                                                                                <button type="button"
+                                                                                        class="char-prep-toggle ${isPrep ? 'is-prepared' : ''}"
+                                                                                        data-prep-uid="${escapeHtml(sp._uid)}"
+                                                                                        aria-pressed="${isPrep}"
+                                                                                        title="${isPrep ? 'Zauber nicht mehr vorbereiten' : 'Zauber vorbereiten'}">
+                                                                                    ${isPrep ? '✓' : '○'}
+                                                                                </button>
+                                                                                <button type="button" class="char-spell-chip-btn" data-spell-uid="${escapeHtml(sp._uid)}">
+                                                                                    <div>
+                                                                                        <div class="char-spell-chip-name">${escapeHtml(sp.name)}</div>
+                                                                                        <div class="char-spell-chip-meta">${escapeHtml(sp.resolved?.setters?.time || 'Details anzeigen')}</div>
+                                                                                    </div>
+                                                                                    <div class="char-item-badges">
+                                                                                        ${metaTags.map((t) => `<span class="char-badge char-badge-prepared">${escapeHtml(t)}</span>`).join('')}
+                                                                                    </div>
+                                                                                </button>
+                                                                            </div>
+                                                                        `;
+                                                                    }
+
                                                                     return `
-                                                                        <button type="button" class="char-spell-chip" data-spell-uid="${escapeHtml(sp._uid)}">
+                                                                        <button type="button" class="char-spell-chip ${sp.alwaysPrepared ? 'is-always-prepared' : ''}" data-spell-uid="${escapeHtml(sp._uid)}">
                                                                             <div>
                                                                                 <div class="char-spell-chip-name">${escapeHtml(sp.name)}</div>
                                                                                 <div class="char-spell-chip-meta">${escapeHtml(sp.resolved?.setters?.time || 'Details anzeigen')}</div>
                                                                             </div>
                                                                             <div class="char-item-badges">
-                                                                                ${metaTags.map((t) => `<span class="char-badge char-badge-prepared">${escapeHtml(t)}</span>`).join('')}
+                                                                                ${metaTags.map((t) => `<span class="char-badge ${t === 'Immer vorb.' ? 'char-badge-always-prepared' : 'char-badge-prepared'}">${escapeHtml(t)}</span>`).join('')}
                                                                             </div>
                                                                         </button>
                                                                     `;
@@ -629,8 +761,9 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                                                 .join('')}
                                                         </div>
                                                     `;
-                                                })
-                                                .join('')}
+                                                          })
+                                                          .join('')
+                                            }
                                         </div>
                                       `;
                                   })
@@ -699,11 +832,20 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                 <h3>${escapeHtml(grp.title)}</h3>
                                 ${items
                                     .map((f) => {
-                                        const desc = f.resolved?.descriptionHtml || (f.resolved?.sheetText ? `<p>${escapeHtml(f.resolved.sheetText)}</p>` : '');
+                                        const sheetText = f.resolved?.sheetText || '';
+                                        const descHtml = f.resolved?.descriptionHtml || '';
+                                        const showSheetBanner =
+                                            sheetText &&
+                                            !sheetText.includes('{{') &&
+                                            sheetText !== (f.resolved?.plainDescription || '');
+                                        const combined =
+                                            (showSheetBanner
+                                                ? `<p class="char-feature-sheet-note"><strong>Kurzregel:</strong> ${escapeHtml(sheetText)}</p>`
+                                                : '') + (descHtml || (!showSheetBanner && sheetText ? `<p>${escapeHtml(sheetText)}</p>` : ''));
                                         return `
                                             <details class="char-feature-details">
                                                 <summary>${escapeHtml(f.name)} <small style="font-weight:400; color:#666;">(${escapeHtml(f.resolved?.typeLabel || f.type)})</small></summary>
-                                                <div>${desc || '<p><em>Kein Regeltext im DnD4Tyria-Katalog hinterlegt.</em></p>'}</div>
+                                                <div>${combined || '<p><em>Kein Regeltext im DnD4Tyria-Katalog hinterlegt.</em></p>'}</div>
                                             </details>
                                         `;
                                     })
@@ -780,7 +922,44 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
             state.currentHp = character.combat.maxHp;
             state.tempHp = 0;
             state.usedSlots = {};
+            // Bei einer Langen Rast werden mindestens die Hälfte der max. Trefferwürfel regeneriert
+            for (const pool of character.combat.hitDicePools) {
+                const used = state.usedHitDice[pool.die] || 0;
+                const regain = Math.max(1, Math.floor(pool.count / 2));
+                state.usedHitDice[pool.die] = Math.max(0, used - regain);
+            }
             render();
+        });
+
+        container.querySelectorAll('[data-hd-index]').forEach((pip) => {
+            pip.addEventListener('click', () => {
+                const die = pip.dataset.hdDie;
+                const idx = Number.parseInt(pip.dataset.hdIndex, 10);
+                const max = Number.parseInt(pip.dataset.hdMax, 10);
+                const currentUsed = state.usedHitDice[die] || 0;
+                state.usedHitDice[die] = Math.min(max, idx < currentUsed ? idx : idx + 1);
+                render();
+            });
+        });
+
+        container.querySelectorAll('[data-hd-delta]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const die = btn.dataset.hdDie;
+                const max = Number.parseInt(btn.dataset.hdMax, 10);
+                const delta = Number.parseInt(btn.dataset.hdDelta, 10);
+                const currentUsed = state.usedHitDice[die] || 0;
+                // -1 bedeutet 1 Trefferwürfel verbrauchen (used + 1), +1 bedeutet 1 wiederherstellen (used - 1)
+                state.usedHitDice[die] = Math.max(0, Math.min(max, currentUsed - delta));
+                render();
+            });
+        });
+
+        container.querySelectorAll('[data-hd-reset]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const die = btn.dataset.hdReset;
+                state.usedHitDice[die] = 0;
+                render();
+            });
         });
 
         container.querySelectorAll('[data-hp-delta]').forEach((btn) => {
@@ -851,6 +1030,21 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
             chip.addEventListener('click', () => {
                 const spell = spellLookup.get(chip.dataset.spellUid);
                 if (spell) openDetailModal(spell.name, renderSpellCardContent(spell));
+            });
+        });
+
+        container.querySelectorAll('[data-prep-uid]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const uid = btn.dataset.prepUid;
+                state.preparedSpells[uid] = !state.preparedSpells[uid];
+                render();
+            });
+        });
+
+        container.querySelectorAll('[data-action="toggle-only-prepared"]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.onlyPreparedSpells = !state.onlyPreparedSpells;
+                render();
             });
         });
 
