@@ -1,0 +1,1852 @@
+/* ==========================================================================
+   DnD4Tyria – DIN-A4-Druck- & PDF-Ansicht (@media print)
+   Optimiert für Schwarz-Weiß-Drucker (kontraststarke Graustufen auf weißem
+   Hintergrund), DnD4Tyria-Logo links oben, Portrait auf Seite 1, geschlossene
+   DIN-A4-Seiten (190mm × 277mm bei 10mm Seitenrand) + 3×3-Karten
+   ========================================================================== */
+
+:root {
+  --print-modal-accent: #4d0422;
+  --print-modal-accent-soft: #f7f1f4;
+  --print-modal-gold: #8c6b3f;
+  --print-modal-gold-soft: #faf6f0;
+}
+
+/* Graustufen-Farbpalette exklusiv für die DIN-A4-Druckseiten (S/W-druckoptimiert) */
+.char-print-root {
+  --print-accent: #1a1a1a;
+  --print-accent-soft: #efefef;
+  --print-accent-mid: #4a4a4a;
+  --print-gold: #555555;
+  --print-gold-soft: #f6f6f6;
+  --print-ink: #111111;
+  --print-muted: #525252;
+  --print-border: #9c9c9c;
+  --print-border-strong: #1a1a1a;
+}
+
+/* --------------------------------------------------------------------------
+   1. Container-Zustände auf dem Bildschirm (Standard / Messen / Vorschau)
+   -------------------------------------------------------------------------- */
+
+.char-print-root {
+  display: none;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: var(--print-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Unsichtbarer Off-Screen-Messzustand in exakt 190mm × 277mm Druckgeometrie */
+.char-print-root.is-measuring {
+  display: block;
+  position: fixed;
+  left: -10000mm;
+  top: 0;
+  width: 190mm;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Interaktive Vollbild-Druckvorschau am Bildschirm */
+.char-print-root.is-preview {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: #2b2528;
+  overflow-y: auto;
+  padding: 0 16px 40px;
+}
+
+.print-preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 9600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0 -16px 18px;
+  padding: 0.65rem 1.25rem;
+  background: #1d171a;
+  color: #f7f2f4;
+  border-bottom: 2px solid var(--print-modal-accent);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.print-preview-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.print-preview-bar-meta {
+  font-size: 0.8rem;
+  color: #d6c5cc;
+  font-weight: 400;
+}
+
+.print-preview-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.print-pages-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.char-print-root.is-preview .print-page {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  border: 1px solid #d5c7cd;
+}
+
+/* --------------------------------------------------------------------------
+   2. Druck-Konfigurationsmodal
+   -------------------------------------------------------------------------- */
+
+.print-config-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.print-config-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #e2d5da;
+  border-radius: 8px;
+  background: #fcfafb;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.print-config-option:hover {
+  border-color: var(--print-modal-accent);
+  background: #f9f3f6;
+}
+
+.print-config-option input[type='checkbox'] {
+  margin-top: 0.18rem;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--print-modal-accent);
+  flex: 0 0 auto;
+}
+
+.print-config-option-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.print-config-option-title {
+  font-weight: 700;
+  color: #2c1520;
+  font-size: 0.94rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.print-config-option-desc {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: #5c5357;
+  line-height: 1.38;
+}
+
+.print-config-suboptions {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed #e0d2d8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: #3a2a31;
+}
+
+.print-config-suboptions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.print-config-suboptions input[type='radio'] {
+  accent-color: var(--print-modal-accent);
+}
+
+.print-config-count-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--print-modal-accent-soft);
+  color: var(--print-modal-accent);
+  border: 1px solid #dec6d0;
+}
+
+.print-config-hint {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--print-modal-gold);
+  background: var(--print-modal-gold-soft);
+  font-size: 0.8rem;
+  color: #4b3d2b;
+  border-radius: 0 6px 6px 0;
+}
+
+.print-config-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   3. DIN-A4-Seitenrahmen & Tyria-Ornamente
+   -------------------------------------------------------------------------- */
+
+.print-page {
+  width: 190mm;
+  height: 277mm;
+  box-sizing: border-box;
+  position: relative;
+  background: #ffffff;
+  color: var(--print-ink);
+  padding: 3.4mm 3.8mm 2.8mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+
+.print-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Feiner Doppelrahmen + Tyria-Eck-Ornamente */
+.print-page::before {
+  content: '';
+  position: absolute;
+  inset: 1.2mm;
+  border: 0.35mm solid var(--print-accent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.print-page::after {
+  content: '';
+  position: absolute;
+  inset: 2mm;
+  border: 0.18mm solid #8f8f8f;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.print-corner {
+  position: absolute;
+  width: 4.5mm;
+  height: 4.5mm;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.print-corner-tl {
+  top: 0.8mm;
+  left: 0.8mm;
+  border-top: 0.8mm solid var(--print-accent);
+  border-left: 0.8mm solid var(--print-accent);
+}
+
+.print-corner-tr {
+  top: 0.8mm;
+  right: 0.8mm;
+  border-top: 0.8mm solid var(--print-accent);
+  border-right: 0.8mm solid var(--print-accent);
+}
+
+.print-corner-bl {
+  bottom: 0.8mm;
+  left: 0.8mm;
+  border-bottom: 0.8mm solid var(--print-accent);
+  border-left: 0.8mm solid var(--print-accent);
+}
+
+.print-corner-br {
+  bottom: 0.8mm;
+  right: 0.8mm;
+  border-bottom: 0.8mm solid var(--print-accent);
+  border-right: 0.8mm solid var(--print-accent);
+}
+
+/* Seiten-Kopfzeile (Seite 1: Logo links oben + Name, Stammdaten, Portrait rechts) */
+.print-header {
+  display: grid;
+  grid-template-columns: 56mm 1fr 26mm;
+  gap: 2.2mm;
+  align-items: stretch;
+  border-bottom: 0.5mm solid var(--print-accent);
+  padding-bottom: 1.5mm;
+  flex: 0 0 auto;
+}
+
+.print-header-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1mm;
+  min-width: 0;
+}
+
+.print-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 14.5mm;
+  overflow: hidden;
+}
+
+.print-logo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.print-header-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5mm;
+  border-bottom: 0.5mm solid var(--print-accent);
+  padding-bottom: 1.2mm;
+  flex: 0 0 auto;
+}
+
+.print-header-compact-left {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  min-width: 0;
+}
+
+.print-logo-mini {
+  height: 7.2mm;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  flex: 0 0 auto;
+}
+
+.print-header-compact-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11.2pt;
+  font-weight: 700;
+  color: var(--print-accent);
+  letter-spacing: 0.02em;
+}
+
+.print-header-compact-sub {
+  font-size: 7.2pt;
+  color: var(--print-muted);
+  text-align: right;
+  flex: 0 0 auto;
+}
+
+.print-char-name-block {
+  border: 0.35mm solid var(--print-accent);
+  border-radius: 1.1mm;
+  padding: 1mm 1.8mm;
+  background: var(--print-accent-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.print-char-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12.2pt;
+  line-height: 1.08;
+  font-weight: 700;
+  color: var(--print-accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.print-char-subtitle {
+  font-size: 6.5pt;
+  line-height: 1.15;
+  color: #333333;
+  margin-top: 0.35mm;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.print-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4mm 2mm;
+  align-content: center;
+}
+
+.print-meta-field {
+  border-bottom: 0.25mm solid #9e9e9e;
+  padding-bottom: 0.4mm;
+  min-width: 0;
+}
+
+.print-meta-val {
+  font-size: 7.4pt;
+  line-height: 1.16;
+  font-weight: 600;
+  color: var(--print-ink);
+  white-space: normal;
+  word-break: break-word;
+  min-height: 3.3mm;
+}
+
+.print-meta-lbl {
+  font-size: 5.4pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--print-muted);
+}
+
+/* Charakterporträt auf Seite 1 (oben rechts im Header) */
+.p1-portrait-frame {
+  border: 0.4mm solid var(--print-accent);
+  border-radius: 1.2mm;
+  width: 26mm;
+  height: 30mm;
+  background: var(--print-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  align-self: center;
+}
+
+.p1-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p1-portrait-placeholder {
+  text-align: center;
+  color: var(--print-muted);
+  padding: 1.5mm;
+}
+
+.p1-portrait-initials {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--print-accent);
+}
+
+.p1-portrait-caption {
+  margin-top: 1mm;
+  font-size: 5.2pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Seiten-Fußzeile */
+.print-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 6pt;
+  color: var(--print-muted);
+  border-top: 0.2mm solid #bdbdbd;
+  padding-top: 0.8mm;
+  flex: 0 0 auto;
+}
+
+/* Gemeinsame Tyria-Box */
+.print-box {
+  border: 0.3mm solid var(--print-border);
+  border-radius: 1.2mm;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.print-box-accent {
+  border-color: var(--print-accent);
+}
+
+.print-box-title {
+  background: var(--print-accent-soft);
+  border-bottom: 0.28mm solid var(--print-accent);
+  color: var(--print-accent);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 7.4pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.85mm 1.8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.print-box-title-note {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 6pt;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--print-muted);
+}
+
+.print-box-body {
+  padding: 1.3mm 1.8mm;
+  min-height: 0;
+  overflow: hidden;
+  flex: 1 1 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. SEITE 1 – Geschlossenes 3-Spalten-Grid (Kampf, Attribute, Merkmale)
+   -------------------------------------------------------------------------- */
+
+.print-page-1 {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2mm;
+}
+
+.p1-body {
+  display: grid;
+  grid-template-columns: 56.5mm 63.5mm 1fr;
+  gap: 2.4mm;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p1-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Attribute (kompaktes 3×2-Raster in Spalte 1) */
+.p1-abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2mm;
+  flex: 0 0 auto;
+}
+
+.p1-ability-card {
+  border: 0.32mm solid var(--print-accent);
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 0.8mm 0.5mm 1mm;
+  background: #ffffff;
+  position: relative;
+}
+
+.p1-ability-short {
+  font-size: 6pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--print-accent);
+  text-transform: uppercase;
+}
+
+.p1-ability-mod {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--print-ink);
+  margin: 0.3mm 0;
+}
+
+.p1-ability-score {
+  display: inline-block;
+  min-width: 7mm;
+  padding: 0.15mm 1.5mm;
+  border: 0.25mm solid var(--print-gold);
+  border-radius: 999px;
+  background: var(--print-gold-soft);
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--print-ink);
+}
+
+/* Inspiration & Übungsbonus */
+.p1-prof-insp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4mm;
+  flex: 0 0 auto;
+}
+
+.p1-mini-stat {
+  border: 0.28mm solid var(--print-border);
+  border-radius: 1.1mm;
+  padding: 0.8mm 1.4mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1mm;
+  background: #ffffff;
+}
+
+.p1-mini-stat-lbl {
+  font-size: 6.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--print-accent);
+  letter-spacing: 0.03em;
+}
+
+.p1-mini-stat-val {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--print-ink);
+}
+
+.p1-insp-box {
+  width: 4.5mm;
+  height: 4.5mm;
+  border: 0.35mm solid var(--print-accent);
+  border-radius: 0.8mm;
+  background: #ffffff;
+}
+
+/* Rettungswürfe & Fertigkeiten */
+.p1-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.p1-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1mm;
+  font-size: 6.9pt;
+  line-height: 1.24;
+  padding: 0.32mm 0;
+  border-bottom: 0.15mm dotted #bcbcbc;
+}
+
+.p1-check-row:last-child {
+  border-bottom: none;
+}
+
+.p1-check-row.is-prof {
+  font-weight: 600;
+}
+
+.p1-check-left {
+  display: flex;
+  align-items: center;
+  gap: 1mm;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.p1-check-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p1-check-ab {
+  font-size: 5.7pt;
+  color: var(--print-muted);
+  font-weight: 400;
+  flex: 0 0 auto;
+}
+
+.p1-check-bonus {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  min-width: 5.5mm;
+  text-align: right;
+}
+
+.p1-dot {
+  width: 2.3mm;
+  height: 2.3mm;
+  border-radius: 50%;
+  border: 0.28mm solid var(--print-accent);
+  display: inline-block;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.p1-dot.filled {
+  background: var(--print-accent);
+}
+
+.p1-dot.expertise {
+  background: var(--print-accent);
+  box-shadow: inset 0 0 0 0.45mm #ffffff;
+  border-width: 0.35mm;
+}
+
+.p1-disadv-mark {
+  font-size: 5.5pt;
+  color: var(--print-accent);
+  font-weight: 700;
+}
+
+/* Passive Werte */
+.p1-passive-box {
+  border: 0.3mm solid var(--print-accent);
+  border-radius: 1.1mm;
+  padding: 0.9mm 1.5mm;
+  background: var(--print-accent-soft);
+  flex: 0 0 auto;
+}
+
+.p1-passive-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--print-accent);
+}
+
+.p1-passive-val {
+  font-size: 9.5pt;
+  color: var(--print-ink);
+}
+
+.p1-passive-sub {
+  margin-top: 0.4mm;
+  font-size: 5.9pt;
+  color: var(--print-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 1mm;
+}
+
+/* Mittelspalte: RK, Initiative, Bewegung */
+.p1-combat-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 1.4mm;
+  flex: 0 0 auto;
+}
+
+.p1-combat-tile {
+  border: 0.35mm solid var(--print-accent);
+  border-radius: 1.3mm;
+  text-align: center;
+  padding: 1mm 1mm 0.9mm;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.p1-combat-tile-lbl {
+  font-size: 5.8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--print-accent);
+}
+
+.p1-combat-tile-val {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13pt;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--print-ink);
+  margin: 0.4mm 0 0.2mm;
+}
+
+.p1-combat-tile-val.is-speed {
+  font-size: 9.5pt;
+}
+
+.p1-combat-tile-sub {
+  font-size: 5.5pt;
+  color: var(--print-muted);
+  line-height: 1.15;
+}
+
+/* HP & Bleistift-Felder */
+.p1-hp-box {
+  border: 0.32mm solid var(--print-accent);
+  border-radius: 1.2mm;
+  padding: 1.2mm 1.6mm;
+  background: #ffffff;
+  flex: 0 0 auto;
+}
+
+.p1-hp-max-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 0.22mm solid #b8b8b8;
+  padding-bottom: 0.7mm;
+  margin-bottom: 1mm;
+}
+
+.p1-hp-max-lbl {
+  font-size: 6.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--print-accent);
+}
+
+.p1-hp-max-val {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--print-ink);
+}
+
+.p1-pencil-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.4mm;
+}
+
+.p1-pencil-field {
+  border: 0.25mm dashed #8c8c8c;
+  border-radius: 1mm;
+  min-height: 11.5mm;
+  padding: 0.7mm 1.2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.p1-pencil-lbl {
+  font-size: 5.7pt;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--print-muted);
+  font-weight: 600;
+}
+
+/* Trefferwürfel & Todesrettungswürfe */
+.p1-hd-death-row {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 1.4mm;
+  flex: 0 0 auto;
+}
+
+.p1-hd-box,
+.p1-death-box {
+  border: 0.28mm solid var(--print-border);
+  border-radius: 1.1mm;
+  padding: 1mm 1.4mm;
+  background: #ffffff;
+}
+
+.p1-subbox-title {
+  font-size: 5.8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--print-accent);
+  margin-bottom: 0.7mm;
+}
+
+.p1-hd-val {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: var(--print-ink);
+}
+
+.p1-hd-pencil {
+  margin-top: 0.9mm;
+  border-bottom: 0.22mm dashed #949494;
+  height: 3.4mm;
+  font-size: 5.4pt;
+  color: var(--print-muted);
+}
+
+.p1-death-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 6.2pt;
+  margin-top: 0.7mm;
+}
+
+.p1-death-circles {
+  display: inline-flex;
+  gap: 1.1mm;
+}
+
+.p1-death-circle {
+  width: 2.7mm;
+  height: 2.7mm;
+  border-radius: 50%;
+  border: 0.3mm solid var(--print-accent);
+  display: inline-block;
+}
+
+/* Angriffe-Tabelle */
+.p1-attacks-box {
+  flex: 0 0 auto;
+  max-height: 68mm;
+}
+
+.p1-attacks-box .print-box-body {
+  flex: 0 1 auto;
+}
+
+/* Globale style.css-Tabellen-Defaults innerhalb der Druckseiten zurücksetzen */
+.print-page table {
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.print-page table th,
+.print-page table td {
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  background: transparent;
+  color: var(--print-ink);
+}
+
+.print-page table thead th {
+  background: var(--print-accent-soft);
+  color: var(--print-accent);
+}
+
+.print-attack-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1em;
+}
+
+.print-attack-table th {
+  text-align: left;
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--print-accent);
+  background: var(--print-accent-soft);
+  border-bottom: 0.25mm solid var(--print-accent);
+  padding: 0.5mm 0.8mm;
+}
+
+.print-attack-table td {
+  padding: 0.65mm 0.8mm;
+  border-bottom: 0.15mm solid #cccccc;
+  vertical-align: top;
+  line-height: 1.18;
+}
+
+.print-attack-table tr:last-child td {
+  border-bottom: none;
+}
+
+.print-attack-hit {
+  font-weight: 700;
+  color: var(--print-accent);
+  white-space: nowrap;
+}
+
+.print-attack-sub {
+  display: block;
+  font-size: 0.84em;
+  color: var(--print-muted);
+}
+
+/* Übungen & Sprachen */
+.p1-profs-box {
+  flex: 1 1 0;
+  min-height: 22mm;
+}
+
+.print-prof-line {
+  margin: 0 0 1mm;
+  line-height: 1.24;
+}
+
+.print-prof-line:last-child {
+  margin-bottom: 0;
+}
+
+.print-prof-line strong {
+  color: var(--print-accent);
+}
+
+/* Rechte Spalte: Merkmale & Talente (Auto-Shrink + Überlauf-Split) */
+.p1-features-box {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.print-features-body {
+  font-size: 8.5pt;
+  line-height: 1.25;
+}
+
+.print-feature-item {
+  padding: 0.7mm 0;
+  border-bottom: 0.16mm solid #cccccc;
+}
+
+.print-feature-item:last-child {
+  border-bottom: none;
+}
+
+.print-feature-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.8mm;
+  margin-bottom: 0.25mm;
+}
+
+.print-feature-name {
+  font-weight: 700;
+  color: var(--print-accent);
+}
+
+.print-feature-tag {
+  font-size: 0.78em;
+  padding: 0.08mm 0.9mm;
+  border-radius: 0.6mm;
+  border: 0.18mm solid #8f8f8f;
+  background: var(--print-accent-soft);
+  color: var(--print-accent);
+  font-weight: 600;
+}
+
+.print-feature-text {
+  color: var(--print-ink);
+}
+
+.print-overflow-note {
+  margin-top: 1mm;
+  padding: 0.6mm 1mm;
+  background: var(--print-gold-soft);
+  border-left: 0.5mm solid var(--print-gold);
+  font-size: 6.4pt;
+  color: #333333;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   5. BEIBLATT (Überlauf-Fortsetzungsseite für Merkmale & Aktionen)
+   -------------------------------------------------------------------------- */
+
+.pcont-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pcont-col {
+  border: 0.28mm solid var(--print-border);
+  border-radius: 1.2mm;
+  padding: 1.8mm 2.2mm;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 8pt;
+  line-height: 1.26;
+}
+
+/* --------------------------------------------------------------------------
+   6. SEITE 2 – Portrait, Erscheinung, Persönlichkeit & Hintergrundgeschichte
+   -------------------------------------------------------------------------- */
+
+.p2-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p2-top-grid {
+  display: grid;
+  grid-template-columns: 48mm 1fr;
+  gap: 2.6mm;
+  flex: 0 0 auto;
+}
+
+.p2-portrait-frame {
+  border: 0.45mm solid var(--print-accent);
+  border-radius: 1.5mm;
+  height: 58mm;
+  background: var(--print-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.p2-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p2-portrait-placeholder {
+  text-align: center;
+  color: var(--print-accent-mid);
+  padding: 3mm;
+}
+
+.p2-portrait-initials {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--print-accent);
+}
+
+.p2-portrait-caption {
+  margin-top: 1.5mm;
+  font-size: 6.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.p2-top-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+  min-height: 0;
+}
+
+.p2-appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4mm 2.4mm;
+}
+
+.p2-app-item {
+  border-bottom: 0.22mm solid #bdbdbd;
+  padding-bottom: 0.5mm;
+}
+
+.p2-app-lbl {
+  font-size: 5.8pt;
+  text-transform: uppercase;
+  color: var(--print-muted);
+  letter-spacing: 0.05em;
+}
+
+.p2-app-val {
+  font-size: 8.2pt;
+  font-weight: 600;
+  min-height: 3.6mm;
+  color: var(--print-ink);
+}
+
+.p2-rp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2mm;
+  flex: 0 0 auto;
+}
+
+.p2-rp-box {
+  min-height: 28mm;
+  max-height: 36mm;
+}
+
+.p2-rp-text {
+  font-size: 8pt;
+  line-height: 1.3;
+  white-space: pre-line;
+}
+
+.p2-empty-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5mm;
+  padding-top: 2mm;
+}
+
+.p2-empty-lines span {
+  display: block;
+  border-bottom: 0.2mm dashed #b8b8b8;
+}
+
+.p2-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2.4mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p2-story-text {
+  font-size: 8pt;
+  line-height: 1.3;
+  white-space: pre-line;
+}
+
+.p2-story-subhead {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--print-accent);
+  margin: 1.8mm 0 0.5mm;
+  border-bottom: 0.18mm solid #c2c2c2;
+}
+
+.p2-story-subhead:first-child {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. SEITE 3 – Ausrüstung, Magische Gegenstände, Münzen & Traglast
+   -------------------------------------------------------------------------- */
+
+.p3-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p3-top-strip {
+  display: grid;
+  grid-template-columns: 1.1fr 1.25fr 1fr;
+  gap: 2mm;
+  flex: 0 0 auto;
+}
+
+.p3-coins-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1mm;
+}
+
+.p3-coin-cell {
+  border: 0.25mm solid var(--print-gold);
+  border-radius: 1mm;
+  text-align: center;
+  padding: 0.8mm 0.4mm;
+  background: var(--print-gold-soft);
+}
+
+.p3-coin-lbl {
+  font-size: 5.8pt;
+  font-weight: 700;
+  color: var(--print-gold);
+}
+
+.p3-coin-val {
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--print-ink);
+  margin-top: 0.3mm;
+}
+
+.p3-carry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1mm;
+}
+
+.p3-carry-cell {
+  border: 0.22mm solid var(--print-border);
+  border-radius: 0.9mm;
+  padding: 0.7mm 1mm;
+  text-align: center;
+}
+
+.p3-carry-lbl {
+  font-size: 5.4pt;
+  text-transform: uppercase;
+  color: var(--print-muted);
+}
+
+.p3-carry-val {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: var(--print-ink);
+  margin-top: 0.2mm;
+}
+
+.p3-carry-sub {
+  font-size: 5.6pt;
+  color: var(--print-muted);
+}
+
+.p3-attune-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7mm;
+}
+
+.p3-attune-slot {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+  font-size: 6.8pt;
+  border-bottom: 0.2mm dashed #b8b8b8;
+  padding-bottom: 0.35mm;
+}
+
+.p3-attune-slot:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.p3-attune-gem {
+  width: 2.4mm;
+  height: 2.4mm;
+  transform: rotate(45deg);
+  border: 0.28mm solid var(--print-accent);
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.p3-attune-gem.is-filled {
+  background: var(--print-accent);
+}
+
+.p3-main-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2.4mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p3-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.print-inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1em;
+}
+
+.print-inv-table th {
+  text-align: left;
+  font-size: 0.78em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--print-accent);
+  background: var(--print-accent-soft);
+  border-bottom: 0.25mm solid var(--print-accent);
+  padding: 0.45mm 0.8mm;
+}
+
+.print-inv-table td {
+  padding: 0.55mm 0.8mm;
+  border-bottom: 0.14mm solid #cccccc;
+  vertical-align: top;
+  line-height: 1.2;
+}
+
+.print-inv-table tr.is-equipped,
+.print-inv-table tr.is-equipped td {
+  background: var(--print-accent-soft);
+}
+
+.print-inv-table tr.is-equipped td:first-child {
+  padding-left: 0.8mm;
+}
+
+.print-inv-badge {
+  display: inline-block;
+  font-size: 0.74em;
+  font-weight: 700;
+  padding: 0.05mm 0.8mm;
+  border-radius: 0.6mm;
+  border: 0.18mm solid var(--print-accent);
+  color: var(--print-accent);
+  background: #ffffff;
+  margin-left: 0.6mm;
+}
+
+.print-inv-badge.is-attuned {
+  background: var(--print-accent);
+  color: #ffffff;
+}
+
+.print-magic-desc-item {
+  padding: 0.75mm 0;
+  border-bottom: 0.16mm solid #cccccc;
+}
+
+.print-magic-desc-item:last-child {
+  border-bottom: none;
+}
+
+.print-magic-desc-head {
+  font-weight: 700;
+  color: var(--print-accent);
+  margin-bottom: 0.25mm;
+}
+
+/* --------------------------------------------------------------------------
+   8. SEITE 4 – Zauberbogen (nur für Zauberwirker)
+   -------------------------------------------------------------------------- */
+
+.p4-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p4-caster-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.6mm;
+  flex: 0 0 auto;
+}
+
+.p4-caster-tile {
+  border: 0.3mm solid var(--print-accent);
+  border-radius: 1.1mm;
+  padding: 0.9mm 1.2mm;
+  text-align: center;
+  background: var(--print-accent-soft);
+}
+
+.p4-caster-lbl {
+  font-size: 5.7pt;
+  text-transform: uppercase;
+  color: var(--print-muted);
+  letter-spacing: 0.04em;
+}
+
+.p4-caster-val {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--print-accent);
+  margin-top: 0.25mm;
+}
+
+.p4-slots-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm 2.6mm;
+  border: 0.28mm solid var(--print-border);
+  border-radius: 1.1mm;
+  padding: 1.1mm 2mm;
+  background: #ffffff;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.p4-slot-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9mm;
+  font-size: 7.2pt;
+}
+
+.p4-slot-lvl {
+  font-weight: 700;
+  color: var(--print-accent);
+}
+
+.p4-slot-box {
+  width: 2.9mm;
+  height: 2.9mm;
+  border: 0.32mm solid var(--print-accent);
+  border-radius: 0.4mm;
+  display: inline-block;
+  background: #ffffff;
+}
+
+.p4-spells-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p4-spells-col {
+  border: 0.28mm solid var(--print-border);
+  border-radius: 1.2mm;
+  padding: 1.4mm 1.8mm;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 8pt;
+  line-height: 1.24;
+}
+
+.p4-spell-level-group {
+  margin-bottom: 1.6mm;
+}
+
+.p4-spell-level-group:last-child {
+  margin-bottom: 0;
+}
+
+.p4-spell-level-head {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: var(--print-accent);
+  background: var(--print-accent-soft);
+  border-bottom: 0.25mm solid var(--print-accent);
+  padding: 0.45mm 1.2mm;
+  margin-bottom: 0.6mm;
+  display: flex;
+  justify-content: space-between;
+}
+
+.p4-spell-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2mm;
+  padding: 0.35mm 0.4mm;
+  border-bottom: 0.14mm dotted #bcbcbc;
+}
+
+.p4-spell-row:last-child {
+  border-bottom: none;
+}
+
+.p4-spell-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1mm;
+  min-width: 0;
+}
+
+.p4-spell-mark {
+  display: inline-block;
+  width: 2.8mm;
+  text-align: center;
+  font-weight: 700;
+  color: var(--print-accent);
+  flex: 0 0 auto;
+}
+
+.p4-spell-name {
+  font-weight: 600;
+  color: var(--print-ink);
+}
+
+.p4-spell-meta {
+  font-size: 0.8em;
+  color: var(--print-muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   9. OPTIONALE 3×3-DIN-A4-KARTENBÖGEN (Zauber, Gegenstände, Merkmale/Talente)
+   -------------------------------------------------------------------------- */
+
+.print-page-cards {
+  padding: 2.6mm;
+  gap: 1.4mm;
+}
+
+.print-cards-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 6.8pt;
+  color: var(--print-muted);
+  border-bottom: 0.25mm solid var(--print-accent);
+  padding: 0 0.6mm 0.6mm;
+  flex: 0 0 auto;
+}
+
+.print-cards-sheet-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: var(--print-accent);
+  font-size: 8pt;
+}
+
+.print-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2mm;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.print-card {
+  border: 0.32mm dashed #8c8c8c;
+  border-radius: 1.4mm;
+  padding: 0.8mm;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.print-card-inner {
+  border: 0.3mm solid var(--print-accent);
+  border-radius: 1mm;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.print-card-head {
+  background: var(--print-accent-soft);
+  border-bottom: 0.3mm solid var(--print-accent);
+  padding: 1mm 1.5mm 0.8mm;
+  flex: 0 0 auto;
+}
+
+.print-card-kicker {
+  font-size: 5.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--print-gold);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  gap: 1mm;
+}
+
+.print-card-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--print-accent);
+  line-height: 1.12;
+  margin-top: 0.25mm;
+}
+
+.print-card-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4mm 1.2mm;
+  padding: 0.7mm 1.5mm;
+  background: var(--print-gold-soft);
+  border-bottom: 0.2mm solid #c2c2c2;
+  font-size: 5.9pt;
+  line-height: 1.18;
+  flex: 0 0 auto;
+}
+
+.print-card-meta-full {
+  grid-column: 1 / -1;
+}
+
+.print-card-meta strong {
+  color: var(--print-accent);
+}
+
+.print-card-body {
+  padding: 1.1mm 1.5mm;
+  font-size: 7.8pt;
+  line-height: 1.24;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--print-ink);
+}
+
+.print-card-body p {
+  margin: 0 0 0.55mm;
+}
+
+.print-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.print-card-body ul,
+.print-card-body ol {
+  margin: 0.35mm 0 0.55mm 3mm;
+  padding: 0;
+}
+
+.print-card-body li {
+  margin-bottom: 0.25mm;
+}
+
+.print-card-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  margin: 0.6mm 0;
+}
+
+.print-card-body th,
+.print-card-body td {
+  border: 0.16mm solid #a8a8a8;
+  padding: 0.3mm 0.6mm;
+  text-align: left;
+  background: transparent;
+  color: var(--print-ink);
+}
+
+.print-card-body thead th {
+  background: var(--print-accent-soft);
+  color: var(--print-accent);
+}
+
+.print-card-foot {
+  border-top: 0.18mm solid #c8c8c8;
+  padding: 0.5mm 1.5mm;
+  font-size: 5.4pt;
+  color: var(--print-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 1mm;
+  flex: 0 0 auto;
+  background: #ffffff;
+}
+
+.print-card-empty {
+  border: 0.25mm dashed #cccccc;
+  border-radius: 1.4mm;
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   10. @page & @media print – Exakte DIN-A4-Druckausgabe
+   -------------------------------------------------------------------------- */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .char-topbar,
+  .char-session-bar,
+  .char-main,
+  .char-toast,
+  .char-modal-backdrop,
+  .print-preview-bar {
+    display: none !important;
+  }
+
+  #char-print-root,
+  .char-print-root,
+  .char-print-root.is-measuring,
+  .char-print-root.is-preview {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    height: auto !important;
+    visibility: visible !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: auto !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-pages-stack {
+    display: block !important;
+    gap: 0 !important;
+  }
+
+  .print-page,
+  .char-print-root.is-preview .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 190mm !important;
+    height: 277mm !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-page:last-child,
+  .char-print-root.is-preview .print-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-page * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

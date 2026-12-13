@@ -419,6 +419,13 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                </button>`
                             : ''
                     }
+                    ${
+                        options.onPrint
+                            ? `<button type="button" class="char-btn" data-action="print-sheet" title="Tyrianisiertes DIN-A4-Charakterblatt &amp; optionale 3×3-Karten drucken oder als PDF speichern">
+                                🖨️ Drucken / PDF
+                               </button>`
+                            : ''
+                    }
                     <button type="button" class="char-btn" data-action="long-rest" title="TP und Zauberplätze zurücksetzen">
                         🌙 Lange Rast
                     </button>
@@ -1147,6 +1154,9 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
         });
         container.querySelector('[data-action="open-inspector"]')?.addEventListener('click', () => {
             options.onOpenInspector?.();
+        });
+        container.querySelector('[data-action="print-sheet"]')?.addEventListener('click', () => {
+            options.onPrint?.();
         });
         container.querySelector('[data-action="edit-level-hp"]')?.addEventListener('click', () => {
             options.onEditLevelHp?.();

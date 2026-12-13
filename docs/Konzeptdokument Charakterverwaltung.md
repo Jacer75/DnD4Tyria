@@ -86,6 +86,37 @@ Zusätzlich zu den regelgebundenen Klassen-Slots bietet der Charakterbogen direk
 * Zauberbuch (sortiert nach Zaubergrad, inklusive Zauber-SG, Zauberangriffsbonus, Zauberplätzen, Vorbereitungsschalter und „+ Zauber hinzufügen“-Dialog).
 * Ausrüstung & Inventar (inkl. Ausrüsten-Toggle, Gewichtsberechnung, Währungsbeutel und „+ Gegenstand hinzufügen“-Dialog).
 
+### 2.6 Tyrianisierte PDF- & Druckausgabe (`@media print`)
+
+Für das analoge Spielen am Tisch mit Stift und Papier erzeugt die Charakterverwaltung direkt aus dem berechneten Charakterzustand (`CharacterViewModel`) ein mehrseitiges, im *DnD4Tyria*-Stil gestaltetes DIN-A4-Charakterblatt (`window.print()` → *„Als PDF speichern“* oder direkter Ausdruck) ohne externe Server-Abhängigkeiten oder starre AcroForm-Templates.
+
+#### Seitenarchitektur (4 Kernseiten + optionale 3×3-Kartenseiten)
+
+1. **Seite 1 – Kernbogen (Kampf, Werte & Merkmale):**
+   * Kopfzeile mit Charaktername, Stufe, Volk, Klasse & Subklasse, Hintergrund, Gesinnung, Gottheit, Erfahrungspunkten und Spielername.
+   * Linke Spalte: Die 6 Attribute (Gesamtwert + Modifikator), Übungsbonus, Inspiration, 6 Rettungswürfe (mit Übungskreis), 18 Fertigkeiten (mit Übungskreis) und Passive Wahrnehmung.
+   * Mittlere Spalte: Rüstungsklasse (AC), Initiative, Geschwindigkeit (Gehen, Fliegen, Klettern, Schwimmen), maximale Trefferpunkte, Trefferwürfel (`XdY`), leere Bleistift-Felder für *Aktuelle TP*, *Temporäre TP* und *Todesrettungswürfe*, Angriffstabelle (Waffe, Reichweite, Angriffsbonus, Schaden/Schadensart) sowie Übungen & Sprachen.
+   * Rechte Spalte: Kompakte Liste aller aktiven Völker-, Klassen-, Subklassen- und Talent-Merkmale (aus den `<sheet>`-Kurzbeschreibungen der XMLs mit aufgelösten `{{...}}`-Platzhaltern).
+2. **Seite 2 – Hintergrund, Erscheinungsbild & Notizen:**
+   * Charakter-Portrait (Base64 aus `<display-properties><portrait>` oder Platzhalterrahmen), Alter, Größe, Gewicht, Augen-, Haut- und Haarfarbe, Persönlichkeitsmerkmale, Ideale, Bindungen, Makel, Hintergrund-Merkmal, Organisation/Verbündete und Hintergrundgeschichte.
+3. **Seite 3 – Inventar, Traglast & Münzen:**
+   * Tabellen für Abenteuerausrüstung (ausgerüstete Gegenstände hervorgehoben) und Magische Gegenstände, Einstimmungs-Slots (`X / 3`), Münzbeutel (`KM`, `SM`, `EM`, `GM`, `PM`), berechnete Traglastwerte (*Getragenes Gewicht*, *Tragkapazität* = `15 × STÄ`, *Schieben/Ziehen/Heben* = `30 × STÄ`) sowie Kurzbeschreibungen wichtiger magischer/besonderer Gegenstände.
+4. **Seite 4 – Zauberübersicht (falls Zauberwirker):**
+   * Zauberwirkende Klasse, Zauberattribut, Zauberangriffsbonus, Zauber-SG, Anzahl vorzubereitender Zauber, Zauberplätze pro Grad (`1–9` mit ankreuzbaren Kästchen für den Tischbetrieb) sowie alle Zaubertricks und verfügbaren/bekannten Zauber nach Grad mit Vorbereitet-Checkbox (`☐`) und Markierung für stets vorbereitete Domänen-/Kreiszauber (`•`).
+5. **Optionale 3×3-Kartenseiten (im Druck-Dialog einzeln zuschaltbar):**
+   * *Zauberkarten:* Bekannte Zaubertricks & vorbereitete Zauber im 3×3-DIN-A4-Schnittmuster (inkl. Grad, Schule, Zeitaufwand, Reichweite, Wirkungsdauer, Komponenten und Volltext).
+   * *Gegenstandskarten:* Inventar-Gegenstände (Standard: Items mit `card="true"` oder alle Items) mit Kategorie, Gewicht, Seltenheit und Funktionsbeschreibung.
+   * *Merkmals- & Talentkarten:* Vollständige `<description>`-Regeltexte aller aktiven Völker-, Klassen-, Subklassen- und Talent-Merkmale.
+
+#### Layout-Sicherung & Auto-Shrink auf DIN A4
+
+Um zu verhindern, dass variable Textblöcke (insbesondere **Merkmale & Talente** sowie **Angriffe** auf Seite 1) bei umfangreichen Charakteren über die Seitenränder hinauswachsen, gelten folgende technische Regeln:
+
+1. **Feste A4-Seiten-Container:** Jede Druckseite besitzt im `@media print` eine exakt definierte Höhe (`277mm` bei `10mm` Seitenrand) und `page-break-after: always`. Seite 1 verwendet ein geschlossenes CSS-Grid (`grid-template-rows: auto 1fr` mit `min-height: 0` auf den Spalten-Containern).
+2. **Dynamische Schrift-Skalierung (`fitTextToBox` in `print-sheet.js`):** Vor dem Öffnen des Druckdialogs prüft ein JS-Layout-Pass alle variablen Boxen (Startgröße `8.5pt` bis `9pt`). Solange `box.scrollHeight > box.clientHeight` gilt, wird die Schriftgröße schrittweise um `0.25pt` (inklusive leicht angepasster Zeilenhöhe) bis zu einer lesbaren Untergrenze von **`6.0pt`** verkleinert – analog zum Verhalten des Aurora Builders.
+3. **Automatische Überlauf-Fortsetzungsseite:** Reicht bei sehr hochstufigen Charakteren selbst `6.0pt` nicht aus, verschiebt das Skript die überstehenden Einträge automatisch auf eine formatgleiche **Zusatzseite („Beiblatt: Weitere Merkmale & Aktionen“)**, statt Text abzuschneiden oder den Rahmen zu sprengen.
+4. **Tinte-sparendes Tyria-Print-Styling:** Weißer Seitenhintergrund für sauberen Ausdruck am Heimdrucker, kombiniert mit den charakteristischen *DnD4Tyria*-Akzentfarben, feinen Eck-Ornamenten und klaren Rahmenlinien (`print-color-adjust: exact`).
+
 ---
 
 ## 3. Datenarchitektur & XML-Engine
@@ -142,23 +173,25 @@ Umsetzung als modulare Vanilla-JS-ES6-Anwendung ohne Build-Tools (100 % kompatib
 
 ```
 /tools/
-└── character-builder.html          # Einstiegsseite der Charakterverwaltung
+└── character-builder.html       # Einstiegsseite der Charakterverwaltung
 
 /assets/css/
-└── character-builder.css           # Tool-spezifisches Layout (auf Basis von design-system.css)
+├── character-builder.css        # Tool-spezifisches Layout (auf Basis von design-system.css)
+└── print-sheet.css              # Dediziertes @media print Stylesheet für DIN-A4-Bögen & 3x3-Karten
 
 /assets/js/character-builder/
-├── app.js                          # Haupt-Controller, Routing zwischen Start / Wizard / Bogen / Level-Up
-├── xml-repository.js               # Laden & Caching von DnD4Tyria.index und allen XML-Dateien (new URL)
-├── dnd5e-parser.js                 # Einlesen & Validieren bestehender .dnd5e-Dateien
-├── dnd5e-serializer.js             # Erzeugen & Downloaden Aurora-kompatibler .dnd5e-Dateien (inkl. CRC32)
-├── character-engine.js             # 5-Phasen-Resolver, Requirements-Parser, Stat-Aggregation
-├── level-up-manager.js             # Logik für Stufenaufstieg, editierbare rndhp-Werte, ASI/Feats & Subklassen
+├── app.js                       # Haupt-Controller, Routing zwischen Start / Wizard / Bogen / Level-Up
+├── xml-repository.js            # Laden & Caching von DnD4Tyria.index und allen XML-Dateien (new URL)
+├── dnd5e-parser.js              # Einlesen & Validieren bestehender .dnd5e-Dateien
+├── dnd5e-serializer.js          # Erzeugen & Downloaden Aurora-kompatibler .dnd5e-Dateien (inkl. CRC32)
+├── character-engine.js          # 5-Phasen-Resolver, Requirements-Parser, Stat-Aggregation
+├── level-up-manager.js          # Logik für Stufenaufstieg, editierbare rndhp-Werte, ASI/Feats & Subklassen
+├── print-sheet.js               # Generierung der A4-Druckansicht, Auto-Shrink (9pt->6pt) & Überlauf-Logik
 └── ui/
-    ├── dashboard-view.js           # Startansicht (Neu erstellen, Datei laden, Letzter Stand)
-    ├── wizard-view.js              # Schritt-für-Schritt-Erstellung (Stufe 1)
-    ├── sheet-view.js               # Interaktiver Charakterbogen (inkl. Zauberbuch- & Inventar-Manager)
-    └── levelup-modal.js            # Geführter Dialog für den Stufenaufstieg
+    ├── dashboard-view.js        # Startansicht (Neu erstellen, Datei laden, Letzter Stand)
+    ├── wizard-view.js           # Schritt-für-Schritt-Erstellung (Stufe 1)
+    ├── sheet-view.js            # Interaktiver Charakterbogen (inkl. Zauberbuch-, Inventar- & Druck-Dialog)
+    └── levelup-modal.js         # Geführter Dialog für den Stufenaufstieg
 ```
 
 ---
@@ -183,5 +216,9 @@ Umsetzung als modulare Vanilla-JS-ES6-Anwendung ohne Build-Tools (100 % kompatib
 * **Meilenstein 3 – Charakter-Erstellungs-Wizard (Stufe 1):**
   * Implementierung von `wizard-view.js` inklusive Attributsvergabe (Standard Array / Point Buy / Frei), rekursiver Auswahl-Slots und Startausrüstung.
   * *Akzeptanzkriterium:* Ein komplett neuer Charakter kann ohne Aurora im Browser erstellt und als gültige `.dnd5e`-Datei heruntergeladen werden.
-* **Meilenstein 4 – Erweiterung (Später):**
+* **Meilenstein 4 – Tyrianisierte PDF- & Druckausgabe (`@media print`):**
+  * Implementierung von `print-sheet.css` und `print-sheet.js` (4-seitiger A4-Kernbogen mit Auto-Shrink `9pt → 6pt`, Überlauf-Fortsetzungsseite und optionalen 3×3-Kartenbögen für Zauber, Gegenstände und Merkmale).
+  * *Akzeptanzkriterium:* Über den Druck-Button im Charakterbogen lässt sich ein sauber umgebrochenes, mehrseitiges DIN-A4-PDF ohne abgeschnittene Textrahmen erzeugen.
+* **Meilenstein 5 – Erweiterung (Später):**
   * Ergänzung der Klassen-XMLs um Multiclassing-Regeln und Aktivierung der Mehrklassigkeit im Level-Up-Assistenten.
+  

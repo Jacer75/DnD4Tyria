@@ -6,6 +6,7 @@
   <title>DnD4Tyria – Charakterverwaltung</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/character.css" />
+  <link rel="stylesheet" href="../css/print-sheet.css" />
 </head>
 <body class="character-page">
   <header class="char-topbar">
@@ -37,6 +38,7 @@
   </main>
 
   <div id="char-toast" class="char-toast hidden" role="status" aria-live="polite"></div>
+  <div id="char-print-root" class="char-print-root" aria-hidden="true"></div>
 
   <script type="module">
     import { loadAuroraCatalog } from '../js/auroraLoader.js';
@@ -84,6 +86,7 @@
       openRuleInspectorModal
     } from '../js/character/catalogPickers.js';
     import { renderCharacterCreator } from '../js/character/creatorView.js';
+    import { openPrintConfigModal } from '../js/character/printSheet.js';
 
     const rootEl = document.getElementById('character-root');
     const statusEl = document.getElementById('aurora-status');
@@ -664,6 +667,9 @@
         },
         onOpenInspector: () => {
           openRuleInspectorModal({ character: activeEntry.character });
+        },
+        onPrint: () => {
+          openPrintConfigModal({ character: activeEntry.character });
         }
       });
     }

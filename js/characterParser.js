@@ -334,6 +334,9 @@ function parseEquipmentNode(equipmentEl, itemsMap) {
             const detailsEl = getDirectChild(itemEl, 'details');
             const detailName = getChildText(detailsEl, 'name');
             const notes = getChildText(detailsEl, 'notes');
+            const cardAttr = detailsEl?.getAttribute('card');
+            const card = cardAttr !== 'false';
+            const cardExplicit = cardAttr === 'true';
             const customWeightRaw =
                 itemEl.getAttribute('weight') || getChildText(detailsEl, 'weight') || '';
             const customWeightLb = customWeightRaw
@@ -353,6 +356,8 @@ function parseEquipmentNode(equipmentEl, itemsMap) {
                 displayName,
                 originalName: resolved?.name || attrName || '',
                 notes,
+                card,
+                cardExplicit,
                 equipped,
                 attuned,
                 hidden,
@@ -1579,6 +1584,19 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
     const totalSpeedFt = Math.max(0, innateSpeed + innateSpeedMisc + speedBonus + speedMisc);
     const speedDisplay = feetToMetersLabel(totalSpeedFt);
 
+    const calcAltSpeedFt = (kind) => {
+        const base = statsMap.get(`innate speed:${kind}`) || 0;
+        const misc = (statsMap.get(`innate speed:${kind}:misc`) || 0) + (statsMap.get(`speed:${kind}`) || 0) + (statsMap.get(`speed:${kind}:misc`) || 0);
+        const total = base + misc;
+        return total > 0 ? total : 0;
+    };
+    const speeds = {
+        walkFt: totalSpeedFt,
+        flyFt: calcAltSpeedFt('fly'),
+        climbFt: calcAltSpeedFt('climb'),
+        swimFt: calcAltSpeedFt('swim')
+    };
+
     const speedParts = [`Basis ${innateSpeed} ft`];
     for (const key of ['innate speed:misc', 'speed', 'speed:misc']) {
         for (const s of statSourcesMap.get(key) || []) {
@@ -1984,6 +2002,7 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
             stealthDisadvantage,
             speed: speedDisplay,
             speedFt: totalSpeedFt,
+            speeds,
             speedBreakdown,
             passivePerception,
             passiveInvestigation,
