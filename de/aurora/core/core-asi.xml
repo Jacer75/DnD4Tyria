@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<elements>
+    <info>
+        <name>Core: Attributswerterhöhungen (ASI)</name>
+        <description>Standard-ASI-Elemente (+1 auf je ein Attribut) auf Basis der kanonischen Aurora-Core-IDs als Fallback für Klassen-Auswahlslots.</description>
+        <author url="">DnD4Tyria</author>
+        <update version="1.0.0">
+            <file name="core/core-asi.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-asi.xml" />
+        </update>
+    </info>
+
+    <element name="Attributswerterhöhung: Stärke (+1)" type="Ability Score Improvement" source="DnD4Tyria" id="ID_INTERNAL_ASI_STRENGTH">
+        <supports>Ability Score Improvement</supports>
+        <setters><set name="allow duplicate">true</set></setters>
+        <rules><stat name="strength" value="1" /></rules>
+    </element>
+    <element name="Attributswerterhöhung: Geschicklichkeit (+1)" type="Ability Score Improvement" source="DnD4Tyria" id="ID_INTERNAL_ASI_DEXTERITY">
+        <supports>Ability Score Improvement</supports>
+        <setters><set name="allow duplicate">true</set></setters>
+        <rules><stat name="dexterity" value="1" /></rules>
+    </element>
+    <element name="Attributswerterhöhung: Konstitution (+1)" type="Ability Score Improvement" source="DnD4Tyria" id="ID_INTERNAL_ASI_CONSTITUTION">
+        <supports>Ability Score Improvement</supports>
+        <setters><set name="allow duplicate">true</set></setters>
+        <rules><stat name="constitution" value="1" /></rules>
+    </element>
+    <element name="Attributswerterhöhung: Intelligenz (+1)" type="Ability Score Improvement" source="DnD4Tyria" id="ID_INTERNAL_ASI_INTELLIGENCE">
+        <supports>Ability Score Improvement</supports>
+        <setters><set name="allow duplicate">true</set></setters>
+        <rules><stat name="intelligence" value="1" /></rules>
+    </element>
+    <element name="Attributswerterhöhung: Weisheit (+1)" type="Ability Score Improvement" source="DnD4Tyria" id="ID_INTERNAL_ASI_WISDOM">
+        <supports>Ability Score Improvement</supports>
+        <setters><set name="allow duplicate">true</set></setters>
+        <rules><stat name="wisdom" value="1" /></rules>
+    </element>
+    <element name="Attributswerterhöhung: Charisma (+1)" type="Ability Score Improvement" source="DnD4Tyria" id="ID_INTERNAL_ASI_CHARISMA">
+        <supports>Ability Score Improvement</supports>
+        <setters><set name="allow duplicate">true</set></setters>
+        <rules><stat name="charisma" value="1" /></rules>
+    </element>
+</elements>

@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<elements>
+    <info>
+        <name>Core Fertigkeiten (5e SRD / DnD4Tyria)</name>
+        <description>System-Fertigkeiten mit Aurora-kompatiblen Basis-IDs und deutschen Regelbeschreibungen für DnD4Tyria.</description>
+        <author url="https://dnd4tyria.de">DnD4Tyria</author>
+        <update version="1.0.0">
+            <file name="core/core-skills.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-skills.xml" />
+        </update>
+    </info>
+
+    <!-- Strength / Stärke -->
+    <element name="Athletik (Athletics)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_ATHLETICS">
+        <supports>Skill,Ranger</supports>
+        <description>
+            <p>Athletik deckt schwierige Situationen ab, in denen du beim Klettern, Springen oder Schwimmen stehst.</p>
+            <p class="indent">Beispiele hierfür sind die folgenden Aktivitäten:</p>
+            <ul class="unstyled">
+                <li>Du versuchst, eine steile oder rutschige Klippe zu erklimmen, beim Erklimmen einer Wand Gefahren auszuweichen oder dich an einer Oberfläche festzuhalten, während etwas versucht, dich herunterzustoßen.</li>
+                <li>Du versuchst, ungewöhnlich weit zu springen oder mitten im Sprung einen Sprung zu machen.</li>
+                <li>Du kämpfst beim Schwimmen oder schwimmst in reißenden Strömungen, schwallartigen Wellen oder Gebieten mit dichtem Seegras. Oder eine andere Kreatur versucht, dich unter Wasser zu stoßen oder zu ziehen oder dich anderweitig beim Schwimmen zu behindern.</li>
+            </ul>
+        </description>
+        <setters>
+            <set name="ability">Strength</set>
+        </setters>
+    </element>
+
+    <!-- Dexterity / Geschicklichkeit -->
+    <element name="Akrobatik (Acrobatics)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_ACROBATICS">
+        <supports>Skill</supports>
+        <description>
+            <p>Akrobatik deckt deinen Versuch ab, in einer heiklen Situation auf den Beinen zu bleiben, beispielsweise beim Laufen über eine Eisfläche, beim Balancieren auf einem Drahtseil oder beim Stehen auf einem schwankenden Schiffsdeck. Der Spielleiter kann auch einen Wurf auf Geschicklichkeit (Akrobatik) verlangen, um zu prüfen, ob du akrobatische Kunststücke wie Hechtsprünge, Rollen oder Saltos ausführen kannst.</p>
+        </description>
+        <setters>
+            <set name="ability">Dexterity</set>
+        </setters>
+    </element>
+
+    <element name="Fingerfertigkeit (Sleight of Hand)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_SLEIGHTOFHAND">
+        <supports>Skill</supports>
+        <description>
+            <p>Wenn du einen Taschenspielertrick oder eine handwerkliche Täuschung versuchst, z. B. jemandem etwas unterzuschieben oder einen Gegenstand an dir zu verstecken, führst du einen Wurf auf Geschicklichkeit (Fingerfertigkeit) durch. Der SL kann auch einen solchen Wurf verlangen, um festzustellen, ob du jemandem einen Geldbeutel abnehmen oder etwas aus der Tasche einer anderen Person stehlen kannst.</p>
+        </description>
+        <setters>
+            <set name="ability">Dexterity</set>
+        </setters>
+    </element>
+
+    <element name="Heimlichkeit (Stealth)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_STEALTH">
+        <supports>Skill,Ranger</supports>
+        <description>
+            <p>Führe einen Wurf auf Geschicklichkeit (Heimlichkeit) durch, wenn du versuchst, dich vor Feinden zu verbergen, an Wachen vorbeizuschleichen, unbemerkt zu verschwinden oder dich an jemanden heranzuschleichen, ohne gesehen oder gehört zu werden.</p>
+        </description>
+        <setters>
+            <set name="ability">Dexterity</set>
+        </setters>
+    </element>
+
+    <!-- Intelligence / Intelligenz -->
+    <element name="Arkane Kunde (Arcana)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_ARCANA">
+        <supports>Skill,Wizard</supports>
+        <description>
+            <p>Arkane Kunde misst dein Wissen über Magie, arkane Traditionen, Zauberzeichen, magische Wesen und die Ebenen der Existenz.</p>
+        </description>
+        <setters>
+            <set name="ability">Intelligence</set>
+        </setters>
+    </element>
+
+    <element name="Geschichte (History)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_HISTORY">
+        <supports>Skill,Wizard</supports>
+        <description>
+            <p>Geschichte misst dein Wissen über historische Ereignisse, legendäre Personen, alte Königreiche, vergangene Konflikte und vergessene Zivilisationen.</p>
+        </description>
+        <setters>
+            <set name="ability">Intelligence</set>
+        </setters>
+    </element>
+
+    <element name="Nachforschungen (Investigation)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_INVESTIGATION">
+        <supports>Skill,Ranger,Wizard</supports>
+        <description>
+            <p>Wenn du nach Hinweisen suchst und daraus Schlüsse ziehst, führst du einen Wurf auf Intelligenz (Nachforschungen) durch. Du könntest z. B. den Standort eines versteckten Objekts bestimmen, die Ursache einer Wunde erkennen oder die schwächste Stelle eines Tunnels ausmachen.</p>
+        </description>
+        <setters>
+            <set name="ability">Intelligence</set>
+        </setters>
+    </element>
+
+    <element name="Naturkunde (Nature)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_NATURE">
+        <supports>Skill,Ranger</supports>
+        <description>
+            <p>Naturkunde misst dein Wissen über Gelände, Pflanzen, Tiere, Wetter und natürliche Zyklen.</p>
+        </description>
+        <setters>
+            <set name="ability">Intelligence</set>
+        </setters>
+    </element>
+
+    <element name="Religion (Religion)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_RELIGION">
+        <supports>Skill,Wizard</supports>
+        <description>
+            <p>Religion misst dein Wissen über Gottheiten, Rituale, Gebete, heilige Symbole, Kulte und religiöse Hierarchien.</p>
+        </description>
+        <setters>
+            <set name="ability">Intelligence</set>
+        </setters>
+    </element>
+
+    <!-- Wisdom / Weisheit -->
+    <element name="Mit Tieren umgehen (Animal Handling)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_ANIMALHANDLING">
+        <supports>Skill,Ranger</supports>
+        <description>
+            <p>Führe einen Wurf auf Weisheit (Mit Tieren umgehen) durch, um ein Tier zu beruhigen, ein Reittier vor Panik zu bewahren oder seine Absichten zu deuten. Du kannst damit auch riskante Manöver mit Tieren absichern.</p>
+        </description>
+        <setters>
+            <set name="ability">Wisdom</set>
+        </setters>
+    </element>
+
+    <element name="Motiv erkennen (Insight)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_INSIGHT">
+        <supports>Skill,Ranger,Wizard</supports>
+        <description>
+            <p>Ein Wurf auf Weisheit (Motiv erkennen) erlaubt es dir, die wahren Absichten einer Kreatur zu erkennen – etwa, ob sie lügt oder was sie als Nächstes tun wird.</p>
+        </description>
+        <setters>
+            <set name="ability">Wisdom</set>
+        </setters>
+    </element>
+
+    <element name="Heilkunde (Medicine)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_MEDICINE">
+        <supports>Skill</supports>
+        <description>
+            <p>Mit einem Wurf auf Weisheit (Heilkunde) kannst du versuchen, eine Krankheit zu diagnostizieren oder einen sterbenden Gefährten zu stabilisieren.</p>
+        </description>
+        <setters>
+            <set name="ability">Wisdom</set>
+        </setters>
+    </element>
+
+    <element name="Wahrnehmung (Perception)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_PERCEPTION">
+        <supports>Skill,Ranger</supports>
+        <description>
+            <p>Ein Wurf auf Weisheit (Wahrnehmung) erlaubt dir, etwas zu bemerken, zu hören oder anderweitig wahrzunehmen – etwa versteckte Gefahren, leise Geräusche oder Bewegungen im Dunkeln.</p>
+        </description>
+        <setters>
+            <set name="ability">Wisdom</set>
+        </setters>
+    </element>
+
+    <element name="Überlebenskunst (Survival)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_SURVIVAL">
+        <supports>Skill,Ranger</supports>
+        <description>
+            <p>Führe einen Wurf auf Weisheit (Überlebenskunst) durch, um Spuren zu verfolgen, das Wetter vorherzusagen, dich in Wildnis zurechtzufinden oder Hinweise auf nahe Tiere oder Gefahren zu erkennen.</p>
+        </description>
+        <setters>
+            <set name="ability">Wisdom</set>
+        </setters>
+    </element>
+
+    <!-- Charisma -->
+    <element name="Täuschen (Deception)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_DECEPTION">
+        <supports>Skill</supports>
+        <description>
+            <p>Ein Wurf auf Charisma (Täuschen) entscheidet, wie überzeugend du lügen, verheimlichen oder dich verstellen kannst – sei es mit Worten oder Taten.</p>
+        </description>
+        <setters>
+            <set name="ability">Charisma</set>
+        </setters>
+    </element>
+
+    <element name="Einschüchtern (Intimidation)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_INTIMIDATION">
+        <supports>Skill</supports>
+        <description>
+            <p>Wenn du jemanden mit Drohungen, Gewalt oder gezielter Einschüchterung beeinflussen willst, kann ein Wurf auf Charisma (Einschüchtern) nötig sein.</p>
+        </description>
+        <setters>
+            <set name="ability">Charisma</set>
+        </setters>
+    </element>
+
+    <element name="Auftreten (Performance)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_PERFORMANCE">
+        <supports>Skill</supports>
+        <description>
+            <p>Ein Wurf auf Charisma (Auftreten) bestimmt, wie gut du ein Publikum mit Musik, Tanz, Schauspiel oder anderen Künsten unterhalten kannst.</p>
+        </description>
+        <setters>
+            <set name="ability">Charisma</set>
+        </setters>
+    </element>
+
+    <element name="Überzeugen (Persuasion)" type="Proficiency" source="Core" id="ID_PROFICIENCY_SKILL_PERSUASION">
+        <supports>Skill</supports>
+        <description>
+            <p>Mit einem Wurf auf Charisma (Überzeugen) kannst du andere mit Taktgefühl, Charme oder guten Argumenten beeinflussen – sei es, um Bitten vorzutragen, Verhandlungen zu führen oder Vertrauen zu gewinnen.</p>
+        </description>
+        <setters>
+            <set name="ability">Charisma</set>
+        </setters>
+    </element>
+</elements>

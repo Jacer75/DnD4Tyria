@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<elements>
+    <info>
+        <name>Core: Übungen (Rettungswürfe, Rüstungen, Waffen, Fokusse)</name>
+        <description>Zentrale Systemdefinitionen und Gruppen-Kaskaden für Rettungswürfe, Rüstungen, Waffen und Zauberfokusse auf Basis der kanonischen Aurora-Core-IDs.</description>
+        <author url="">DnD4Tyria</author>
+        <update version="1.0.0">
+            <file name="core/core-proficiencies.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-proficiencies.xml" />
+        </update>
+    </info>
+
+    <!-- Rettungswürfe -->
+    <element name="Rettungswurf: Stärke" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_SAVINGTHROW_STRENGTH" />
+    <element name="Rettungswurf: Geschicklichkeit" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_SAVINGTHROW_DEXTERITY" />
+    <element name="Rettungswurf: Konstitution" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_SAVINGTHROW_CONSTITUTION" />
+    <element name="Rettungswurf: Intelligenz" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_SAVINGTHROW_INTELLIGENCE" />
+    <element name="Rettungswurf: Weisheit" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_SAVINGTHROW_WISDOM" />
+    <element name="Rettungswurf: Charisma" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_SAVINGTHROW_CHARISMA" />
+
+    <!-- Zauberfokusse -->
+    <element name="Zauberfokus: Heiliges Symbol" type="Proficiency" source="DnD4Tyria" id="ID_INTERNAL_PROFICIENCY_SPELLFOCUS_GROUP_HOLY_SYMBOL" />
+    <element name="Zauberfokus: Arkaner Fokus" type="Proficiency" source="DnD4Tyria" id="ID_INTERNAL_PROFICIENCY_SPELLFOCUS_GROUP_ARCANE_FOCUS" />
+    <element name="Zauberfokus: Druidischer Fokus" type="Proficiency" source="DnD4Tyria" id="ID_INTERNAL_PROFICIENCY_SPELLFOCUS_GROUP_DRUIDIC_FOCUS" />
+    <element name="Zauberfokus: Komponentenbeutel" type="Proficiency" source="DnD4Tyria" id="ID_INTERNAL_PROFICIENCY_SPELLFOCUS_GROUP_COMPONENT_POUCH" />
+
+    <!-- Rüstungsgruppen & Einzelrüstungen -->
+    <element name="Leichte Rüstungen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_LIGHT_ARMOR">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_PADDED" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_LEATHER" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_STUDDED_LEATHER" />
+        </rules>
+    </element>
+    <element name="Rüstungsübung: Gepolsterte Rüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_PADDED" />
+    <element name="Rüstungsübung: Lederrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_LEATHER" />
+    <element name="Rüstungsübung: Beschlagene Lederrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_STUDDED_LEATHER" />
+
+    <element name="Mittelschwere Rüstungen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_MEDIUM_ARMOR">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_HIDE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_CHAIN_SHIRT" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_SCALE_MAIL" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_BREASTPLATE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_HALF_PLATE" />
+            <grant type="Proficiency" id="ID_SCAG_PROFICIENCY_ARMOR_PROFICIENCY_SPIKED_ARMOR" />
+        </rules>
+    </element>
+    <element name="Rüstungsübung: Fellrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_HIDE" />
+    <element name="Rüstungsübung: Kettenhemd" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_CHAIN_SHIRT" />
+    <element name="Rüstungsübung: Schuppenpanzer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_SCALE_MAIL" />
+    <element name="Rüstungsübung: Brustplatte" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_BREASTPLATE" />
+    <element name="Rüstungsübung: Plattenpanzer (Halbplatte)" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_HALF_PLATE" />
+    <element name="Rüstungsübung: Stachelrüstung" type="Proficiency" source="DnD4Tyria" id="ID_SCAG_PROFICIENCY_ARMOR_PROFICIENCY_SPIKED_ARMOR" />
+
+    <element name="Schwere Rüstungen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_HEAVY_ARMOR">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_RING_MAIL" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_CHAIN_MAIL" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_SPLINT" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_PLATE" />
+        </rules>
+    </element>
+    <element name="Rüstungsübung: Ringpanzer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_RING_MAIL" />
+    <element name="Rüstungsübung: Kettenrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_CHAIN_MAIL" />
+    <element name="Rüstungsübung: Schienenpanzer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_SPLINT" />
+    <element name="Rüstungsübung: Ritterrüstung (Plattenrüstung)" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_PLATE" />
+
+    <element name="Schilde" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_SHIELDS">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_SHIELD" />
+        </rules>
+    </element>
+    <element name="Rüstungsübung: Schild" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_SHIELD" />
+
+    <!-- Einfache Waffen (Simple Weapons) -->
+    <element name="Einfache Waffen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_WEAPONS">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_MELEE_WEAPONS" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_RANGED_WEAPONS" />
+        </rules>
+    </element>
+    <element name="Einfache Nahkampfwaffen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_MELEE_WEAPONS">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CLUB" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_DAGGER" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GREATCLUB" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_HANDAXE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_JAVELIN" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LIGHT_HAMMER" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MACE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_QUARTERSTAFF" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SICKLE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SPEAR" />
+        </rules>
+    </element>
+    <element name="Waffenübung: Knüppel" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CLUB" />
+    <element name="Waffenübung: Dolch" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_DAGGER" />
+    <element name="Waffenübung: Zweihandknüppel" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GREATCLUB" />
+    <element name="Waffenübung: Beil" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_HANDAXE" />
+    <element name="Waffenübung: Wurfspeer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_JAVELIN" />
+    <element name="Waffenübung: Leichter Hammer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LIGHT_HAMMER" />
+    <element name="Waffenübung: Streitkolben" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MACE" />
+    <element name="Waffenübung: Kampfstab" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_QUARTERSTAFF" />
+    <element name="Waffenübung: Sichel" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SICKLE" />
+    <element name="Waffenübung: Speer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SPEAR" />
+
+    <element name="Einfache Fernkampfwaffen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_RANGED_WEAPONS">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CROSSBOW_LIGHT" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_DART" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SHORTBOW" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SLING" />
+        </rules>
+    </element>
+    <element name="Waffenübung: Leichte Armbrust" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CROSSBOW_LIGHT" />
+    <element name="Waffenübung: Wurfpfeil" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_DART" />
+    <element name="Waffenübung: Kurzbogen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SHORTBOW" />
+    <element name="Waffenübung: Schleuder" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SLING" />
+
+    <!-- Kriegswaffen (Martial Weapons) -->
+    <element name="Kriegswaffen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MARTIAL_WEAPONS">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MARTIAL_MELEE_WEAPONS" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MARTIAL_RANGED_WEAPONS" />
+        </rules>
+    </element>
+    <element name="Kriegsnahkampfwaffen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MARTIAL_MELEE_WEAPONS">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_BATTLEAXE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_FLAIL" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GLAIVE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GREATAXE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GREATSWORD" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_HALBERD" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LANCE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LONGSWORD" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MAUL" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MORNINGSTAR" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_PIKE" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_RAPIER" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SCIMITAR" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SHORTSWORD" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_TRIDENT" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_WAR_PICK" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_WARHAMMER" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_WHIP" />
+        </rules>
+    </element>
+    <element name="Waffenübung: Streitaxt" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_BATTLEAXE" />
+    <element name="Waffenübung: Flegel" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_FLAIL" />
+    <element name="Waffenübung: Glefe" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GLAIVE" />
+    <element name="Waffenübung: Zweihandaxt" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GREATAXE" />
+    <element name="Waffenübung: Zweihandschwert" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_GREATSWORD" />
+    <element name="Waffenübung: Hellebarde" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_HALBERD" />
+    <element name="Waffenübung: Lanze" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LANCE" />
+    <element name="Waffenübung: Langschwert" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LONGSWORD" />
+    <element name="Waffenübung: Zweihandhammer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MAUL" />
+    <element name="Waffenübung: Morgenstern" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MORNINGSTAR" />
+    <element name="Waffenübung: Pike" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_PIKE" />
+    <element name="Waffenübung: Rapier" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_RAPIER" />
+    <element name="Waffenübung: Krummsäbel" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SCIMITAR" />
+    <element name="Waffenübung: Kurzschwert" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SHORTSWORD" />
+    <element name="Waffenübung: Dreizack" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_TRIDENT" />
+    <element name="Waffenübung: Kriegspicke" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_WAR_PICK" />
+    <element name="Waffenübung: Kriegshammer" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_WARHAMMER" />
+    <element name="Waffenübung: Peitsche" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_WHIP" />
+
+    <element name="Kriegsfernkampfwaffen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_MARTIAL_RANGED_WEAPONS">
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_BLOWGUN" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CROSSBOW_HAND" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CROSSBOW_HEAVY" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LONGBOW" />
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_NET" />
+        </rules>
+    </element>
+    <element name="Waffenübung: Blasrohr" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_BLOWGUN" />
+    <element name="Waffenübung: Handarmbrust" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CROSSBOW_HAND" />
+    <element name="Waffenübung: Schwere Armbrust" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_CROSSBOW_HEAVY" />
+    <element name="Waffenübung: Langbogen" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_LONGBOW" />
+    <element name="Waffenübung: Netz" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_NET" />
+
+    <!-- Werkzeug-, Musikinstrument- & Fahrzeugübungen (Tool Proficiencies) -->
+    <element name="Werkzeugübung: Alchemistenausrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_ALCHEMISTS_SUPPLIES" />
+    <element name="Werkzeugübung: Brauerzubehör" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_BREWERS_SUPPLIES" />
+    <element name="Werkzeugübung: Kalligrafiezubehör" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_CALLIGRAPHERS_SUPPLIES" />
+    <element name="Werkzeugübung: Schreinerwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_CARPENTERS_TOOLS" />
+    <element name="Werkzeugübung: Kartografenwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_CARTOGRAPHERS_TOOLS" />
+    <element name="Werkzeugübung: Schusterwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_COBBLERS_TOOLS" />
+    <element name="Werkzeugübung: Kochutensilien" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_COOKS_UTENSILS" />
+    <element name="Werkzeugübung: Verkleidungsausrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_DISGUISE_KIT" />
+    <element name="Werkzeugübung: Fälscherausrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_FORGERY_KIT" />
+    <element name="Werkzeugübung: Glasbläserwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_GLASSBLOWERS_TOOLS" />
+    <element name="Werkzeugübung: Kräuterkundeausrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_HERBALISM_KIT" />
+    <element name="Werkzeugübung: Juwelierwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_JEWELERS_TOOLS" />
+    <element name="Werkzeugübung: Lederverarbeiterwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_LEATHERWORKERS_TOOLS" />
+    <element name="Werkzeugübung: Maurerwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_MASONS_TOOLS" />
+    <element name="Werkzeugübung: Navigationswerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_NAVIGATORS_TOOLS" />
+    <element name="Werkzeugübung: Malerzubehör" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_PAINTERS_SUPPLIES" />
+    <element name="Werkzeugübung: Giftmischerausrüstung" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_POISONERS_KIT" />
+    <element name="Werkzeugübung: Töpferwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_POTTERS_TOOLS" />
+    <element name="Werkzeugübung: Schmiedewerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_SMITHS_TOOLS" />
+    <element name="Werkzeugübung: Diebeswerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_THIEVES_TOOLS" />
+    <element name="Werkzeugübung: Tüftlerwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_TINKERS_TOOLS" />
+    <element name="Werkzeugübung: Fahrzeuge (Land)" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_VEHICLES_LAND" />
+    <element name="Werkzeugübung: Fahrzeuge (Wasser)" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_VEHICLES_WATER" />
+    <element name="Werkzeugübung: Weberwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_WEAVERS_TOOLS" />
+    <element name="Werkzeugübung: Holzschnitzerwerkzeug" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_WOODCARVERS_TOOLS" />
+    <element name="Musikinstrument: Dudelsack" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_BAGPIPES" />
+    <element name="Musikinstrument: Trommel" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_DRUM" />
+    <element name="Musikinstrument: Hackbrett" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_DULCIMER" />
+    <element name="Musikinstrument: Flöte" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_FLUTE" />
+    <element name="Musikinstrument: Horn" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_HORN" />
+    <element name="Musikinstrument: Laute" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_LUTE" />
+    <element name="Musikinstrument: Leier" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_LYRE" />
+    <element name="Musikinstrument: Panflöte" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_PAN_FLUTE" />
+    <element name="Musikinstrument: Schalmei" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_SHAWM" />
+    <element name="Musikinstrument: Fidel" type="Proficiency" source="DnD4Tyria" id="ID_PROFICIENCY_TOOL_PROFICIENCY_VIOL" />
+</elements>

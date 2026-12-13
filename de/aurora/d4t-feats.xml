@@ -1173,7 +1173,7 @@
         </description>
         <sheet display="false"/>
         <rules>
-            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_SLEIGHT_OF_HAND"/>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_SLEIGHTOFHAND"/>
         </rules>
     </element>
     <element name="Heimlichkeit (Geübt)" type="Feat Feature" source="DnD4Tyria" id="ID_D4T_FEAT_SKILLED_STEALTH">

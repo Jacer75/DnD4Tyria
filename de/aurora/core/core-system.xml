@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<elements>
+    <info>
+        <name>Core: System-Basis, Stufen, Größen &amp; Gesinnungen</name>
+        <description>Zentrale Systemdefinitionen für Charakterstufen (1-20), Basis-Regel-Grants, Optionen, Größenkategorien und Gesinnungen auf Basis der kanonischen Aurora-Core-IDs.</description>
+        <author url="">DnD4Tyria</author>
+        <update version="1.0.0">
+            <file name="core/core-system.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-system.xml" />
+        </update>
+    </info>
+
+    <!-- Charakterstufen 1 bis 20 -->
+    <element name="1" type="Level" source="DnD4Tyria" id="ID_LEVEL_1" />
+    <element name="2" type="Level" source="DnD4Tyria" id="ID_LEVEL_2" />
+    <element name="3" type="Level" source="DnD4Tyria" id="ID_LEVEL_3" />
+    <element name="4" type="Level" source="DnD4Tyria" id="ID_LEVEL_4" />
+    <element name="5" type="Level" source="DnD4Tyria" id="ID_LEVEL_5" />
+    <element name="6" type="Level" source="DnD4Tyria" id="ID_LEVEL_6" />
+    <element name="7" type="Level" source="DnD4Tyria" id="ID_LEVEL_7" />
+    <element name="8" type="Level" source="DnD4Tyria" id="ID_LEVEL_8" />
+    <element name="9" type="Level" source="DnD4Tyria" id="ID_LEVEL_9" />
+    <element name="10" type="Level" source="DnD4Tyria" id="ID_LEVEL_10" />
+    <element name="11" type="Level" source="DnD4Tyria" id="ID_LEVEL_11" />
+    <element name="12" type="Level" source="DnD4Tyria" id="ID_LEVEL_12" />
+    <element name="13" type="Level" source="DnD4Tyria" id="ID_LEVEL_13" />
+    <element name="14" type="Level" source="DnD4Tyria" id="ID_LEVEL_14" />
+    <element name="15" type="Level" source="DnD4Tyria" id="ID_LEVEL_15" />
+    <element name="16" type="Level" source="DnD4Tyria" id="ID_LEVEL_16" />
+    <element name="17" type="Level" source="DnD4Tyria" id="ID_LEVEL_17" />
+    <element name="18" type="Level" source="DnD4Tyria" id="ID_LEVEL_18" />
+    <element name="19" type="Level" source="DnD4Tyria" id="ID_LEVEL_19" />
+    <element name="20" type="Level" source="DnD4Tyria" id="ID_LEVEL_20" />
+
+    <!-- System-Optionen -->
+    <element name="Talente erlauben (Allow Feats)" type="Option" source="DnD4Tyria" id="ID_INTERNAL_OPTION_ALLOW_FEATS">
+        <description><p>Erlaubt die Wahl eines Talents anstelle einer Attributswerterhöhung (ASI).</p></description>
+    </element>
+    <element name="Klassenkombinationen erlauben (Allow Multiclassing)" type="Option" source="DnD4Tyria" id="ID_INTERNAL_OPTION_ALLOW_MULTICLASSING">
+        <description><p>Erlaubt das Kombinieren mehrerer Klassen beim Stufenaufstieg.</p></description>
+    </element>
+
+    <!-- Basis-System-Grants -->
+    <element name="Charakter-Basisregeln" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_CHARACTER_BASE">
+        <rules>
+            <grant type="Grants" id="ID_INTERNAL_GRANTS_ARMOR_CLASS_BASE" />
+            <grant type="Grants" id="ID_INTERNAL_GRANTS_ARMOR_CLASS_DEXTERITY_MODIFIER" />
+            <grant type="Grants" id="ID_INTERNAL_GRANTS_HP_CONSTITUTION_MODIFIER" />
+            <grant type="Grants" id="ID_INTERNAL_GRANTS_SPELLCASTING_BASE" />
+        </rules>
+    </element>
+    <element name="Basis-Rüstungsklasse (10)" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_ARMOR_CLASS_BASE">
+        <rules>
+            <stat name="ac:base" value="10" />
+        </rules>
+    </element>
+    <element name="Rüstungsklasse: Geschicklichkeitsmodifikator" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_ARMOR_CLASS_DEXTERITY_MODIFIER">
+        <rules>
+            <stat name="ac:dexterity" value="dexterity:modifier" />
+        </rules>
+    </element>
+    <element name="Trefferpunkte: Konstitutionsmodifikator" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_HP_CONSTITUTION_MODIFIER" />
+    <element name="Zauberwirken: Basis" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_SPELLCASTING_BASE" />
+    <element name="Multiclass: Zauberwirken" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING" />
+    <element name="Multiclass: Voraussetzungen" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_MULTICLASSING_PREREQUISITE" />
+    <element name="Ritualwirken (Ritual Casting)" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_RITUAL_CASTING">
+        <description><p>Du kannst bekannte bzw. vorbereitete Zauber mit dem Tag Ritual als Ritual wirken.</p></description>
+    </element>
+    <element name="Nachteil auf Heimlichkeit" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_STEALTH_DISADVANTAGE">
+        <description><p>Du hast Nachteil auf Geschicklichkeitswürfe (Heimlichkeit).</p></description>
+    </element>
+    <element name="Vorteil auf Initiative" type="Grants" source="DnD4Tyria" id="ID_INTERNAL_GRANTS_INITIATIVE_ADVANTAGE">
+        <description><p>Du hast Vorteil auf Initiativewürfe.</p></description>
+    </element>
+
+    <!-- Größenkategorien -->
+    <element name="Winzig (Tiny)" type="Size" source="DnD4Tyria" id="ID_SIZE_TINY" />
+    <element name="Klein (Small)" type="Size" source="DnD4Tyria" id="ID_SIZE_SMALL" />
+    <element name="Mittelgroß (Medium)" type="Size" source="DnD4Tyria" id="ID_SIZE_MEDIUM" />
+    <element name="Groß (Large)" type="Size" source="DnD4Tyria" id="ID_SIZE_LARGE" />
+    <element name="Riesig (Huge)" type="Size" source="DnD4Tyria" id="ID_SIZE_HUGE" />
+    <element name="Gigantisch (Gargantuan)" type="Size" source="DnD4Tyria" id="ID_SIZE_GARGANTUAN" />
+
+    <!-- Kanonische Aurora-Gesinnungen -->
+    <element name="Rechtschaffen Gut (Lawful Good)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_LAWFUL_GOOD" />
+    <element name="Neutral Gut (Neutral Good)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_NEUTRAL_GOOD" />
+    <element name="Chaotisch Gut (Chaotic Good)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_CHAOTIC_GOOD" />
+    <element name="Rechtschaffen Neutral (Lawful Neutral)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_LAWFUL_NEUTRAL" />
+    <element name="Neutral (True Neutral)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_TRUE_NEUTRAL" />
+    <element name="Chaotisch Neutral (Chaotic Neutral)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_CHAOTIC_NEUTRAL" />
+    <element name="Rechtschaffen Böse (Lawful Evil)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_LAWFUL_EVIL" />
+    <element name="Neutral Böse (Neutral Evil)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_NEUTRAL_EVIL" />
+    <element name="Chaotisch Böse (Chaotic Evil)" type="Alignment" source="DnD4Tyria" id="ID_ALIGNMENT_CHAOTIC_EVIL" />
+</elements>

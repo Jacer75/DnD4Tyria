@@ -66,6 +66,7 @@ function formatCost(cost, currency) {
 function createDefaultSessionState(character) {
     return {
         currentHp: character.combat.maxHp,
+        lastMaxHp: character.combat.maxHp,
         tempHp: 0,
         usedSlots: {},
         usedHitDice: {},
@@ -104,24 +105,45 @@ function renderItemBadges(item) {
     return badges.join('');
 }
 
-function renderItemRow(item, isNested = false) {
+function renderItemRow(item, isNested = false, { editable = false } = {}) {
     const r = item.resolved;
     const amountBadge = item.amount > 1 ? `<strong>${item.amount}×</strong> ` : '';
-    const weightText = r?.weightLb ? formatWeight(r.weightLb * item.amount) : '';
+    const weightVal = r?.weightLb ?? item.customWeightLb ?? 0;
+    const weightText = weightVal ? formatWeight(weightVal * item.amount) : '';
     const hintText = r
         ? [r.category, weightText].filter(Boolean).join(' · ')
-        : 'Externes / nicht im DnD4Tyria-Manifest hinterlegtes Item';
+        : [item.isCustom ? 'Benutzerdefinierter Gegenstand' : 'Externes Item', weightText]
+              .filter(Boolean)
+              .join(' · ');
+
+    const quickActionsHtml = editable && item.identifier
+        ? `
+            <div class="char-item-quick-actions">
+                <button type="button" class="char-equip-toggle-btn ${item.equipped ? 'is-active' : ''}"
+                        data-quick-equip="${escapeHtml(item._uid)}"
+                        title="${item.equipped ? 'Gegenstand ablegen' : 'Gegenstand ausrüsten (aktiviert RK, Angriffe & Regeln)'}">
+                    ${item.equipped ? '✓ Ausgerüstet' : '🛡️ Ausrüsten'}
+                </button>
+                <button type="button" class="char-icon-btn"
+                        data-edit-item="${escapeHtml(item._uid)}"
+                        title="Gegenstand bearbeiten / Slot wählen / entfernen">
+                    ✏️
+                </button>
+            </div>
+        `
+        : '';
 
     return `
         <div class="char-item-row ${isNested ? 'is-nested' : ''}"
              data-item-uid="${escapeHtml(item._uid)}"
-             title="${escapeHtml(r?.plainDescription ? r.plainDescription.slice(0, 180) : item.displayName)}">
+             title="${escapeHtml(r?.plainDescription ? r.plainDescription.slice(0, 180) : item.notes || item.displayName)}">
             <div class="char-item-main">
                 <span class="char-item-title">${amountBadge}${escapeHtml(item.displayName)}</span>
                 <span class="char-spell-chip-meta">${escapeHtml(hintText)}</span>
             </div>
             <div class="char-item-badges">
                 ${renderItemBadges(item)}
+                ${quickActionsHtml}
             </div>
         </div>
     `;
@@ -234,12 +256,22 @@ function renderItemModalContent(item) {
  * @param {object} character - Ergebnis von parseDnd5eCharacter()
  * @param {Map<string, object>} sessionStates - Zustandsspeicher pro Charakter-ID
  * @param {string} sessionId
+ * @param {{ onPreparedSpellChange?: (detail: { spell: object, spellcastingIndex: number, prepared: boolean }) => void }} [options]
  */
-export function renderCharacterSheet(container, character, sessionStates, sessionId) {
+export function renderCharacterSheet(container, character, sessionStates, sessionId, options = {}) {
     if (!sessionStates.has(sessionId)) {
         sessionStates.set(sessionId, createDefaultSessionState(character));
     }
     const state = sessionStates.get(sessionId);
+
+    // Falls sich maxHp geändert hat (z. B. Stufenaufstieg oder Stufen-HP-Editor), aktuelle TP sauber anpassen
+    if (typeof state.lastMaxHp === 'number' && state.lastMaxHp !== character.combat.maxHp) {
+        const diff = character.combat.maxHp - state.lastMaxHp;
+        state.currentHp = Math.max(0, Math.min(character.combat.maxHp * 2, state.currentHp + diff));
+        state.lastMaxHp = character.combat.maxHp;
+    } else if (state.lastMaxHp === undefined) {
+        state.lastMaxHp = character.combat.maxHp;
+    }
 
     // Flache Items mit eindeutiger UI-Referenz versehen und Parent-Kontext für Suche merken
     const itemLookup = new Map();
@@ -267,6 +299,7 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
     character.spellcasting.forEach((sc, scIdx) => {
         sc.spells.forEach((sp, spIdx) => {
             sp._uid = `spell-${scIdx}-${spIdx}`;
+            sp._scIndex = scIdx;
             spellLookup.set(sp._uid, sp);
             if (shouldSeedPrepared && sc.requiresPreparation && sp.level > 0 && !sp.alwaysPrepared && sp.prepared) {
                 state.preparedSpells[sp._uid] = true;
@@ -358,6 +391,34 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                     </div>
                 </div>
                 <div class="char-hero-actions">
+                    ${
+                        options.onLevelUp && m.level < 20
+                            ? `<button type="button" class="char-btn char-btn-levelup" data-action="level-up" title="Charakter auf Stufe ${m.level + 1} aufsteigen lassen">
+                                ⬆️ Stufe ${m.level + 1}
+                               </button>`
+                            : ''
+                    }
+                    ${
+                        options.onOpenSelections
+                            ? `<button type="button" class="char-btn ${options.openSlotsCount > 0 ? 'char-btn-warn' : ''}" data-action="open-selections" title="Auswahlen (Fertigkeiten, Talente, Subklasse, Zauber) prüfen/bearbeiten">
+                                🎯 Auswahlen${options.openSlotsCount > 0 ? ` (${options.openSlotsCount} offen)` : ''}
+                               </button>`
+                            : ''
+                    }
+                    ${
+                        options.onEditMeta
+                            ? `<button type="button" class="char-btn" data-action="edit-meta" title="Stammdaten, Portrait, Währung & Notizen bearbeiten">
+                                ✏️ Bearbeiten
+                               </button>`
+                            : ''
+                    }
+                    ${
+                        options.onOpenInspector
+                            ? `<button type="button" class="char-btn" data-action="open-inspector" title="Regel-Inspektor: Zusammensetzung aller Werte anzeigen">
+                                🔍 Regeln
+                               </button>`
+                            : ''
+                    }
                     <button type="button" class="char-btn" data-action="long-rest" title="TP und Zauberplätze zurücksetzen">
                         🌙 Lange Rast
                     </button>
@@ -392,13 +453,13 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                     </div>
                     <div class="char-stat-tile" title="${escapeHtml(c.combat.initiativeBreakdown)}">
                         <div class="char-stat-tile-label">Initiative</div>
-                        <div class="char-stat-tile-val">${formatMod(c.combat.initiative)}</div>
+                        <div class="char-stat-tile-val">${formatMod(c.combat.initiative)}${c.combat.initiativeAdvantage ? ' <span class="char-badge char-badge-equipped" style="vertical-align:middle;">Vorteil</span>' : ''}</div>
                         <div class="char-stat-tile-sub">${escapeHtml(c.combat.initiativeBreakdown)}</div>
                     </div>
-                    <div class="char-stat-tile">
+                    <div class="char-stat-tile" title="${escapeHtml(c.combat.speedBreakdown || '')}">
                         <div class="char-stat-tile-label">Bewegung</div>
                         <div class="char-stat-tile-val" style="font-size:1.1rem; padding-top:0.25rem;">${escapeHtml(c.combat.speed)}</div>
-                        <div class="char-stat-tile-sub">Größe: ${escapeHtml(m.size)}</div>
+                        <div class="char-stat-tile-sub">${escapeHtml(c.combat.speedBreakdown || `Größe: ${m.size}`)}</div>
                     </div>
                     <div class="char-stat-tile">
                         <div class="char-stat-tile-label">Übungsbonus</div>
@@ -419,7 +480,14 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                             <span>TP:</span>
                             <input type="number" class="char-hp-input" data-action="hp-input" value="${state.currentHp}" min="0" max="${c.combat.maxHp * 2}" aria-label="Aktuelle Trefferpunkte" />
                             <span>/ ${c.combat.maxHp}</span>
-                            <small style="font-size:0.75rem; font-weight:400; color:#666; margin-left:0.4rem;">(${escapeHtml(c.combat.hpSourceNote)})</small>
+                            ${
+                                options.onEditLevelHp
+                                    ? `<button type="button" class="char-btn char-btn-light char-btn-sm" data-action="edit-level-hp" title="Stufen-Trefferwürfel (rndhp) für jede erreichte Stufe anpassen">
+                                        ✏️ Stufen-TP
+                                       </button>`
+                                    : ''
+                            }
+                            <small style="font-size:0.75rem; font-weight:400; color:#666; margin-left:0.25rem;">(${escapeHtml(c.combat.hpSourceNote)})</small>
                         </div>
                         <label class="char-hp-temp">
                             <span>Temp. TP:</span>
@@ -602,6 +670,7 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                             <span>${escapeHtml(sk.label)} <span class="char-check-en">(${escapeHtml(sk.en)})</span></span>
                                             <span class="char-check-ab">(${escapeHtml(sk.abilityShort)})</span>
                                             ${sk.expertise ? '<span class="char-badge char-badge-expertise">2× Expertise</span>' : ''}
+                                            ${sk.disadvantage ? '<span class="char-badge char-badge-attunement-req" title="Nachteil (z. B. durch schwere Rüstung)">Nachteil</span>' : ''}
                                         </span>
                                         <span class="char-check-bonus">${formatMod(sk.bonus)}</span>
                                     </li>
@@ -617,7 +686,16 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
             <!-- 2. ZAUBER -->
             <section class="char-section ${isVisible('spells') ? '' : 'hidden'}" data-section="spells">
                 <div class="char-card">
-                    <h2>Zauberwirken &amp; Zauberliste</h2>
+                    <div class="char-card-header-row">
+                        <h2>Zauberwirken &amp; Zauberliste</h2>
+                        ${
+                            options.onAddSpell
+                                ? `<button type="button" class="char-btn char-btn-primary char-btn-sm" data-action="add-spell">
+                                    + Zauber aus Kompendium
+                                   </button>`
+                                : ''
+                        }
+                    </div>
                     ${
                         !hasSpells
                             ? '<p>Dieser Charakter hat keine Zauber oder Zauberplätze in der .dnd5e-Datei.</p>'
@@ -723,6 +801,11 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                                                     if (sp.resolved?.setters?.isConcentration === 'true') metaTags.push('Konz.');
                                                                     if (sp.resolved?.setters?.isRitual === 'true') metaTags.push('Ritual');
 
+                                                                    const removeBtnHtml =
+                                                                        sp.isFreeSpell && options.onRemoveSpell
+                                                                            ? `<button type="button" class="char-spell-remove-btn" data-remove-spell-uid="${escapeHtml(sp._uid)}" title="Frei hinzugefügten Zauber entfernen" aria-label="Zauber entfernen">×</button>`
+                                                                            : '';
+
                                                                     if (sc.requiresPreparation && lvl > 0 && !sp.alwaysPrepared) {
                                                                         return `
                                                                             <div class="char-spell-item ${isPrep ? 'is-prepared' : ''}">
@@ -742,20 +825,24 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                                                                         ${metaTags.map((t) => `<span class="char-badge char-badge-prepared">${escapeHtml(t)}</span>`).join('')}
                                                                                     </div>
                                                                                 </button>
+                                                                                ${removeBtnHtml}
                                                                             </div>
                                                                         `;
                                                                     }
 
                                                                     return `
-                                                                        <button type="button" class="char-spell-chip ${sp.alwaysPrepared ? 'is-always-prepared' : ''}" data-spell-uid="${escapeHtml(sp._uid)}">
-                                                                            <div>
-                                                                                <div class="char-spell-chip-name">${escapeHtml(sp.name)}</div>
-                                                                                <div class="char-spell-chip-meta">${escapeHtml(sp.resolved?.setters?.time || 'Details anzeigen')}</div>
-                                                                            </div>
-                                                                            <div class="char-item-badges">
-                                                                                ${metaTags.map((t) => `<span class="char-badge ${t === 'Immer vorb.' ? 'char-badge-always-prepared' : 'char-badge-prepared'}">${escapeHtml(t)}</span>`).join('')}
-                                                                            </div>
-                                                                        </button>
+                                                                        <div class="char-spell-chip-wrap">
+                                                                            <button type="button" class="char-spell-chip ${sp.alwaysPrepared ? 'is-always-prepared' : ''}" data-spell-uid="${escapeHtml(sp._uid)}">
+                                                                                <div>
+                                                                                    <div class="char-spell-chip-name">${escapeHtml(sp.name)}</div>
+                                                                                    <div class="char-spell-chip-meta">${escapeHtml(sp.resolved?.setters?.time || 'Details anzeigen')}</div>
+                                                                                </div>
+                                                                                <div class="char-item-badges">
+                                                                                    ${metaTags.map((t) => `<span class="char-badge ${t === 'Immer vorb.' ? 'char-badge-always-prepared' : 'char-badge-prepared'}">${escapeHtml(t)}</span>`).join('')}
+                                                                                </div>
+                                                                            </button>
+                                                                            ${removeBtnHtml}
+                                                                        </div>
                                                                     `;
                                                                 })
                                                                 .join('')}
@@ -775,7 +862,21 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
             <!-- 3. INVENTAR & ITEMS -->
             <section class="char-section ${isVisible('inventory') ? '' : 'hidden'}" data-section="inventory">
                 <div class="char-card">
-                    <h2>Ausrüstung &amp; Inventar</h2>
+                    <div class="char-card-header-row">
+                        <h2>Ausrüstung &amp; Inventar</h2>
+                        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                            ${
+                                options.onEditMeta
+                                    ? `<button type="button" class="char-btn char-btn-light char-btn-sm" data-action="edit-meta">💰 Währung</button>`
+                                    : ''
+                            }
+                            ${
+                                options.onAddItem
+                                    ? `<button type="button" class="char-btn char-btn-primary char-btn-sm" data-action="add-item">+ Gegenstand hinzufügen</button>`
+                                    : ''
+                            }
+                        </div>
+                    </div>
                     <div class="char-currency-bar">
                         <span class="char-coin-badge">PM: ${c.equipment.currency.pp}</span>
                         <span class="char-coin-badge">GM: ${c.equipment.currency.gp}</span>
@@ -812,9 +913,15 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                         ${
                             getFilteredItems().length > 0
                                 ? getFilteredItems()
-                                      .map((item) => renderItemRow(item, item._isNested && !state.inventoryQuery && state.inventoryFilter === 'all'))
+                                      .map((item) =>
+                                          renderItemRow(
+                                              item,
+                                              item._isNested && !state.inventoryQuery && state.inventoryFilter === 'all',
+                                              { editable: Boolean(options.onEditItem) }
+                                          )
+                                      )
                                       .join('')
-                                : '<p>Keine passenden Gegenstände gefunden. Tipp: Auf einen Gegenstand klicken, um Lore und Werte anzuzeigen.</p>'
+                                : '<p>Keine passenden Gegenstände gefunden. Tipp: Über „+ Gegenstand hinzufügen“ kannst du Items aus dem Kompendium oder als Freitext anlegen.</p>'
                         }
                     </div>
                 </div>
@@ -832,19 +939,27 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                                 <h3>${escapeHtml(grp.title)}</h3>
                                 ${items
                                     .map((f) => {
-                                        const sheetText = f.resolved?.sheetText || '';
+                                        const sheetText = f.resolvedSheetText || f.resolved?.sheetText || '';
                                         const descHtml = f.resolved?.descriptionHtml || '';
                                         const showSheetBanner =
                                             sheetText &&
                                             !sheetText.includes('{{') &&
                                             sheetText !== (f.resolved?.plainDescription || '');
+                                        const sheetBadges = [
+                                            f.sheetAction ? `<span class="char-badge char-badge-slot">${escapeHtml(f.sheetAction)}</span>` : '',
+                                            f.sheetUsage && !f.sheetUsage.includes('{{')
+                                                ? `<span class="char-badge char-badge-prepared">${escapeHtml(f.sheetUsage)}</span>`
+                                                : ''
+                                        ]
+                                            .filter(Boolean)
+                                            .join(' ');
                                         const combined =
                                             (showSheetBanner
                                                 ? `<p class="char-feature-sheet-note"><strong>Kurzregel:</strong> ${escapeHtml(sheetText)}</p>`
                                                 : '') + (descHtml || (!showSheetBanner && sheetText ? `<p>${escapeHtml(sheetText)}</p>` : ''));
                                         return `
                                             <details class="char-feature-details">
-                                                <summary>${escapeHtml(f.name)} <small style="font-weight:400; color:#666;">(${escapeHtml(f.resolved?.typeLabel || f.type)})</small></summary>
+                                                <summary>${escapeHtml(f.name)} <small style="font-weight:400; color:#666;">(${escapeHtml(f.resolved?.typeLabel || f.type)})</small>${sheetBadges ? ` ${sheetBadges}` : ''}</summary>
                                                 <div>${combined || '<p><em>Kein Regeltext im DnD4Tyria-Katalog hinterlegt.</em></p>'}</div>
                                             </details>
                                         `;
@@ -891,6 +1006,8 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                     ${c.personality.trinket ? `<p><strong>Andenken:</strong> ${escapeHtml(c.personality.trinket)}</p>` : ''}
                     ${c.personality.allies ? `<p><strong>Verbündete:</strong> ${escapeHtml(c.personality.allies)}</p>` : ''}
                     ${c.personality.backstory ? `<h3>Hintergrundgeschichte</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.backstory)}</p>` : ''}
+                    ${c.personality.additionalFeatures ? `<h3>Zusätzliche Merkmale</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.additionalFeatures)}</p>` : ''}
+                    ${c.personality.quest ? `<h3>Aktuelle Quest</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.quest)}</p>` : ''}
                     ${c.personality.notes ? `<h3>Notizen</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.notes)}</p>` : ''}
                 </div>
             </section>
@@ -1019,8 +1136,57 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
             });
         });
 
+        container.querySelector('[data-action="level-up"]')?.addEventListener('click', () => {
+            options.onLevelUp?.();
+        });
+        container.querySelector('[data-action="open-selections"]')?.addEventListener('click', () => {
+            options.onOpenSelections?.();
+        });
+        container.querySelectorAll('[data-action="edit-meta"]').forEach((btn) => {
+            btn.addEventListener('click', () => options.onEditMeta?.());
+        });
+        container.querySelector('[data-action="open-inspector"]')?.addEventListener('click', () => {
+            options.onOpenInspector?.();
+        });
+        container.querySelector('[data-action="edit-level-hp"]')?.addEventListener('click', () => {
+            options.onEditLevelHp?.();
+        });
+        container.querySelector('[data-action="add-spell"]')?.addEventListener('click', () => {
+            options.onAddSpell?.();
+        });
+        container.querySelector('[data-action="add-item"]')?.addEventListener('click', () => {
+            options.onAddItem?.();
+        });
+
+        container.querySelectorAll('[data-remove-spell-uid]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const spell = spellLookup.get(btn.dataset.removeSpellUid);
+                if (spell) {
+                    options.onRemoveSpell?.({ spell, spellcastingIndex: spell._scIndex });
+                }
+            });
+        });
+
+        container.querySelectorAll('[data-quick-equip]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const item = itemLookup.get(btn.dataset.quickEquip);
+                if (item) options.onQuickToggleEquip?.(item);
+            });
+        });
+
+        container.querySelectorAll('[data-edit-item]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const item = itemLookup.get(btn.dataset.editItem);
+                if (item) options.onEditItem?.(item);
+            });
+        });
+
         container.querySelectorAll('[data-item-uid]').forEach((row) => {
-            row.addEventListener('click', () => {
+            row.addEventListener('click', (e) => {
+                if (e.target.closest('button')) return;
                 const item = itemLookup.get(row.dataset.itemUid);
                 if (item) openDetailModal(item.displayName, renderItemModalContent(item));
             });
@@ -1036,7 +1202,17 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
         container.querySelectorAll('[data-prep-uid]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const uid = btn.dataset.prepUid;
-                state.preparedSpells[uid] = !state.preparedSpells[uid];
+                const nextPrepared = !state.preparedSpells[uid];
+                state.preparedSpells[uid] = nextPrepared;
+                const spell = spellLookup.get(uid);
+                if (spell) {
+                    spell.prepared = nextPrepared;
+                    options.onPreparedSpellChange?.({
+                        spell,
+                        spellcastingIndex: spell._scIndex,
+                        prepared: nextPrepared
+                    });
+                }
                 render();
             });
         });

@@ -9,8 +9,10 @@
 const ITEMS_MANIFEST_URL = new URL('../de/aurora/items/items_manifest.xml', import.meta.url).href;
 const AURORA_INDEX_URL = new URL('../de/aurora/DnD4Tyria.index', import.meta.url).href;
 const AURORA_BASE_URL = new URL('../de/aurora/', import.meta.url).href;
+const RESTRICTED_SOURCES_URL = new URL('../de/aurora/core/core-restricted-sources.xml', import.meta.url).href;
 
 let cachedCatalogPromise = null;
+let cachedRestrictedSourcesPromise = null;
 
 const RARITY_MAP = {
     common: { key: 'common', label: 'Gewöhnlich' },
@@ -245,10 +247,11 @@ function parseSetters(el) {
 
 function parseRules(el) {
     const rulesNode = Array.from(el.children).find((c) => c.tagName === 'rules');
-    if (!rulesNode) return { stats: [], grants: [] };
+    if (!rulesNode) return { stats: [], grants: [], selects: [] };
 
     const stats = [];
     const grants = [];
+    const selects = [];
 
     for (const child of Array.from(rulesNode.children)) {
         if (child.tagName === 'stat') {
@@ -258,6 +261,8 @@ function parseRules(el) {
                 bonus: child.getAttribute('bonus') || '',
                 equipped: child.getAttribute('equipped') || '',
                 requirements: child.getAttribute('requirements') || '',
+                alt: child.getAttribute('alt') || '',
+                inline: child.getAttribute('inline') === 'true',
                 level: child.getAttribute('level') ? Number.parseInt(child.getAttribute('level'), 10) : null
             });
         } else if (child.tagName === 'grant') {
@@ -269,10 +274,37 @@ function parseRules(el) {
                 prepared: child.getAttribute('prepared') === 'true',
                 spellcasting: child.getAttribute('spellcasting') || ''
             });
+        } else if (child.tagName === 'select') {
+            const selType = child.getAttribute('type')?.trim() || '';
+            const numRaw = Number.parseInt(child.getAttribute('number') || '1', 10);
+            const lvlRaw = child.getAttribute('level') ? Number.parseInt(child.getAttribute('level'), 10) : 1;
+            const items =
+                selType === 'List'
+                    ? Array.from(child.children)
+                          .filter((c) => c.tagName === 'item')
+                          .map((it) => ({
+                              id: it.getAttribute('id')?.trim() || '',
+                              text: it.textContent.trim()
+                          }))
+                    : [];
+            selects.push({
+                type: selType,
+                name: child.getAttribute('name')?.trim() || '',
+                supports: child.getAttribute('supports')?.trim() || '',
+                number: Number.isNaN(numRaw) || numRaw < 1 ? 1 : numRaw,
+                level: Number.isNaN(lvlRaw) || lvlRaw < 1 ? 1 : lvlRaw,
+                optional: child.getAttribute('optional') === 'true',
+                requirements: child.getAttribute('requirements')?.trim() || '',
+                spellcasting: child.getAttribute('spellcasting')?.trim() || '',
+                defaultId: child.getAttribute('default')?.trim() || '',
+                defaultBehaviour: child.getAttribute('default-behaviour')?.trim() || '',
+                allowReplace: child.getAttribute('allowReplace') === 'true',
+                items
+            });
         }
     }
 
-    return { stats, grants };
+    return { stats, grants, selects };
 }
 
 function parseWeightLb(setters, setterAttrs) {
@@ -317,20 +349,57 @@ export function normalizeAuroraElement(el, sourceFile, isItemSource = false) {
     const plainDescription = descNode ? descNode.textContent.trim() : '';
 
     const sheetNode = Array.from(el.children).find((c) => c.tagName === 'sheet');
-    const sheetDescNode = sheetNode
-        ? Array.from(sheetNode.children).find((c) => c.tagName === 'description') || sheetNode
+    const sheetDescNodes = sheetNode
+        ? Array.from(sheetNode.children).filter((c) => c.tagName === 'description')
+        : [];
+    const sheetDescriptions = sheetDescNodes.map((d) => ({
+        level: d.getAttribute('level') ? Number.parseInt(d.getAttribute('level'), 10) : 0,
+        text: d.textContent.trim()
+    }));
+    const sheetText =
+        sheetDescriptions[0]?.text || (sheetNode ? sheetNode.textContent.trim() : '');
+    const sheetMeta = sheetNode
+        ? {
+              display: sheetNode.getAttribute('display') !== 'false',
+              alt: sheetNode.getAttribute('alt')?.trim() || '',
+              action: sheetNode.getAttribute('action')?.trim() || '',
+              usage: sheetNode.getAttribute('usage')?.trim() || '',
+              descriptions: sheetDescriptions
+          }
         : null;
-    const sheetText = sheetDescNode ? sheetDescNode.textContent.trim() : '';
 
     const scNode = Array.from(el.children).find((c) => c.tagName === 'spellcasting');
+    const scListNode = scNode ? Array.from(scNode.children).find((c) => c.tagName === 'list') : null;
     const spellcastingMeta = scNode
         ? {
               name: scNode.getAttribute('name')?.trim() || '',
               ability: scNode.getAttribute('ability')?.trim() || '',
               prepare: scNode.getAttribute('prepare') === 'true',
-              allowReplace: scNode.getAttribute('allowReplace') === 'true'
+              allowReplace: scNode.getAttribute('allowReplace') === 'true',
+              list: scListNode ? scListNode.textContent.trim() : '',
+              listKnown: scListNode ? scListNode.getAttribute('known') === 'true' : false
           }
         : null;
+
+    const reqNode = Array.from(el.children).find((c) => c.tagName === 'requirements');
+    const requirements = reqNode ? reqNode.textContent.trim() : '';
+
+    const prereqNode = Array.from(el.children).find((c) => c.tagName === 'prerequisite');
+    const prerequisite = prereqNode ? prereqNode.textContent.trim() : '';
+
+    const compNode = Array.from(el.children).find((c) => c.tagName === 'compendium');
+    const compendiumDisplay = compNode ? compNode.getAttribute('display') !== 'false' : true;
+
+    const extractNode = Array.from(el.children).find((c) => c.tagName === 'extract');
+    const extractItems = extractNode
+        ? Array.from(extractNode.children)
+              .filter((c) => c.tagName === 'item')
+              .map((it) => ({
+                  id: it.textContent.trim(),
+                  amount: Math.max(1, Number.parseInt(it.getAttribute('amount') || '1', 10) || 1)
+              }))
+              .filter((it) => Boolean(it.id))
+        : [];
 
     const { setters, setterAttrs } = parseSetters(el);
     const rules = parseRules(el);
@@ -356,6 +425,7 @@ export function normalizeAuroraElement(el, sourceFile, isItemSource = false) {
         descriptionHtml,
         plainDescription,
         sheetText,
+        sheetMeta,
         setters,
         setterAttrs,
         rarity,
@@ -377,7 +447,12 @@ export function normalizeAuroraElement(el, sourceFile, isItemSource = false) {
         recharge: setters.recharge || '',
         enhancement: setters.enhancement || '',
         stackable: setters.stackable === 'true',
+        allowDuplicate: setters['allow duplicate'] === 'true',
         proficiencyId: setters.proficiency || '',
+        requirements,
+        prerequisite,
+        compendiumDisplay,
+        extractItems,
         spellcastingMeta,
         rules,
         xmlNode: el
@@ -387,16 +462,21 @@ export function normalizeAuroraElement(el, sourceFile, isItemSource = false) {
 function mapIndexUrlToLocalPath(urlAttr) {
     const raw = String(urlAttr || '').trim();
     if (!raw) return null;
-    const marker = '/de/aurora/';
-    const idx = raw.indexOf(marker);
-    if (idx !== -1) {
-        return raw.slice(idx + marker.length);
+    const deMarker = '/de/aurora/';
+    const deIdx = raw.indexOf(deMarker);
+    if (deIdx !== -1) {
+        return raw.slice(deIdx + deMarker.length);
     }
-    return raw;
+    const auroraMarker = '/aurora/';
+    const aIdx = raw.indexOf(auroraMarker);
+    if (aIdx !== -1) {
+        return raw.slice(aIdx + auroraMarker.length);
+    }
+    return raw.replace(/^\/+/, '');
 }
 
 async function fetchXmlFile(url, label) {
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: 'no-cache' });
     if (!response.ok) {
         throw new Error(`HTTP ${response.status} beim Laden von ${label}`);
     }
@@ -455,14 +535,22 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
 
         // Fallback, falls Index nicht verfügbar war
         if (ruleSourcePaths.size === 0) {
-            ['d4t-spells.xml', 'd4t-feats.xml', 'd4t-skills.xml', 'd4t-languages.xml', 'd4t-deities.xml', 'd4t-companions.xml'].forEach(
-                (p) => ruleSourcePaths.add(p)
-            );
+            [
+                'core/core-system.xml',
+                'core/core-proficiencies.xml',
+                'core/core-skills.xml',
+                'core/core-asi.xml',
+                'd4t-spells.xml',
+                'd4t-feats.xml',
+                'd4t-languages.xml',
+                'd4t-deities.xml',
+                'd4t-companions.xml'
+            ].forEach((p) => ruleSourcePaths.add(p));
         }
 
         // 2. Alle Item-Cluster parallel laden
         const itemTasks = itemSourceHrefs.map((href) => {
-            const fullUrl = new URL(`items/${href}`, AURORA_BASE_URL).href;
+            const fullUrl = new URL(`items/${href}`, AURORA_INDEX_URL).href;
             return fetchXmlFile(fullUrl, `items/${href}`).then((doc) => ({
                 file: `items/${href}`,
                 doc,
@@ -472,7 +560,7 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
 
         // 3. Alle Regel-, Zauber-, Klassen-, Völker- und Hintergrund-Dateien parallel laden
         const ruleTasks = Array.from(ruleSourcePaths).map((relPath) => {
-            const fullUrl = new URL(relPath, AURORA_BASE_URL).href;
+            const fullUrl = new URL(relPath, AURORA_INDEX_URL).href;
             return fetchXmlFile(fullUrl, relPath).then((doc) => ({
                 file: relPath,
                 doc,
@@ -523,10 +611,54 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
             }
         }
 
+        const byType = new Map();
+        const addByType = (typeKey, item) => {
+            if (!typeKey) return;
+            if (!byType.has(typeKey)) byType.set(typeKey, []);
+            const list = byType.get(typeKey);
+            if (!list.some((existing) => existing.id === item.id)) {
+                list.push(item);
+            }
+        };
+
+        const skills = [];
+        const skillKeyMap = {
+            ANIMALHANDLING: 'animal handling',
+            ANIMAL_HANDLING: 'animal handling',
+            SLEIGHTOFHAND: 'sleight of hand',
+            SLEIGHT_OF_HAND: 'sleight of hand'
+        };
+
+        for (const el of elementsMap.values()) {
+            addByType(el.rawType, el);
+            if (el.type !== el.rawType) addByType(el.type, el);
+
+            if (el.id.startsWith('ID_PROFICIENCY_SKILL_') && el.setters?.ability) {
+                const rawToken = el.id.slice('ID_PROFICIENCY_SKILL_'.length);
+                const key = skillKeyMap[rawToken] || rawToken.toLowerCase().replace(/_/g, ' ');
+                const nameMatch = el.name.match(/^([^(]+?)(?:\s*\(([^)]+)\))?$/);
+                const label = (nameMatch?.[1] || el.name).trim();
+                const en = (nameMatch?.[2] || key).trim();
+                const ability = el.setters.ability.trim().toLowerCase();
+                skills.push({
+                    id: key,
+                    elementId: el.id,
+                    label,
+                    en,
+                    ability,
+                    descriptionHtml: el.descriptionHtml
+                });
+            }
+        }
+
+        skills.sort((a, b) => a.label.localeCompare(b.label, 'de'));
+
         return {
             items: itemsMap,
             spells: spellsMap,
             elements: elementsMap,
+            byType,
+            skills,
             loadedFiles,
             itemFilesCount: itemSourceHrefs.length,
             warnings
@@ -537,4 +669,23 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
     });
 
     return cachedCatalogPromise;
+}
+
+/**
+ * Lädt die DnD4Tyria-Quellensperrliste (core/core-restricted-sources.xml), damit neu erstellte
+ * .dnd5e-Charaktere in Aurora Builder ausschließlich DnD4Tyria-Inhalte statt WotC-Regelbücher anbieten.
+ * Wird bei Bedarf lazy geladen und im Speicher gecacht.
+ * @returns {Promise<XMLDocument|null>}
+ */
+export async function loadDefaultRestrictedSourcesXml() {
+    if (cachedRestrictedSourcesPromise) return cachedRestrictedSourcesPromise;
+    cachedRestrictedSourcesPromise = fetchXmlFile(
+        RESTRICTED_SOURCES_URL,
+        'core/core-restricted-sources.xml'
+    ).catch((err) => {
+        console.warn('[AuroraLoader] core-restricted-sources.xml konnte nicht geladen werden:', err.message);
+        cachedRestrictedSourcesPromise = null;
+        return null;
+    });
+    return cachedRestrictedSourcesPromise;
 }

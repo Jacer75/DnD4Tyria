@@ -11,12 +11,18 @@
 	<files>	
 		<file name="source.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/d4t-source.xml" />
 		
-		<!-- races -->
-    		<file name="d4t-race-asura.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-asura.xml" />
-    		<file name="d4t-race-charr.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-charr.xml" />
-    		<file name="d4t-race-human.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-human.xml" />
-    		<file name="d4t-race-norn.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-norn.xml" />
-    		<file name="d4t-race-sylvari.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-sylvari.xml" />
+		<!-- core -->
+		<file name="core-system.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-system.xml" />
+		<file name="core-proficiencies.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-proficiencies.xml" />
+		<file name="core-skills.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-skills.xml" />
+		<file name="core-asi.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/core/core-asi.xml" />
+        
+        <!-- races -->
+        <file name="d4t-race-asura.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-asura.xml" />
+        <file name="d4t-race-charr.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-charr.xml" />
+        <file name="d4t-race-human.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-human.xml" />
+        <file name="d4t-race-norn.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-norn.xml" />
+        <file name="d4t-race-sylvari.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/races/d4t-race-sylvari.xml" />
 
 		<!-- classes -->
 		<file name="d4t-class-barbarian.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/classes/d4t-class-barbarian.xml" />
@@ -68,7 +74,6 @@
 		<file name="d4t-languages.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/d4t-languages.xml" />
 		<file name="d4t-feats.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/d4t-feats.xml" />
 		<file name="d4t-spells.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/d4t-spells.xml" />
-		<file name="d4t-skills.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/d4t-skills.xml" />
 		<file name="d4t-deities.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/d4t-deities.xml" />
 		<file name="d4t-companions.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/d4t-companions.xml" />
 	</files>
