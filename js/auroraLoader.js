@@ -53,7 +53,9 @@ const TYPE_LABELS = {
     Language: 'Sprache',
     Deity: 'Gottheit',
     Proficiency: 'Kompetenz',
-    Companion: 'Begleiter'
+    Companion: 'Begleiter / Vertrauter',
+    'Companion Trait': 'Begleiter-Merkmal',
+    'Companion Action': 'Begleiter-Aktion'
 };
 
 /**
@@ -498,6 +500,9 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
     cachedCatalogPromise = (async () => {
         const itemsMap = new Map();
         const spellsMap = new Map();
+        const companionsMap = new Map();
+        const companionTraitsMap = new Map();
+        const companionActionsMap = new Map();
         const elementsMap = new Map();
         const warnings = [];
         const loadedFiles = [];
@@ -525,6 +530,8 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
             for (const f of files) {
                 const relPath = mapIndexUrlToLocalPath(f.getAttribute('url'));
                 if (!relPath) continue;
+                // Veraltete Begleiter-Datei strikt ignorieren
+                if (/d4t-companions-deprecated\.xml$/i.test(relPath)) continue;
                 // Items werden primär über items_manifest.xml geladen (Single Source of Truth)
                 if (relPath.startsWith('items/')) continue;
                 ruleSourcePaths.add(relPath);
@@ -608,6 +615,14 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
                 if (normalized.type === 'Spell') {
                     spellsMap.set(id, normalized);
                 }
+
+                if (normalized.type === 'Companion') {
+                    companionsMap.set(id, normalized);
+                } else if (normalized.type === 'Companion Trait') {
+                    companionTraitsMap.set(id, normalized);
+                } else if (normalized.type === 'Companion Action') {
+                    companionActionsMap.set(id, normalized);
+                }
             }
         }
 
@@ -656,6 +671,9 @@ export async function loadAuroraCatalog({ forceReload = false } = {}) {
         return {
             items: itemsMap,
             spells: spellsMap,
+            companions: companionsMap,
+            companionTraits: companionTraitsMap,
+            companionActions: companionActionsMap,
             elements: elementsMap,
             byType,
             skills,

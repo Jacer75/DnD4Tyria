@@ -76,6 +76,17 @@ Zusätzlich zu den regelgebundenen Klassen-Slots bietet der Charakterbogen direk
   * **Benutzerdefinierte Freitext-Items:** Möglichkeit, spontan am Tisch vergebene Gegenstände mit eigenem Namen, Gewicht, Menge und Beschreibung anzulegen.
   * **Verwalten:** Ausrüsten/Ablegen (`equipped`), Einstimmen (`attuned`), Mengenänderung (`amount`) und Löschen (inkl. Bereinigung verknüpfter `<attacks>` und `<sum>`-Einträge).
 
+### 2.4a Begleiter-, Tiergestalt- & Vertrauten-Verwaltung (`Companion` / `Wild Shape`)
+
+Für Klassen mit tierischen Begleitern, Vertrauten oder Gestaltwandlung verwaltet der Charakterbogen einen eigenen Bereich **„Begleiter & Gestalten“** auf Basis von `d4t-companions.xml` (sowie optional `bestiary_manifest.xml` für höherstufige Druiden-Gestalten):
+
+* **Vertraute & Tiergefährten (`type="Companion"`):**
+  * Filterung über `<supports>Familiar</supports>` (*Vertrauten finden*) bzw. `<supports>Familiar,Pact of the Chain</supports>` (*Pakt der Kette* des Nebelrufers: *Schatten-Kobold*, *Fleischreißerin*, *Nebel-Wyrmling*, *Irrlicht*).
+  * Persistente Speicherung im `.dnd5e`-Savegame als `<element type="Companion" id="ID_D4T_COMPANION_..." />` inklusive optionalem Eigennamen, aktueller Gestaltwandler-Form, Live-TP-Stepper und Status-Toggle (*„In Taschendimension / Abwesend“*).
+* **Tiergestalten des Druiden (*Wild Shape*):**
+  * Automatische Filterung verfügbarer Tierformen (`type="Tier"`) nach Druidenstufe, Zirkel (*Zirkel des Mondes* inkl. Elementarformen ab Stufe 10) sowie zulässigem HG und Bewegungsarten.
+  * Verwaltung einer persönlichen Favoritenliste (*„Bekannte Tiergestalten“*) sowie ein interaktiver **Wild-Shape-Overlay-Modus** im Spielbetrieb: Überschreibt physische Attribute (`STÄ`, `GES`, `KON`), `RK`, Bewegungsraten, Sinne und Angriffe durch die Tier-XML, behält geistige Attribute (`INT`, `WEI`, `CHA`), Klassenmerkmale sowie jeweils den höheren geübten Rettungswurf-/Fertigkeitsbonus bei und stellt einen eigenen Tier-TP-Tracker bereit.
+
 ### 2.5 Interaktiver Charakterbogen (Live-Vorschau & Spielmodus)
 
 * Kopfbereich mit Portrait, Name, Volk, Klasse & Stufe, Hintergrund, Übungsbonus, Initiative, Rüstungsklasse (AC), Geschwindigkeit und Trefferpunkten (inkl. temporärer HP und Klick-Editor für die Stufen-Trefferwürfel).
@@ -107,7 +118,8 @@ Für das analoge Spielen am Tisch mit Stift und Papier erzeugt die Charakterverw
    * *Zauberkarten:* Bekannte Zaubertricks & vorbereitete Zauber im 3×3-DIN-A4-Schnittmuster (inkl. Grad, Schule, Zeitaufwand, Reichweite, Wirkungsdauer, Komponenten und Volltext).
    * *Gegenstandskarten:* Inventar-Gegenstände (Standard: Items mit `card="true"` oder alle Items) mit Kategorie, Gewicht, Seltenheit und Funktionsbeschreibung.
    * *Merkmals- & Talentkarten:* Vollständige `<description>`-Regeltexte aller aktiven Völker-, Klassen-, Subklassen- und Talent-Merkmale.
-
+   * *Begleiter- & Vertrautenkarten:* Kompakter Statblock des aktiven Vertrauten oder Begleiters (Attribute, RK, Max-TP, Bewegungsarten, Sinne sowie die `<sheet><description>`-Kurztexte aller zugehörigen `Companion Trait`- und `Companion Action`-Elemente) inklusive Bleistift-Kästchen für aktuelle TP.
+   
 #### Layout-Sicherung & Auto-Shrink auf DIN A4
 
 Um zu verhindern, dass variable Textblöcke (insbesondere **Merkmale & Talente** sowie **Angriffe** auf Seite 1) bei umfangreichen Charakteren über die Seitenränder hinauswachsen, gelten folgende technische Regeln:
@@ -127,19 +139,19 @@ Alle bisher intern in Aurora verdrahteten Basis-Elemente liegen unter `/de/auror
 
 ```
 /de/aurora/
-├── DnD4Tyria.index                 # Haupt-Index (verweist auf Core- und Tyria-XMLs)
-├── core/                           # Ausgelagerte System-Basis-Elemente
-│   ├── core-system.xml             # Stufen (ID_LEVEL_1..20), Basis-Grants, Größen, Gesinnungen, Optionen
-│   ├── core-proficiencies.xml      # Rettungswürfe, Zauberfokusse, Rüstungs- & Waffenkaskaden
-│   ├── core-skills.xml             # Alle 18 Fertigkeiten (ID_PROFICIENCY_SKILL_*, inkl. <set name="ability">)
-│   └── core-asi.xml                # Attributswerterhöhungen (ID_INTERNAL_ASI_*)
-├── classes/                        # Bestehende Tyria-Klassen & Subklassen
-├── races/                          # Bestehende Tyria-Völker
-├── backgrounds/                    # Bestehende Tyria-Hintergründe
-├── spells/                         # Bestehende Tyria-Zauber
-├── feats/                          # Bestehende Talente
-└── items/                          # Waffen, Rüstungen, Runen, Sigille, Ausrüstung
-```
+├── DnD4Tyria.index          # Haupt-Index (verweist auf Core- und Tyria-XMLs)
+├── core/                    # Ausgelagerte System-Basis-Elemente
+│   ├── core-system.xml      # Stufen (ID_LEVEL_1..20), Basis-Grants, Größen, Gesinnungen, Optionen
+│   ├── core-proficiencies.xml # Rettungswürfe, Zauberfokusse, Rüstungs- & Waffenkaskaden
+│   ├── core-skills.xml      # Alle 18 Fertigkeiten (ID_PROFICIENCY_SKILL_*, inkl. <set name="ability">)
+│   └── core-asi.xml         # Attributswerterhöhungen (ID_INTERNAL_ASI_*)
+├── classes/                 # Bestehende Tyria-Klassen & Subklassen
+├── races/                   # Bestehende Tyria-Völker
+├── backgrounds/             # Bestehende Tyria-Hintergründe
+├── spells/                  # Bestehende Tyria-Zauber
+├── feats/                   # Bestehende Talente
+├── items/                   # Waffen, Rüstungen, Runen, Sigille, Ausrüstung
+└── d4t-companions.xml       # Reguläre Vertraute (Familiar) & Pakt-der-Kette-Vertraute (Pact of the Chain)```
 
 **Hinweis zu `d4t-skills.xml` (Variante A):** Die bisherige experimentelle Datei `d4t-skills.xml` entfällt vollständig und wird durch `core/core-skills.xml` ersetzt. Alle Referenzen in Klassen- und Hintergrund-XMLs verwenden direkt die Standard-IDs `ID_PROFICIENCY_SKILL_*` (ohne `D4T_`-Präfix).
 
@@ -156,8 +168,8 @@ Für den fehlerfreien Betrieb der Client-Side-App sowohl lokal (XAMPP / Live-Ser
 
 1. **Phase 1 – Indexierung (`XmlRepository`):** Lädt `DnD4Tyria.index` und alle aktiven `<file>`-Pfade parallel via `fetch()` und indiziert sämtliche `<element>`-Knoten in einer `Map<id, ElementDefinition>`.
 2. **Phase 2 – Baum-Rekonstruktion (`CharacterState`):** Baut aus `<build><elements>` (beim Import) bzw. den gewählten Basis-Elementen (bei Neuerstellung) den hierarchischen Auswahlbaum auf.
-3. **Phase 3 – Regel-Extraktion (`RuleCollector`):** Sammelt alle aktiven `<rules>`-Blöcke, wertet `requirements`-Ausdrücke aus (`[level:5]`, `[str:13]`, `,` = UND, `||` = ODER, `!` = NICHT) und führt rekursive `<grant>`-Ketten aus (Fixpunkt-Iteration mit Zyklusschutz).
-4. **Phase 4 – Stat-Aggregation (`StatEngine`):** Berechnet alle benannten Statistik-Werte (`<stat name="..." value="..." bonus="..." />`) nach Aurora-Stacking-Regeln (unbenannte Boni addieren; benannte `bonus`-Typen nehmen jeweils `Math.max`, bevor summiert wird) und wertet dynamische Referenzen aus (`strength:modifier`, `level:half`, `proficiency` etc.).
+3. **Phase 3 – Regel-Extraktion (`RuleCollector`):** Sammelt alle aktiven `<rules>`-Blöcke, wertet `requirements`-Ausdrücke aus (`[level:5]`, `[str:13]`, `,` = UND, `||` = ODER, `!` = NICHT) und führt rekursive `<grant>`-Ketten aus (Fixpunkt-Iteration mit Zyklusschutz). Ist ein `type="Companion"` aktiv, werden dessen `<rules>` sowie die in `<setters>` verlinkten `traits`- und `actions`-IDs getrennt vom Hauptcharakter extrahiert.
+4. **Phase 4 – Stat-Aggregation (`StatEngine`):** Berechnet alle benannten Statistik-Werte (`<stat name="..." value="..." bonus="..." />`) nach Aurora-Stacking-Regeln (unbenannte Boni addieren; benannte `bonus`-Typen nehmen jeweils `Math.max`, bevor summiert wird) und wertet dynamische Referenzen aus (`strength:modifier`, `level:half`, `proficiency` etc.). Alle `companion:*`-Stats (`companion:ac`, `companion:hp:max`, `companion:speed*`, `companion:proficiency`) werden isoliert in `CharacterViewModel.companion` aufgelöst, damit keine Kollisionen mit den Charakterwerten entstehen.
 5. **Phase 5 – UI-Projektion & XML-Serialisierung:** Stellt das `CharacterViewModel` bereit und serialisiert den Zustand auf Knopfdruck als `.dnd5e`-Datei (`XmlSerializer`).
 
 ### 3.4 Besonderheiten des `.dnd5e`-Exports & Checksum-Strategie
@@ -219,6 +231,15 @@ Umsetzung als modulare Vanilla-JS-ES6-Anwendung ohne Build-Tools (100 % kompatib
 * **Meilenstein 4 – Tyrianisierte PDF- & Druckausgabe (`@media print`):**
   * Implementierung von `print-sheet.css` und `print-sheet.js` (4-seitiger A4-Kernbogen mit Auto-Shrink `9pt → 6pt`, Überlauf-Fortsetzungsseite und optionalen 3×3-Kartenbögen für Zauber, Gegenstände und Merkmale).
   * *Akzeptanzkriterium:* Über den Druck-Button im Charakterbogen lässt sich ein sauber umgebrochenes, mehrseitiges DIN-A4-PDF ohne abgeschnittene Textrahmen erzeugen.
-* **Meilenstein 5 – Erweiterung (Später):**
+* **Meilenstein 5 – Vertraute & Begleiter (`d4t-companions.xml`):**
+  * Einbindung von `d4t-companions.xml` in `DnD4Tyria.index` sowie Erweiterung des `RuleCollector` und der `StatEngine` um die isolierte Auswertung des `companion:*`-Namensraums (`companion:ac`, `companion:hp:max`, `companion:speed*`, `companion:proficiency`) und der verlinkten `Companion Trait`-/`Companion Action`-Elemente.
+  * Ergänzung der Begleiter-Auswahl in `sheet-view.js` (gefiltert nach `<supports>Familiar</supports>` für *Vertrauten finden* bzw. `<supports>Familiar,Pact of the Chain</supports>` für den *Pakt der Kette* des Nebelrufers: *Schatten-Kobold*, *Fleischreißerin*, *Nebel-Wyrmling*, *Irrlicht*), inklusive `.dnd5e`-Serialisierung, Live-TP-Tracker im Spielmodus und optionalen 3×3-Begleiterkarten im Druck-Modul (`print-sheet.js`).
+  * *Akzeptanzkriterium:* Ein Magier oder Nebelrufer kann seinen Vertrauten aus `d4t-companions.xml` auswählen, seine Werte und Fähigkeiten im Charakterbogen verwalten, den Charakter Aurora-kompatibel als `.dnd5e` exportieren und eine passende 3×3-Begleiterkarte drucken.
+* **Meilenstein 6 – Vertraute, Tiergestalten & Beschwörungen (`d4t-companions.xml`):**
+  * Einbindung von `d4t-companions.xml` in `DnD4Tyria.index` sowie Erweiterung des `RuleCollector` und der `StatEngine` um die isolierte Auswertung des `companion:*`-Namensraums (`companion:ac`, `companion:hp:max`, `companion:speed*`, `companion:proficiency`) und der verlinkten `Companion Trait`-/`Companion Action`-Elemente.
+  * Implementierung der Vertrauten-Auswahl (`Familiar` & `Pact of the Chain`) und des **Wild-Shape-Overlay-Modus** für Druiden in `sheet-view.js` und `character-engine.js`, inklusive `.dnd5e`-Serialisierung, separatem Begleiter-/Tier-TP-Tracker und optionalen 3×3-Begleiter-/Tiergestalt-Karten im Druck-Modul (`print-sheet.js`).
+  * Ergänzung eines Verbündeten-/Beschwörungs-Generators im Encounter-Viewer zur Verwaltung temporärer Mehrfach-Instanzen (z. B. *Tiere beschwören*) mit eigenen Healthbars und Touch-TP-Buttons.
+  * *Akzeptanzkriterium:* Ein Magier oder Nebelrufer kann seinen Vertrauten aus `d4t-companions.xml` verwalten und als 3×3-Karte drucken; ein Druide kann per Klick in eine regelkonforme Tiergestalt wechseln (inkl. korrekter Hybrid-Berechnung von Attributen/Fertigkeiten und separaten Tier-TP); beschworene Kreaturen lassen sich im Encounter-Viewer als verbündete Instanzen tracken.
+* **Meilenstein 7 – Erweiterung (Später):**
   * Ergänzung der Klassen-XMLs um Multiclassing-Regeln und Aktivierung der Mehrklassigkeit im Level-Up-Assistenten.
   

@@ -1771,6 +1771,78 @@
   background: transparent;
 }
 
+/* Begleiter- / Vertrautenkarte (3×3) */
+.print-comp-ab-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-bottom: 0.2mm solid #b8b8b8;
+  background: #ffffff;
+  flex: 0 0 auto;
+}
+
+.print-comp-ab-cell {
+  text-align: center;
+  padding: 0.45mm 0.2mm;
+  border-right: 0.16mm solid #d2d2d2;
+  line-height: 1.1;
+}
+
+.print-comp-ab-cell:last-child {
+  border-right: none;
+}
+
+.print-comp-ab-cell span {
+  display: block;
+  font-size: 4.8pt;
+  font-weight: 700;
+  color: var(--print-muted);
+}
+
+.print-comp-ab-cell strong {
+  display: block;
+  font-size: 5.5pt;
+  color: var(--print-ink);
+}
+
+.print-comp-hp-pencil {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.8mm;
+  align-items: center;
+  padding: 0.65mm 1.3mm;
+  border-bottom: 0.2mm solid #b8b8b8;
+  background: #ffffff;
+  flex: 0 0 auto;
+}
+
+.print-comp-hp-box {
+  border: 0.24mm dashed #8c8c8c;
+  border-radius: 0.7mm;
+  padding: 0.45mm 0.8mm 1.9mm;
+  font-size: 5pt;
+  color: var(--print-muted);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.print-comp-pocket-chk {
+  font-size: 5.2pt;
+  color: var(--print-ink);
+  white-space: nowrap;
+}
+
+.print-comp-section-lbl {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 0.92em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--print-accent);
+  border-bottom: 0.18mm solid #b8b8b8;
+  margin: 0.7mm 0 0.4mm !important;
+  padding-bottom: 0.2mm;
+}
+
 /* --------------------------------------------------------------------------
    10. @page & @media print – Exakte DIN-A4-Druckausgabe
    -------------------------------------------------------------------------- */

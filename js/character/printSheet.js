@@ -1383,6 +1383,74 @@ function renderFeatureCardHtml(feat, characterName) {
     `;
 }
 
+function renderCompanionCardHtml(comp, characterName) {
+    if (!comp) return '';
+
+    const abilitiesRow = ABILITY_KEYS.map((k) => {
+        const ab = comp.abilities?.[k];
+        if (!ab) return '';
+        return `<div class="print-comp-ab-cell"><span>${escapeHtml(ab.short)}</span><strong>${ab.score} (${formatMod(ab.modifier)})</strong></div>`;
+    }).join('');
+
+    const traitsAndActions = [];
+    for (const t of comp.traits || []) {
+        traitsAndActions.push(
+            `<p><strong>${escapeHtml(t.name)}:</strong> ${escapeHtml(t.sheetText || t.plainDescription || '')}</p>`
+        );
+    }
+    if ((comp.actions || []).length > 0) {
+        traitsAndActions.push(`<p class="print-comp-section-lbl">Aktionen</p>`);
+        for (const a of comp.actions) {
+            const usageTxt = a.sheetUsage ? ` (${a.sheetUsage})` : '';
+            traitsAndActions.push(
+                `<p><strong>${escapeHtml(a.name)}${escapeHtml(usageTxt)}:</strong> ${escapeHtml(a.sheetText || a.plainDescription || '')}</p>`
+            );
+        }
+    }
+
+    const kickerLeft = comp.isPactOfTheChain
+        ? 'Vertrauter · Pakt der Kette'
+        : comp.isFamiliar
+        ? 'Vertrauter'
+        : 'Begleiter';
+
+    const titleText = comp.customName ? `${comp.customName} (${comp.name})` : comp.name;
+
+    return `
+        <article class="print-card print-card-companion">
+            <div class="print-card-inner">
+                <div class="print-card-head">
+                    <div class="print-card-kicker">
+                        <span>${escapeHtml(kickerLeft)}</span>
+                        <span>${escapeHtml(comp.size)} · ${escapeHtml(comp.creatureType)} · HG ${escapeHtml(comp.challenge)}</span>
+                    </div>
+                    <div class="print-card-title">${escapeHtml(titleText)}</div>
+                </div>
+                <div class="print-card-meta">
+                    <div><strong>RK:</strong> ${escapeHtml(comp.acDisplay)}</div>
+                    <div><strong>Max-TP:</strong> ${comp.maxHp}${comp.hpFormula ? ` (${escapeHtml(comp.hpFormula)})` : ''}</div>
+                    <div class="print-card-meta-full"><strong>Bewegung:</strong> ${escapeHtml(comp.speeds?.display || '–')}</div>
+                    ${comp.senses ? `<div class="print-card-meta-full"><strong>Sinne:</strong> ${escapeHtml(comp.senses)}</div>` : ''}
+                    ${comp.skillsDisplay ? `<div class="print-card-meta-full"><strong>Fertigkeiten:</strong> ${escapeHtml(comp.skillsDisplay)}</div>` : ''}
+                </div>
+                <div class="print-comp-ab-row">${abilitiesRow}</div>
+                <div class="print-comp-hp-pencil">
+                    <span class="print-comp-hp-box">Aktuelle TP:</span>
+                    <span class="print-comp-hp-box">Temp. TP:</span>
+                    <span class="print-comp-pocket-chk">☐ Taschendim.</span>
+                </div>
+                <div class="print-card-body" data-autoshrink="card">
+                    ${traitsAndActions.length > 0 ? traitsAndActions.join('') : '<p><em>Keine besonderen Merkmale oder Aktionen.</em></p>'}
+                </div>
+                <div class="print-card-foot">
+                    <span>${escapeHtml(characterName)}</span>
+                    <span>Begleiterkarte · ÜB +${comp.proficiencyBonus}</span>
+                </div>
+            </div>
+        </article>
+    `;
+}
+
 function buildCardPagesHtml(title, cardsHtmlList, characterName, pageTypeKey) {
     if (!cardsHtmlList.length) return '';
     const chunks = chunkArray(cardsHtmlList, 9);
@@ -1608,8 +1676,10 @@ function splitAndFitCardGroups(stackEl, characterName) {
             titleEl.dataset.baseTitle = baseTitle;
             titleEl.textContent = `${baseTitle} (Teil ${partNum})`;
         }
-        // Meta-Leiste auf Fortsetzungskarte entfernen für maximalen Regeltext-Platz
+        // Meta-Leiste / Begleiter-Header-Zeilen auf Fortsetzungskarte entfernen für maximalen Regeltext-Platz
         clone.querySelector('.print-card-meta')?.remove();
+        clone.querySelector('.print-comp-ab-row')?.remove();
+        clone.querySelector('.print-comp-hp-pencil')?.remove();
         const body = clone.querySelector('.print-card-body');
         if (body) {
             body.innerHTML = '';
@@ -1812,6 +1882,13 @@ function buildPrintDocumentIntoRoot(character, config, { preview = false } = {})
         pagesHtml.push(buildCardPagesHtml('Merkmals- & Talentkarten', cards, character.meta.name, 'features'));
     }
 
+    if (config.companionCard && character.companion) {
+        const cards = (character.companions?.length ? character.companions : [character.companion])
+            .map((comp) => renderCompanionCardHtml(comp, character.meta.name))
+            .filter(Boolean);
+        pagesHtml.push(buildCardPagesHtml('Vertrauten- & Begleiterkarte', cards, character.meta.name, 'companion'));
+    }
+
     const previewBarHtml = preview
         ? `
             <div class="print-preview-bar">
@@ -1905,6 +1982,7 @@ export function openPrintConfigModal({ character }) {
     const cardItemsCount = collectItemCards(character, 'cardFlag').length;
     const allItemsCount = collectItemCards(character, 'all').length;
     const featureCardsCount = collectFeatureCards(character).length;
+    const companionCount = character.companion ? (character.companions?.length || 1) : 0;
 
     const corePagesLabel = hasSpells ? 'Seiten 1–4' : 'Seiten 1–3 (kein Zauberwirker)';
     const pagesOf = (n) => (n > 0 ? `${n} Karte${n === 1 ? '' : 'n'} · ${Math.ceil(n / 9)} Seite${Math.ceil(n / 9) === 1 ? '' : 'n'}` : '0 Karten');
@@ -2009,6 +2087,23 @@ export function openPrintConfigModal({ character }) {
                             </div>
                         </div>
                     </label>
+
+                    <label class="print-config-option">
+                        <input type="checkbox" id="pc-companion-card" ${companionCount > 0 ? '' : 'disabled'} />
+                        <div class="print-config-option-body">
+                            <div class="print-config-option-title">
+                                <span>Vertrauten- / Begleiterkarte (3×3)</span>
+                                <span class="print-config-count-badge" id="pc-companion-badge">${
+                                    companionCount > 0
+                                        ? `${escapeHtml(character.companion.displayName)} · ${pagesOf(companionCount)}`
+                                        : 'Kein Vertrauter aktiv'
+                                }</span>
+                            </div>
+                            <div class="print-config-option-desc">
+                                Kompakter 3×3-Statblock mit Attributen, RK, Max-TP, Bleistift-TP-Kästchen sowie Kurztexten aller Merkmale &amp; Aktionen.
+                            </div>
+                        </div>
+                    </label>
                 </div>
 
                 <div class="print-config-hint">
@@ -2045,13 +2140,15 @@ export function openPrintConfigModal({ character }) {
             spellCardsMode: spellMode,
             itemCards: Boolean(backdrop.querySelector('#pc-item-cards')?.checked),
             itemCardsMode: itemMode,
-            featureCards: Boolean(backdrop.querySelector('#pc-feature-cards')?.checked)
+            featureCards: Boolean(backdrop.querySelector('#pc-feature-cards')?.checked),
+            companionCard: Boolean(backdrop.querySelector('#pc-companion-card')?.checked)
         };
     };
 
     const updateButtonsState = () => {
         const cfg = readConfig();
-        const nothingSelected = !cfg.coreSheet && !cfg.spellCards && !cfg.itemCards && !cfg.featureCards;
+        const nothingSelected =
+            !cfg.coreSheet && !cfg.spellCards && !cfg.itemCards && !cfg.featureCards && !cfg.companionCard;
         const previewBtn = backdrop.querySelector('#pc-btn-preview');
         const printBtn = backdrop.querySelector('#pc-btn-print');
         if (previewBtn) previewBtn.disabled = nothingSelected;

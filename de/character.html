@@ -61,12 +61,14 @@
       saveAutosaveSnapshot,
       saveCharacterEntry,
       setAllLevelHpRollsInXml,
+      setCompanionInXml,
       setPortraitBase64InXml,
       setSpellPreparedInXml,
       supportsFileSystemAccess,
       syncWeaponAttacksToXml,
       updateAppearanceInXml,
       updateCharacterMetaInXml,
+      updateCompanionMetaInXml,
       updateCurrencyInXml,
       updateItemStateInXml,
       updatePersonalityInXml
@@ -81,6 +83,7 @@
     import {
       openAddItemModal,
       openAddSpellModal,
+      openCompanionPickerModal,
       openEditCharacterMetaModal,
       openEditItemModal,
       openRuleInspectorModal
@@ -667,6 +670,38 @@
         },
         onOpenInspector: () => {
           openRuleInspectorModal({ character: activeEntry.character });
+        },
+        onChooseCompanion: () => {
+          openCompanionPickerModal({
+            character: activeEntry.character,
+            catalog: auroraCatalog,
+            onSelectCompanion: (companionDef, { customName } = {}) => {
+              const updated = mutateActiveCharacter(
+                (xmlDoc) => setCompanionInXml(xmlDoc, companionDef, { customName }),
+                { reparse: true, syncCaches: true }
+              );
+              if (updated) {
+                showToast(`✓ Vertrauter „${customName || companionDef.name}“ gespeichert`, 'success');
+              }
+            }
+          });
+        },
+        onRemoveCompanion: () => {
+          const compName = activeEntry.character.companion?.displayName || 'Vertrauten';
+          if (!window.confirm(`${compName} wirklich entfernen?`)) return;
+          const updated = mutateActiveCharacter(
+            (xmlDoc) => setCompanionInXml(xmlDoc, null),
+            { reparse: true, syncCaches: true }
+          );
+          if (updated) {
+            showToast(`✓ „${compName}“ entfernt`, 'success');
+          }
+        },
+        onCompanionMetaChange: ({ customName, inPocketDimension }) => {
+          mutateActiveCharacter(
+            (xmlDoc) => updateCompanionMetaInXml(xmlDoc, { customName, inPocketDimension }),
+            { reparse: false }
+          );
         },
         onPrint: () => {
           openPrintConfigModal({ character: activeEntry.character });

@@ -9,7 +9,7 @@
  */
 
 import { escapeHtml } from '../characterRenderer.js';
-import { ABILITY_KEYS, formatMod } from '../characterParser.js';
+import { ABILITY_KEYS, evaluateCompanionElement, formatMod } from '../characterParser.js';
 import { normalizePortraitImageToPngDataUrl } from '../characterStorage.js';
 
 function createModalShell(title, extraClass = '') {
@@ -823,4 +823,251 @@ export function openRuleInspectorModal({ character }) {
         </div>
     `;
     modal.footerEl.querySelector('[data-action="close-insp"]')?.addEventListener('click', modal.close);
+}
+
+/**
+ * Öffnet den Auswahl-Dialog („+ Vertrauten wählen“) für Begleiter & Vertraute aus d4t-companions.xml.
+ * - Standardmäßig werden alle Companion-Einträge mit <supports>Familiar</supports> angeboten.
+ * - Besitzt der Charakter „Pakt der Kette“ (Pact of the Chain), werden zusätzlich die 4 speziellen
+ *   Nebelrufer-Vertrauten (Schatten-Kobold, Fleischreißerin, Nebel-Wyrmling, Irrlicht) freigeschaltet.
+ */
+export function openCompanionPickerModal({ character, catalog, onSelectCompanion }) {
+    const hasPactOfTheChain = Boolean(character?.capabilities?.hasPactOfTheChain);
+    const allRawCompanions = Array.from(catalog?.companions?.values() || catalog?.byType?.get('Companion') || []);
+
+    const evaluatedAll = allRawCompanions
+        .map((def) =>
+            evaluateCompanionElement(def, {
+                elementsMap: catalog?.elements || new Map(),
+                catalogSkills: catalog?.skills || []
+            })
+        )
+        .filter(Boolean)
+        .sort((a, b) => {
+            if (a.isPactOfTheChain !== b.isPactOfTheChain) return a.isPactOfTheChain ? -1 : 1;
+            return a.name.localeCompare(b.name, 'de');
+        });
+
+    const regularFamiliars = evaluatedAll.filter((c) => c.isFamiliar && !c.isPactOfTheChain);
+    const pactFamiliars = evaluatedAll.filter((c) => c.isFamiliar && c.isPactOfTheChain);
+    const availableFamiliars = hasPactOfTheChain ? [...pactFamiliars, ...regularFamiliars] : regularFamiliars;
+
+    const modal = createModalShell(
+        `🦉 Vertrauten / Begleiter wählen – ${character?.meta?.name || 'Charakter'}`,
+        'char-companion-picker-modal'
+    );
+
+    let scope = 'familiar'; // 'familiar' | 'all'
+    let query = '';
+    let selectedId = character?.companion?.id || availableFamiliars[0]?.id || evaluatedAll[0]?.id || '';
+    let customName = character?.companion?.customName || '';
+
+    const getVisibleList = () => {
+        const base = scope === 'familiar' ? availableFamiliars : evaluatedAll;
+        const q = query.trim().toLowerCase();
+        if (!q) return base;
+        return base.filter((c) => {
+            const hay = [
+                c.name,
+                c.creatureType,
+                c.size,
+                c.speeds.display,
+                c.senses,
+                c.plainDescription,
+                ...c.traits.map((t) => `${t.name} ${t.plainDescription}`),
+                ...c.actions.map((a) => `${a.name} ${a.plainDescription}`)
+            ]
+                .join(' ')
+                .toLowerCase();
+            return hay.includes(q);
+        });
+    };
+
+    const renderPreviewHtml = (comp) => {
+        if (!comp) {
+            return '<p style="color:#666;"><em>Wähle links einen Vertrauten oder Begleiter aus, um seine Spielwerte anzuzeigen.</em></p>';
+        }
+        return `
+            <div class="char-companion-preview">
+                <div class="char-companion-preview-head">
+                    <h4>${escapeHtml(comp.name)}</h4>
+                    <div class="char-item-badges">
+                        <span class="char-badge char-badge-slot">${escapeHtml(comp.size)} · ${escapeHtml(comp.creatureType)}</span>
+                        <span class="char-badge">HG ${escapeHtml(comp.challenge)}</span>
+                        ${comp.isPactOfTheChain ? '<span class="char-badge char-badge-attuned">Pakt der Kette</span>' : comp.isFamiliar ? '<span class="char-badge char-badge-equipped">Vertrauter</span>' : ''}
+                    </div>
+                </div>
+                <div class="char-companion-mini-stats">
+                    <span><strong>RK:</strong> ${escapeHtml(comp.acDisplay)}</span>
+                    <span><strong>Max-TP:</strong> ${comp.maxHp}${comp.hpFormula ? ` (${escapeHtml(comp.hpFormula)})` : ''}</span>
+                    <span><strong>Bewegung:</strong> ${escapeHtml(comp.speeds.display)}</span>
+                    ${comp.senses ? `<span><strong>Sinne:</strong> ${escapeHtml(comp.senses)}</span>` : ''}
+                    ${comp.skillsDisplay ? `<span><strong>Fertigkeiten:</strong> ${escapeHtml(comp.skillsDisplay)}</span>` : ''}
+                    <span><strong>Sprachen:</strong> ${escapeHtml(comp.languages)}</span>
+                </div>
+                <div class="char-companion-abilities-mini">
+                    ${ABILITY_KEYS.map((k) => {
+                        const ab = comp.abilities[k];
+                        return `<div class="char-comp-ab-chip"><span>${escapeHtml(ab.short)}</span><strong>${ab.score}</strong><small>${formatMod(ab.modifier)}</small></div>`;
+                    }).join('')}
+                </div>
+                ${comp.descriptionHtml ? `<div class="char-companion-lore">${comp.descriptionHtml}</div>` : ''}
+                ${
+                    comp.traits.length > 0
+                        ? `
+                    <h5>Merkmale</h5>
+                    <div class="char-companion-feature-list">
+                        ${comp.traits
+                            .map(
+                                (t) => `
+                            <div class="char-companion-feature-item">
+                                <strong>${escapeHtml(t.name)}</strong>
+                                <div>${t.descriptionHtml || `<p>${escapeHtml(t.plainDescription)}</p>`}</div>
+                            </div>
+                        `
+                            )
+                            .join('')}
+                    </div>
+                `
+                        : ''
+                }
+                ${
+                    comp.actions.length > 0
+                        ? `
+                    <h5>Aktionen</h5>
+                    <div class="char-companion-feature-list">
+                        ${comp.actions
+                            .map(
+                                (a) => `
+                            <div class="char-companion-feature-item">
+                                <strong>${escapeHtml(a.name)}</strong>
+                                <div>${a.descriptionHtml || `<p>${escapeHtml(a.plainDescription)}</p>`}</div>
+                            </div>
+                        `
+                            )
+                            .join('')}
+                    </div>
+                `
+                        : ''
+                }
+            </div>
+        `;
+    };
+
+    const renderBody = () => {
+        const list = getVisibleList();
+        if (!list.some((c) => c.id === selectedId)) {
+            selectedId = list[0]?.id || '';
+        }
+        const selectedComp = list.find((c) => c.id === selectedId) || evaluatedAll.find((c) => c.id === selectedId) || null;
+
+        modal.bodyEl.innerHTML = `
+            <div class="char-picker-toolbar" style="margin-bottom:0.65rem;">
+                <input type="search" id="comp-picker-search" class="char-search-input"
+                       placeholder="Vertrauten suchen (Name, Fliegen, Dunkelsicht, Telepathie…)"
+                       value="${escapeHtml(query)}" />
+                <div class="char-filter-pills">
+                    <button type="button" class="char-filter-pill ${scope === 'familiar' ? 'active' : ''}" data-comp-scope="familiar">
+                        Vertraute (${availableFamiliars.length})
+                    </button>
+                    <button type="button" class="char-filter-pill ${scope === 'all' ? 'active' : ''}" data-comp-scope="all">
+                        Alle Begleiter (${evaluatedAll.length})
+                    </button>
+                </div>
+            </div>
+
+            <div class="char-companion-picker-notice ${hasPactOfTheChain ? 'is-unlocked' : ''}">
+                ${
+                    hasPactOfTheChain
+                        ? '✨ <strong>Pakt der Kette aktiv:</strong> Die speziellen Nebelrufer-Vertrauten (Schatten-Kobold, Fleischreißerin, Nebel-Wyrmling, Irrlicht) sind freigeschaltet.'
+                        : 'ℹ️ Standardmäßig sind alle regulären Vertrauten (<em>Vertrauten finden</em>) verfügbar. Mit dem Merkmal <strong>Pakt der Kette</strong> werden zusätzlich Schatten-Kobold, Fleischreißerin, Nebel-Wyrmling und Irrlicht freigeschaltet.'
+                }
+            </div>
+
+            <div class="char-form-row" style="margin:0.65rem 0;">
+                <label class="char-form-field" style="flex:1;">
+                    <span>Optionaler Eigenname / Spitzname</span>
+                    <input type="text" id="comp-picker-custom-name" class="char-input"
+                           placeholder="z. B. Pip, Federkiel, Schattenfunken…"
+                           value="${escapeHtml(customName)}" />
+                </label>
+            </div>
+
+            <div class="char-companion-picker-split">
+                <div class="char-companion-picker-list">
+                    ${
+                        list.length > 0
+                            ? list
+                                  .map(
+                                      (c) => `
+                                <button type="button" class="char-choice-card ${c.id === selectedId ? 'is-selected' : ''}"
+                                        data-comp-pick-id="${escapeHtml(c.id)}">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                                        <strong>${escapeHtml(c.name)}</strong>
+                                        ${c.isPactOfTheChain ? '<span class="char-badge char-badge-attuned">Pakt der Kette</span>' : ''}
+                                    </div>
+                                    <small>RK ${c.ac} · ${c.maxHp} TP · ${escapeHtml(c.speeds.display)}</small>
+                                </button>
+                            `
+                                  )
+                                  .join('')
+                            : '<p style="padding:0.75rem; color:#666;">Keine passenden Begleiter gefunden.</p>'
+                    }
+                </div>
+                <div class="char-choice-detail">
+                    ${renderPreviewHtml(selectedComp)}
+                </div>
+            </div>
+        `;
+
+        modal.footerEl.innerHTML = `
+            <span class="char-modal-footer-hint">${selectedComp ? `Ausgewählt: ${escapeHtml(selectedComp.name)}` : 'Bitte Begleiter wählen'}</span>
+            <div class="char-modal-footer-actions">
+                <button type="button" class="char-btn" data-action="cancel-comp">Abbrechen</button>
+                <button type="button" class="char-btn char-btn-primary" data-action="confirm-comp" ${selectedComp ? '' : 'disabled'}>
+                    ✓ Als Vertrauten wählen
+                </button>
+            </div>
+        `;
+
+        const searchEl = modal.bodyEl.querySelector('#comp-picker-search');
+        searchEl?.addEventListener('input', (e) => {
+            const pos = e.target.selectionStart;
+            query = e.target.value;
+            renderBody();
+            const nextInput = modal.bodyEl.querySelector('#comp-picker-search');
+            if (nextInput) {
+                nextInput.focus();
+                if (typeof pos === 'number') nextInput.setSelectionRange(pos, pos);
+            }
+        });
+
+        modal.bodyEl.querySelector('#comp-picker-custom-name')?.addEventListener('input', (e) => {
+            customName = e.target.value;
+        });
+
+        modal.bodyEl.querySelectorAll('[data-comp-scope]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                scope = btn.dataset.compScope;
+                renderBody();
+            });
+        });
+
+        modal.bodyEl.querySelectorAll('[data-comp-pick-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                selectedId = btn.dataset.compPickId;
+                renderBody();
+            });
+        });
+
+        modal.footerEl.querySelector('[data-action="cancel-comp"]')?.addEventListener('click', modal.close);
+        modal.footerEl.querySelector('[data-action="confirm-comp"]')?.addEventListener('click', () => {
+            const chosen = evaluatedAll.find((c) => c.id === selectedId);
+            if (!chosen?.resolved) return;
+            onSelectCompanion?.(chosen.resolved, { customName: customName.trim() });
+            modal.close();
+        });
+    };
+
+    renderBody();
 }

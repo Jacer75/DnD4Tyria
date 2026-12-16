@@ -35,7 +35,7 @@
 		<file name="d4t-class-ranger.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/classes/d4t-class-ranger.xml" />
 		<file name="d4t-class-rogue.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/classes/d4t-class-rogue.xml" />
 		<file name="d4t-class-sorcerer.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/classes/d4t-class-sorcerer.xml" />
-		<!--<file name="d4t-class-warlock.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/classes/d4t-class-warlock.xml" />-->
+		<file name="d4t-class-warlock.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/classes/d4t-class-warlock.xml" />
 		<file name="d4t-class-wizard.xml" url="https://jacer75.github.io/DnD4Tyria/de/aurora/classes/d4t-class-wizard.xml" />
 
 		<!-- backgrounds -->		

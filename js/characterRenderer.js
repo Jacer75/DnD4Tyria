@@ -273,6 +273,28 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
         state.lastMaxHp = character.combat.maxHp;
     }
 
+    // Begleiter-Session-Status synchronisieren (HP & Taschendimension)
+    if (character.companion) {
+        if (state.companionId !== character.companion.id) {
+            state.companionId = character.companion.id;
+            state.companionHp = character.companion.maxHp;
+            state.companionInPocket = Boolean(character.companion.inPocketDimension);
+        } else {
+            if (typeof state.companionHp !== 'number') {
+                state.companionHp = character.companion.maxHp;
+            } else {
+                state.companionHp = Math.max(0, Math.min(character.companion.maxHp * 2, state.companionHp));
+            }
+            if (typeof state.companionInPocket !== 'boolean') {
+                state.companionInPocket = Boolean(character.companion.inPocketDimension);
+            }
+        }
+    } else {
+        state.companionId = null;
+        state.companionHp = 0;
+        state.companionInPocket = false;
+    }
+
     // Flache Items mit eindeutiger UI-Referenz versehen und Parent-Kontext für Suche merken
     const itemLookup = new Map();
     const indexedFlatItems = [];
@@ -444,6 +466,9 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                 </button>
                 <button type="button" class="char-tab-btn ${state.activeTab === 'features' ? 'active' : ''}" data-tab="features">
                     📜 Merkmale &amp; Story
+                </button>
+                <button type="button" class="char-tab-btn ${state.activeTab === 'companion' ? 'active' : ''}" data-tab="companion">
+                    🦉 Vertrauter${c.companion ? ` (${escapeHtml(c.companion.customName || c.companion.name)})` : ''}
                 </button>
                 <button type="button" class="char-tab-btn ${state.activeTab === 'all' ? 'active' : ''}" data-tab="all">
                     📋 Alles anzeigen
@@ -977,24 +1002,6 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                         .join('')}
                 </div>
 
-                ${
-                    c.companions.length > 0
-                        ? `<div class="char-card">
-                            <h2>Begleiter &amp; Vertraute</h2>
-                            ${c.companions
-                                .map(
-                                    (comp) => `
-                                <details class="char-feature-details">
-                                    <summary>${escapeHtml(comp.name)}</summary>
-                                    <div>${comp.resolved?.descriptionHtml || '<p>Keine Details.</p>'}</div>
-                                </details>
-                            `
-                                )
-                                .join('')}
-                           </div>`
-                        : ''
-                }
-
                 <div class="char-card">
                     <h2>Persönlichkeit, Erscheinung &amp; Hintergrundgeschichte</h2>
                     <div class="char-detail-meta-grid">
@@ -1017,6 +1024,214 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                     ${c.personality.quest ? `<h3>Aktuelle Quest</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.quest)}</p>` : ''}
                     ${c.personality.notes ? `<h3>Notizen</h3><p style="white-space:pre-line;">${escapeHtml(c.personality.notes)}</p>` : ''}
                 </div>
+            </section>
+
+            <!-- 5. VERTRAUTER / BEGLEITER -->
+            <section class="char-section ${isVisible('companion') ? '' : 'hidden'}" data-section="companion">
+                ${(() => {
+                    const comp = c.companion;
+                    if (!comp) {
+                        return `
+                            <div class="char-card">
+                                <div class="char-card-header-row">
+                                    <h2>🦉 Vertrauter / Begleiter</h2>
+                                    ${
+                                        options.onChooseCompanion
+                                            ? `<button type="button" class="char-btn char-btn-primary" data-action="choose-companion">
+                                                + Vertrauten wählen
+                                               </button>`
+                                            : ''
+                                    }
+                                </div>
+                                <p style="color:#555; margin-bottom:0.5rem;">
+                                    Aktuell ist kein Vertrauter oder Begleiter für <strong>${escapeHtml(m.name)}</strong> hinterlegt.
+                                </p>
+                                <p style="color:#666; font-size:0.88rem; margin:0;">
+                                    ${
+                                        c.capabilities?.hasPactOfTheChain
+                                            ? '✨ <strong>Pakt der Kette erkannt:</strong> Neben allen regulären Vertrauten stehen auch <em>Schatten-Kobold</em>, <em>Fleischreißerin</em>, <em>Nebel-Wyrmling</em> und <em>Irrlicht</em> zur Auswahl.'
+                                            : 'Über „+ Vertrauten wählen“ kannst du einen Vertrauten aus <code>d4t-companions.xml</code> hinzufügen, seine TP am Spieltisch verwalten und eine 3×3-Vertrautenkarte drucken.'
+                                    }
+                                </p>
+                            </div>
+                        `;
+                    }
+
+                    const compHp = typeof state.companionHp === 'number' ? state.companionHp : comp.maxHp;
+                    const compHpRatio = comp.maxHp > 0 ? Math.max(0, Math.min(100, (compHp / comp.maxHp) * 100)) : 0;
+                    const compHpBarClass = compHpRatio <= 25 ? 'is-critical' : compHpRatio <= 55 ? 'is-wounded' : '';
+                    const inPocket = Boolean(state.companionInPocket);
+
+                    return `
+                        <div class="char-card char-companion-card ${inPocket ? 'is-pocket' : ''}">
+                            <div class="char-companion-header">
+                                <div class="char-companion-identity">
+                                    <div class="char-companion-name-row">
+                                        <h2 style="margin:0;">🦉 ${escapeHtml(comp.displayName)}</h2>
+                                        <span class="char-badge char-badge-slot">${escapeHtml(comp.size)} · ${escapeHtml(comp.creatureType)}</span>
+                                        <span class="char-badge">HG ${escapeHtml(comp.challenge)}</span>
+                                        ${comp.isPactOfTheChain ? '<span class="char-badge char-badge-attuned">Pakt der Kette</span>' : comp.isFamiliar ? '<span class="char-badge char-badge-equipped">Vertrauter</span>' : ''}
+                                    </div>
+                                    <div class="char-companion-name-row" style="margin-top:0.25rem;">
+                                        <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.85rem; color:#555;">
+                                            <span>Eigenname:</span>
+                                            <input type="text" class="char-companion-name-input" data-action="companion-name-input"
+                                                   placeholder="Optionaler Spitzname…"
+                                                   value="${escapeHtml(comp.customName || '')}" />
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="char-companion-actions-bar">
+                                    <button type="button"
+                                            class="char-companion-toggle-btn ${inPocket ? 'is-active' : ''}"
+                                            data-action="toggle-companion-pocket"
+                                            aria-pressed="${inPocket}">
+                                        ${inPocket ? '✨ Aus Taschendimension rufen' : '🌀 In Taschendimension / Abwesend'}
+                                    </button>
+                                    ${
+                                        options.onChooseCompanion
+                                            ? `<button type="button" class="char-btn" data-action="choose-companion">🔄 Wechseln</button>`
+                                            : ''
+                                    }
+                                    ${
+                                        options.onRemoveCompanion
+                                            ? `<button type="button" class="char-btn char-btn-danger" data-action="remove-companion" title="Vertrauten entfernen">🗑️ Entfernen</button>`
+                                            : ''
+                                    }
+                                </div>
+                            </div>
+
+                            ${
+                                inPocket
+                                    ? `<div class="char-companion-pocket-banner">
+                                        <span>🌀 <strong>In Taschendimension / Abwesend:</strong> ${escapeHtml(comp.customName || comp.name)} ist derzeit nicht auf dem Schlachtfeld.</span>
+                                        <button type="button" class="char-btn char-btn-sm" data-action="toggle-companion-pocket">Wieder herbeirufen</button>
+                                       </div>`
+                                    : ''
+                            }
+
+                            <div class="char-companion-statblock">
+                                <div class="char-combat-strip" style="margin-bottom:0.85rem;">
+                                    <div class="char-stat-tile">
+                                        <div class="char-stat-tile-label">Rüstungsklasse</div>
+                                        <div class="char-stat-tile-val">${comp.ac}</div>
+                                        <div class="char-stat-tile-sub">${escapeHtml(comp.acNote || 'RK')}</div>
+                                    </div>
+                                    <div class="char-stat-tile">
+                                        <div class="char-stat-tile-label">Bewegung</div>
+                                        <div class="char-stat-tile-val" style="font-size:1rem; padding-top:0.25rem;">${escapeHtml(comp.speeds.display)}</div>
+                                        <div class="char-stat-tile-sub">Größe: ${escapeHtml(comp.size)}</div>
+                                    </div>
+                                    <div class="char-stat-tile">
+                                        <div class="char-stat-tile-label">Übungsbonus</div>
+                                        <div class="char-stat-tile-val">+${comp.proficiencyBonus}</div>
+                                        <div class="char-stat-tile-sub">HG ${escapeHtml(comp.challenge)}</div>
+                                    </div>
+                                    <div class="char-stat-tile">
+                                        <div class="char-stat-tile-label">Sinne</div>
+                                        <div class="char-stat-tile-val" style="font-size:0.95rem; padding-top:0.28rem;">${escapeHtml(comp.senses || 'Normal')}</div>
+                                        <div class="char-stat-tile-sub">Passive Wahrn. ${10 + (comp.skills.find((s) => s.id === 'perception')?.bonus ?? comp.abilities.wisdom?.modifier ?? 0)}</div>
+                                    </div>
+                                </div>
+
+                                <!-- Touch-Stepper für aktuelle Begleiter-TP -->
+                                <div class="char-companion-hp-strip">
+                                    <div class="char-hp-numbers">
+                                        <span>Begleiter-TP:</span>
+                                        <input type="number" class="char-hp-input" data-action="companion-hp-input"
+                                               value="${compHp}" min="0" max="${comp.maxHp * 2}" aria-label="Aktuelle Begleiter-Trefferpunkte" />
+                                        <span>/ ${comp.maxHp}</span>
+                                        ${comp.hpFormula ? `<small style="font-weight:400; color:#666;">(${escapeHtml(comp.hpFormula)})</small>` : ''}
+                                    </div>
+                                    <div class="char-companion-hp-controls">
+                                        <button type="button" class="char-hp-btn dmg" data-comp-hp-delta="-5">-5</button>
+                                        <button type="button" class="char-hp-btn dmg" data-comp-hp-delta="-1">-1</button>
+                                        <button type="button" class="char-hp-btn heal" data-comp-hp-delta="1">+1</button>
+                                        <button type="button" class="char-hp-btn heal" data-comp-hp-delta="5">+5</button>
+                                        <button type="button" class="char-hp-btn" data-action="companion-hp-full">Voll</button>
+                                    </div>
+                                    <div class="char-hp-bar-track" style="flex:1 1 100%; margin:0.2rem 0 0;">
+                                        <div class="char-hp-bar-fill ${compHpBarClass}" style="width:${compHpRatio}%;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- 6 Attribute des Begleiters -->
+                                <div class="char-companion-abilities-mini">
+                                    ${ABILITY_KEYS.map((k) => {
+                                        const ab = comp.abilities?.[k];
+                                        if (!ab) return '';
+                                        return `
+                                            <div class="char-comp-ab-chip">
+                                                <span>${escapeHtml(ab.short)}</span>
+                                                <strong>${ab.score}</strong>
+                                                <small>${formatMod(ab.modifier)}</small>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+
+                                <div class="char-companion-meta-line">
+                                    <span><strong>Gesinnung:</strong> ${escapeHtml(comp.alignment)}</span>
+                                    <span><strong>Sprachen:</strong> ${escapeHtml(comp.languages)}</span>
+                                    ${comp.skillsDisplay ? `<span><strong>Fertigkeiten:</strong> ${escapeHtml(comp.skillsDisplay)}</span>` : ''}
+                                    ${comp.attackBonus ? `<span><strong>Angriffsbonus (Herr):</strong> +${comp.attackBonus}</span>` : ''}
+                                    ${comp.damageBonus ? `<span><strong>Schadensbonus (Herr):</strong> +${comp.damageBonus}</span>` : ''}
+                                </div>
+
+                                <div class="char-companion-two-col">
+                                    <div>
+                                        <h3 style="margin-top:0;">Merkmale (${comp.traits.length})</h3>
+                                        ${
+                                            comp.traits.length > 0
+                                                ? `<div class="char-companion-feature-list">
+                                                    ${comp.traits
+                                                        .map(
+                                                            (t) => `
+                                                        <div class="char-companion-feature-item">
+                                                            <strong>${escapeHtml(t.name)}</strong>
+                                                            <div>${t.descriptionHtml || `<p>${escapeHtml(t.plainDescription)}</p>`}</div>
+                                                        </div>
+                                                    `
+                                                        )
+                                                        .join('')}
+                                                   </div>`
+                                                : '<p style="color:#666; font-style:italic;">Keine besonderen Merkmale.</p>'
+                                        }
+                                    </div>
+                                    <div>
+                                        <h3 style="margin-top:0;">Aktionen (${comp.actions.length})</h3>
+                                        ${
+                                            comp.actions.length > 0
+                                                ? `<div class="char-companion-feature-list">
+                                                    ${comp.actions
+                                                        .map(
+                                                            (a) => `
+                                                        <div class="char-companion-feature-item">
+                                                            <strong>${escapeHtml(a.name)}${a.sheetUsage ? ` <span class="char-badge char-badge-prepared">${escapeHtml(a.sheetUsage)}</span>` : ''}</strong>
+                                                            <div>${a.descriptionHtml || `<p>${escapeHtml(a.plainDescription)}</p>`}</div>
+                                                        </div>
+                                                    `
+                                                        )
+                                                        .join('')}
+                                                   </div>`
+                                                : '<p style="color:#666; font-style:italic;">Keine Aktionen hinterlegt.</p>'
+                                        }
+                                    </div>
+                                </div>
+
+                                ${
+                                    comp.descriptionHtml
+                                        ? `<details class="char-feature-details" style="margin-top:0.85rem;">
+                                            <summary>Hintergrund &amp; Beschreibung (${escapeHtml(comp.name)})</summary>
+                                            <div>${comp.descriptionHtml}</div>
+                                           </details>`
+                                        : ''
+                                }
+                            </div>
+                        </div>
+                    `;
+                })()}
             </section>
 
             <!-- Detail-Modal -->
@@ -1051,6 +1266,9 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
                 const used = state.usedHitDice[pool.die] || 0;
                 const regain = Math.max(1, Math.floor(pool.count / 2));
                 state.usedHitDice[pool.die] = Math.max(0, used - regain);
+            }
+            if (character.companion) {
+                state.companionHp = character.companion.maxHp;
             }
             render();
         });
@@ -1166,6 +1384,52 @@ export function renderCharacterSheet(container, character, sessionStates, sessio
         });
         container.querySelector('[data-action="add-item"]')?.addEventListener('click', () => {
             options.onAddItem?.();
+        });
+
+        // Vertrauter / Begleiter Events
+        container.querySelectorAll('[data-action="choose-companion"]').forEach((btn) => {
+            btn.addEventListener('click', () => options.onChooseCompanion?.());
+        });
+        container.querySelector('[data-action="remove-companion"]')?.addEventListener('click', () => {
+            options.onRemoveCompanion?.();
+        });
+        container.querySelectorAll('[data-action="toggle-companion-pocket"]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (!character.companion) return;
+                state.companionInPocket = !state.companionInPocket;
+                character.companion.inPocketDimension = state.companionInPocket;
+                options.onCompanionMetaChange?.({ inPocketDimension: state.companionInPocket });
+                render();
+            });
+        });
+        container.querySelector('[data-action="companion-name-input"]')?.addEventListener('change', (e) => {
+            if (!character.companion) return;
+            const nextName = String(e.target.value || '').trim();
+            character.companion.customName = nextName;
+            character.companion.displayName = nextName
+                ? `${nextName} (${character.companion.name})`
+                : character.companion.name;
+            options.onCompanionMetaChange?.({ customName: nextName });
+            render();
+        });
+        container.querySelectorAll('[data-comp-hp-delta]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (!character.companion) return;
+                const delta = Number.parseInt(btn.dataset.compHpDelta, 10) || 0;
+                state.companionHp = Math.max(0, Math.min(character.companion.maxHp * 2, (state.companionHp ?? character.companion.maxHp) + delta));
+                render();
+            });
+        });
+        container.querySelector('[data-action="companion-hp-full"]')?.addEventListener('click', () => {
+            if (!character.companion) return;
+            state.companionHp = character.companion.maxHp;
+            render();
+        });
+        container.querySelector('[data-action="companion-hp-input"]')?.addEventListener('change', (e) => {
+            if (!character.companion) return;
+            const val = Number.parseInt(e.target.value, 10);
+            state.companionHp = Number.isNaN(val) ? character.companion.maxHp : Math.max(0, Math.min(character.companion.maxHp * 2, val));
+            render();
         });
 
         container.querySelectorAll('[data-remove-spell-uid]').forEach((btn) => {

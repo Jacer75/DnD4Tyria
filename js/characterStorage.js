@@ -803,6 +803,10 @@ export function syncDerivedCachesToXml(xmlDoc, character) {
         });
     }
 
+    if (character.companion) {
+        changed = syncCompanionBlockToXml(xmlDoc, character.companion) || changed;
+    }
+
     return changed;
 }
 
@@ -1627,6 +1631,236 @@ export function removeSpellFromXml(xmlDoc, spellId, { spellcastingIndex = -1 } =
             if (sumEl.getAttribute('element-count') !== countStr) {
                 sumEl.setAttribute('element-count', countStr);
             }
+        }
+    }
+
+    return changed;
+}
+
+const AURORA_COMPANION_SKILLS = [
+    ['Acrobatics', 'acrobatics', 'dexterity'],
+    ['Animal Handling', 'animal handling', 'wisdom'],
+    ['Arcana', 'arcana', 'intelligence'],
+    ['Athletics', 'athletics', 'strength'],
+    ['Deception', 'deception', 'charisma'],
+    ['History', 'history', 'intelligence'],
+    ['Insight', 'insight', 'wisdom'],
+    ['Intimidation', 'intimidation', 'charisma'],
+    ['Investigation', 'investigation', 'intelligence'],
+    ['Medicine', 'medicine', 'wisdom'],
+    ['Nature', 'nature', 'intelligence'],
+    ['Perception', 'perception', 'wisdom'],
+    ['Performance', 'performance', 'charisma'],
+    ['Persuasion', 'persuasion', 'charisma'],
+    ['Religion', 'religion', 'intelligence'],
+    ['Sleight of Hand', 'sleight of hand', 'dexterity'],
+    ['Stealth', 'stealth', 'dexterity'],
+    ['Survival', 'survival', 'wisdom']
+];
+
+/**
+ * Synchronisiert den Aurora-nativen <build>/<companion>-Block (Name, Attribute,
+ * Rettungswürfe, Fertigkeiten) mit dem berechneten Companion-ViewModel.
+ * @param {XMLDocument} xmlDoc
+ * @param {object|null} companionVm
+ * @returns {boolean}
+ */
+export function syncCompanionBlockToXml(xmlDoc, companionVm) {
+    const root = xmlDoc?.documentElement;
+    if (!root) return false;
+
+    const buildEl = ensureChildElement(xmlDoc, root, 'build');
+    const compEl = ensureChildElement(xmlDoc, buildEl, 'companion');
+    let changed = false;
+
+    if (!companionVm) {
+        if ((compEl.getAttribute('name') || '') !== '') {
+            compEl.setAttribute('name', '');
+            changed = true;
+        }
+        if (compEl.hasAttribute('pocket')) {
+            compEl.removeAttribute('pocket');
+            changed = true;
+        }
+        return changed;
+    }
+
+    const desiredName = String(companionVm.customName || '').trim();
+    if ((compEl.getAttribute('name') || '') !== desiredName) {
+        compEl.setAttribute('name', desiredName);
+        changed = true;
+    }
+
+    const attrsEl = ensureChildElement(xmlDoc, compEl, 'attributes');
+    const savesEl = ensureChildElement(xmlDoc, compEl, 'saves');
+    const skillsEl = ensureChildElement(xmlDoc, compEl, 'skills');
+
+    const abKeys = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
+    for (const key of abKeys) {
+        const ab = companionVm.abilities?.[key];
+        const score = ab?.score ?? 10;
+        const mod = ab?.modifier ?? 0;
+        changed = setChildText(xmlDoc, attrsEl, key, String(score), { preserveCdata: false }) || changed;
+
+        let saveNode = getDirectChildren(savesEl, 'save').find(
+            (n) => (n.getAttribute('ability') || '').toLowerCase() === key
+        );
+        if (!saveNode) {
+            saveNode = xmlDoc.createElement('save');
+            saveNode.setAttribute('ability', key);
+            savesEl.appendChild(saveNode);
+            changed = true;
+        }
+        if (saveNode.textContent.trim() !== String(mod)) {
+            saveNode.textContent = String(mod);
+            changed = true;
+        }
+    }
+
+    const skillBonusById = new Map((companionVm.skills || []).map((s) => [s.id, s.bonus]));
+    for (const [auroraName, skillId, abKey] of AURORA_COMPANION_SKILLS) {
+        const bonus = skillBonusById.has(skillId)
+            ? skillBonusById.get(skillId)
+            : companionVm.abilities?.[abKey]?.modifier ?? 0;
+        let skNode = getDirectChildren(skillsEl, 'skill').find(
+            (n) => (n.getAttribute('name') || '').toLowerCase() === auroraName.toLowerCase()
+        );
+        if (!skNode) {
+            skNode = xmlDoc.createElement('skill');
+            skNode.setAttribute('name', auroraName);
+            skillsEl.appendChild(skNode);
+            changed = true;
+        }
+        if (skNode.textContent.trim() !== String(bonus)) {
+            skNode.textContent = String(bonus);
+            changed = true;
+        }
+    }
+
+    ensureChildElement(xmlDoc, compEl, 'portrait');
+    return changed;
+}
+
+/**
+ * Speichert oder entfernt den gewählten Vertrauten / Begleiter Aurora-konform
+ * als <element type="Companion" id="..." /> in <build>/<elements> sowie in <build>/<sum>
+ * und pflegt <build>/<companion name="...">.
+ *
+ * @param {XMLDocument} xmlDoc
+ * @param {object|null} companionDef - ElementDefinition aus auroraLoader.js oder null zum Entfernen
+ * @param {{ customName?: string, inPocketDimension?: boolean }} [options]
+ * @returns {boolean}
+ */
+export function setCompanionInXml(xmlDoc, companionDef, { customName = undefined, inPocketDimension = false } = {}) {
+    const root = xmlDoc?.documentElement;
+    if (!root) return false;
+
+    const buildEl = ensureChildElement(xmlDoc, root, 'build');
+    const elementsEl = ensureChildElement(xmlDoc, buildEl, 'elements');
+    const sumEl = ensureChildElement(xmlDoc, buildEl, 'sum');
+    const compEl = ensureChildElement(xmlDoc, buildEl, 'companion');
+
+    let changed = false;
+    const removedIds = new Set();
+
+    // Bestehende Top-Level <element type="Companion"/> unter <build>/<elements> entfernen
+    for (const el of getDirectChildren(elementsEl, 'element')) {
+        if (el.getAttribute('type') === 'Companion') {
+            const oldId = (el.getAttribute('id') || el.getAttribute('registered') || '').trim();
+            if (oldId) removedIds.add(oldId);
+            elementsEl.removeChild(el);
+            changed = true;
+        }
+    }
+
+    // Entfernte Top-Level-Begleiter-IDs auch aus <sum> bereinigen (sofern nicht mehr in <elements> referenziert)
+    if (removedIds.size > 0) {
+        const stillInElements = new Set(
+            Array.from(elementsEl.querySelectorAll('element'))
+                .map((n) => (n.getAttribute('id') || n.getAttribute('registered') || '').trim())
+                .filter(Boolean)
+        );
+        for (const sumNode of getDirectChildren(sumEl, 'element')) {
+            const sId = (sumNode.getAttribute('id') || '').trim();
+            if (sumNode.getAttribute('type') === 'Companion' && removedIds.has(sId) && !stillInElements.has(sId)) {
+                sumEl.removeChild(sumNode);
+                changed = true;
+            }
+        }
+    }
+
+    if (companionDef?.id) {
+        const newEl = xmlDoc.createElement('element');
+        newEl.setAttribute('type', 'Companion');
+        newEl.setAttribute('name', companionDef.name || companionDef.id);
+        newEl.setAttribute('id', companionDef.id);
+        elementsEl.appendChild(newEl);
+        changed = true;
+
+        const alreadyInSum = getDirectChildren(sumEl, 'element').some(
+            (n) => (n.getAttribute('id') || '').trim() === companionDef.id
+        );
+        if (!alreadyInSum) {
+            const sumNode = xmlDoc.createElement('element');
+            sumNode.setAttribute('type', 'Companion');
+            sumNode.setAttribute('id', companionDef.id);
+            sumEl.appendChild(sumNode);
+            changed = true;
+        }
+
+        if (customName !== undefined) {
+            compEl.setAttribute('name', String(customName || '').trim());
+            changed = true;
+        }
+        if (inPocketDimension) {
+            compEl.setAttribute('pocket', 'true');
+        } else if (compEl.hasAttribute('pocket')) {
+            compEl.removeAttribute('pocket');
+        }
+    } else {
+        compEl.setAttribute('name', '');
+        if (compEl.hasAttribute('pocket')) compEl.removeAttribute('pocket');
+    }
+
+    const countStr = String(getDirectChildren(sumEl, 'element').length);
+    if (sumEl.getAttribute('element-count') !== countStr) {
+        sumEl.setAttribute('element-count', countStr);
+    }
+
+    return changed;
+}
+
+/**
+ * Aktualisiert optionalen Namen und Taschendimension-Status eines Begleiters unter <build>/<companion>.
+ * @param {XMLDocument} xmlDoc
+ * @param {{ customName?: string, inPocketDimension?: boolean }} patch
+ * @returns {boolean}
+ */
+export function updateCompanionMetaInXml(xmlDoc, { customName, inPocketDimension } = {}) {
+    const root = xmlDoc?.documentElement;
+    if (!root) return false;
+
+    const buildEl = ensureChildElement(xmlDoc, root, 'build');
+    const compEl = ensureChildElement(xmlDoc, buildEl, 'companion');
+    let changed = false;
+
+    if (customName !== undefined) {
+        const clean = String(customName || '').trim();
+        if ((compEl.getAttribute('name') || '') !== clean) {
+            compEl.setAttribute('name', clean);
+            changed = true;
+        }
+    }
+
+    if (inPocketDimension !== undefined) {
+        const current = compEl.getAttribute('pocket') === 'true';
+        if (Boolean(inPocketDimension) !== current) {
+            if (inPocketDimension) {
+                compEl.setAttribute('pocket', 'true');
+            } else {
+                compEl.removeAttribute('pocket');
+            }
+            changed = true;
         }
     }
 

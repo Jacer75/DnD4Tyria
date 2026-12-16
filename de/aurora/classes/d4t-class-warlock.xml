@@ -1,0 +1,1337 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<elements>
+    <info>
+        <name>Nebelrufer</name>
+        <description>Die Klasse „Nebelrufer“ (Warlock) aus dem Player’s Handbook, angepasst für DnD4Tyria.</description>
+        <author url="">Aurora4Tyria</author>
+        <update version="1.0">
+            <file name="d4t-class-warlock.xml" url=""/>
+        </update>
+    </info>
+
+    <element name="Nebelrufer" type="Class" source="DnD4Tyria" id="ID_D4T_CLASS_WARLOCK">
+        <description>
+            <p>Mit einer leisen Anrufung an den Schleier hinter der Wirklichkeit lässt eine Sylvari in den schattigen Gassen von Götterfels ihre Augen in unnatürlichem Violett aufglimmen, während um sie herum die Luft zu flimmern beginnt und ein Stoß roher Ätherenergie einen Angreifer von den Füßen reißt.</p>
+            <p class="indent">In den verlassenen Ruinen von Orr streicht ein Charr-Gelehrter über die vergilbten Seiten eines gebundenen Folianten, dessen Schriftzeichen sich im Licht einer Blutstein-Laterne beständig winden – und flüstert einen Namen, der in keinem Archiv der Abtei Durmand verzeichnet steht.</p>
+            <p class="indent">Hoch oben auf den vereisten Graten der Zittergipfel steht ein Norn am Rande eines schimmernden Nebelrisses. Er hebt kein Trinkhorn auf die Geister der Wildnis, sondern streckt die Hand in die bodenlose Dunkelheit jenseits der Welt – denn er hat in den Nebel gerufen, und <em>etwas</em> hat geantwortet.</p>
+            <p class="indent">Nebelrufer sind Sucher nach verbotenem Wissen und verbotener Macht, die den Schleier zwischen der materiellen Welt Tyrias und den Tiefen Nebeln durchbrochen haben. Durch Pakte, Eide oder zufällige Resonanz mit übermächtigen Wesenheiten jenseits des sterblichen Horizonts zapfen sie Kräfte an, die selbst erfahrene Elementarmagier und Mesmer mit Misstrauen betrachten.</p>
+            <h4>MACHT AUS DEN TIEFEN NEBELN</h4>
+            <p>Während ein Gelehrter der Asura die Ley-Linien Tyrias vermisst und ihre Ströme mit akribischer Disziplin lenkt, folgt die Magie eines Nebelrufers völlig anderen Gesetzen. Er formt die magischen Ströme der Welt nicht aus eigener Kraft – sondern er hat die Kräfte unaussprechlicher Wesen aus den Nebeln nach Tyria eingeladen.</p>
+            <p class="indent">Jeder Nebelrufer trägt ein unsichtbares Band zu einer Entität aus der Hierarchie der Nebel in sich: einem gestürzten, eingekerkerten Gott aus den Abgründen der Unterwelt, einem unberechenbaren Nebelfürsten aus den emotionalen Strömungen des Äthers oder einem unbegreiflichen Bewusstsein aus der Äußeren Leere, vor dem einst selbst die Sechs Götter flohen. Wenn der Nebelrufer einen Zauber wirkt, öffnet er für einen Wimpernschlag einen Kanal und lässt die Essenz seines Schutzherren durch seinen eigenen Körper strömen. Diese fremdartige Macht zehrt an seiner sterblichen Hülle, erneuert sich jedoch nach einer kurzen Atempause so rasch, wie der Schutzherr neue Essenz durch das Band sendet.</p>
+            <h4>VERHEISSUNG UND PREIS</h4>
+            <p>Ein Pakt mit einer Macht der Nebel ist niemals ohne Folgen. Manche Nebelrufer haben ihren Schutzherrn gezielt gefunden – getrieben vom Hunger nach verschollenen Geheimnissen der Vergessenen, von Rachedurst nach dem Fall der Alt-Drachen oder dem Wunsch, den Fesseln ihres Schicksals zu entkommen. Andere stolpern unfreiwillig über die Schwelle: ein Paktierer der Abtei Durmand, der ein instabiles Fraktal zu tief erforschte; ein Reisender, der in einem Moment äußerster Verzweiflung die Aufmerksamkeit eines Nebelfürsten weckte; oder ein Überlebender eines Blutstein-Risses, in dessen Verstand sich ein Splitter der Äußeren Leere eingenistet hat.</p>
+            <p class="indent">Was der Schutzherr im Gegenzug verlangt, hängt ganz von seiner Natur ab. Ein verbannter Tyrann der Unterwelt fordert blutige Tribute oder das Schwächen uralter Siegel. Ein Nebelfürst verlangt gestohlene Erinnerungen, gelebte Ekstase oder das Einhalten seltsamer Eide. Und ein Bewusstsein der Äußeren Leere bemerkt seinen sterblichen Wirt vielleicht kaum – während dessen Verstand langsam beginnt, die Welt mit fremden Augen zu sehen.</p>
+            <h4>EINEN NEBELRUFER ERSCHAFFEN</h4>
+            <p>Wenn du einen Nebelrufer erschaffst, verbringe etwas Zeit damit, über deinen Schutzherrn und die Umstände eures Bundes nachzudenken. Was hat dich dazu gebracht, über die Grenzen Tyrias hinauszublicken? Hast du den Ruf aus Verzweiflung, Ehrgeiz oder reiner Neugier in die Nebel gesandt? Und war deine Bindung eine bewusste Entscheidung – oder hat dich etwas in der Dunkelheit gefunden, als du am verwundbarsten warst?</p>
+            <p class="indent">Überlege dir auch, wie euer Pakt deinen Alltag prägt. Verlangt dein Schutzherr bestimmte Aufgaben von dir, flüstert er dir in Träumen Rätsel zu oder zeigt sich eure Verbindung an deinem Körper – etwa durch schimmernde Nebeladern unter der Haut, einen Schatten, der sich leicht verzögert bewegt, oder Augen, in denen das Licht der Ley-Linien widerscheint?</p>
+            <h5>SCHNELLE ERSCHAFFUNG</h5>
+            <p>Du kannst schnell einen Nebelrufer erschaffen, indem du diesen Vorschlägen folgst: Wähle zunächst <strong>Charisma</strong> als dein höchstes Attribut, gefolgt von <strong>Konstitution</strong> (oder <strong>Geschicklichkeit</strong>, wenn du dich im Nahkampf mit dem Pakt der Klinge behaupten willst). Wähle als Nächstes einen passenden Hintergrund wie <em>Gelehrter</em> (etwa aus den Archiven der Abtei Durmand), <em>Scharlatan</em> oder <em>Einsiedler</em>. Entscheide dich schließlich für die Zaubertricks <em>Schauriger Schlag</em> und <em>Kalte Hand</em> sowie die Zauber des 1. Grades <em>Person bezaubern</em> und <em>Verwünschen</em>.</p>
+            <h3>KLASSENMERKMALE</h3>
+            <p>Als Nebelrufer erhältst du die folgenden Klassenmerkmale.</p>
+            <h5>TREFFERPUNKTE</h5>
+            <ul class="unstyled">
+                <li><strong>Trefferwürfel:</strong> 1W8 pro Stufe als Nebelrufer</li>
+                <li><strong>Trefferpunkte auf Stufe 1:</strong> 8 + Konstitutionsmodifikator</li>
+                <li><strong>Trefferpunkte auf höheren Stufen:</strong> 1W8 (oder 5) + Konstitutionsmodifikator pro Stufe als Nebelrufer nach der 1. Stufe</li>
+            </ul>
+            <h5>FERTIGKEITEN</h5>
+            <ul class="unstyled mb">
+                <li><strong>Rüstung:</strong> Leichte Rüstung</li>
+                <li><strong>Waffen:</strong> Einfache Waffen</li>
+                <li><strong>Werkzeuge:</strong> Keine</li>
+            </ul>
+            <ul class="unstyled">
+                <li><strong>Rettungswürfe:</strong> Weisheit, Charisma</li>
+                <li><strong>Fertigkeiten:</strong> Wähle zwei der folgenden: Arkane Kunde, Täuschen, Geschichte, Einschüchtern, Nachforschung, Naturkunde, Religion</li>
+            </ul>
+            <h5>AUSRÜSTUNG</h5>
+            <p>Du beginnst mit der folgenden Ausrüstung zusätzlich zu der, die dir durch deinen Hintergrund gewährt wird:</p>
+            <ul>
+                <li><em>(a)</em> eine leichte Armbrust und 20 Bolzen oder <em>(b)</em> eine einfache Waffe deiner Wahl</li>
+                <li><em>(a)</em> ein Komponentenbeutel oder <em>(b)</em> ein arkaner Fokus</li>
+                <li><em>(a)</em> ein Gelehrtenausrüstungspaket oder <em>(b)</em> ein Gewölbeausrüstungspaket</li>
+                <li>Lederrüstung, eine einfache Waffe deiner Wahl und zwei Dolche</li>
+            </ul>
+            <h5 class="caption">DER NEBELRUFER</h5>
+            <table class="class-features">
+                <thead>
+                    <tr>
+                        <td class="col-5">Stufe</td>
+                        <td class="left">Merkmale</td>
+                        <td class="col-10">Zaubertricks</td>
+                        <td class="col-10">Zauber</td>
+                        <td class="col-10">Zauberplätze</td>
+                        <td class="col-10">Grad der Plätze</td>
+                        <td class="col-10">Nebelflüstern</td>
+                    </tr>
+                </thead>
+                <tr><td> 1</td><td class="left">Nebel-Schutzherr (Otherworldly Patron), Paktmagie (Pact Magic)</td><td>2</td><td>2</td><td>1</td><td>1.</td><td>—</td></tr>
+                <tr><td> 2</td><td class="left">Nebelflüstern (Eldritch Invocations)</td><td>2</td><td>3</td><td>2</td><td>1.</td><td>2</td></tr>
+                <tr><td> 3</td><td class="left">Paktgabe (Pact Boon)</td><td>2</td><td>4</td><td>2</td><td>2.</td><td>2</td></tr>
+                <tr><td> 4</td><td class="left">Verbesserungsauswahl</td><td>3</td><td>5</td><td>2</td><td>2.</td><td>2</td></tr>
+                <tr><td> 5</td><td class="left">—</td><td>3</td><td>6</td><td>2</td><td>3.</td><td>3</td></tr>
+                <tr><td> 6</td><td class="left">Merkmal des Nebel-Schutzherrn</td><td>3</td><td>7</td><td>2</td><td>3.</td><td>3</td></tr>
+                <tr><td> 7</td><td class="left">—</td><td>3</td><td>8</td><td>2</td><td>4.</td><td>4</td></tr>
+                <tr><td> 8</td><td class="left">Verbesserungsauswahl</td><td>3</td><td>9</td><td>2</td><td>4.</td><td>4</td></tr>
+                <tr><td> 9</td><td class="left">—</td><td>3</td><td>10</td><td>2</td><td>5.</td><td>5</td></tr>
+                <tr><td>10</td><td class="left">Merkmal des Nebel-Schutzherrn</td><td>4</td><td>10</td><td>2</td><td>5.</td><td>5</td></tr>
+                <tr><td>11</td><td class="left">Mystisches Arkanum (6. Grad)</td><td>4</td><td>11</td><td>3</td><td>5.</td><td>5</td></tr>
+                <tr><td>12</td><td class="left">Verbesserungsauswahl</td><td>4</td><td>11</td><td>3</td><td>5.</td><td>6</td></tr>
+                <tr><td>13</td><td class="left">Mystisches Arkanum (7. Grad)</td><td>4</td><td>12</td><td>3</td><td>5.</td><td>6</td></tr>
+                <tr><td>14</td><td class="left">Merkmal des Nebel-Schutzherrn</td><td>4</td><td>12</td><td>3</td><td>5.</td><td>6</td></tr>
+                <tr><td>15</td><td class="left">Mystisches Arkanum (8. Grad)</td><td>4</td><td>13</td><td>3</td><td>5.</td><td>7</td></tr>
+                <tr><td>16</td><td class="left">Verbesserungsauswahl</td><td>4</td><td>13</td><td>3</td><td>5.</td><td>7</td></tr>
+                <tr><td>17</td><td class="left">Mystisches Arkanum (9. Grad)</td><td>4</td><td>14</td><td>4</td><td>5.</td><td>7</td></tr>
+                <tr><td>18</td><td class="left">—</td><td>4</td><td>14</td><td>4</td><td>5.</td><td>8</td></tr>
+                <tr><td>19</td><td class="left">Verbesserungsauswahl</td><td>4</td><td>15</td><td>4</td><td>5.</td><td>8</td></tr>
+                <tr><td>20</td><td class="left">Meister des Schleiers (Eldritch Master)</td><td>4</td><td>15</td><td>4</td><td>5.</td><td>8</td></tr>
+            </table>
+            <div element="ID_D4T_CLASS_FEATURE_WARLOCK_OTHERWORLDLY_PATRON"/>
+            <div element="ID_D4T_CLASS_FEATURE_WARLOCK_SPELLCASTING_WARLOCK_PACT_MAGIC"/>
+            <div element="ID_D4T_CLASS_FEATURE_WARLOCK_ELDRITCH_INVOCATIONS"/>
+            <div element="ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON"/>
+            <div element="ID_D4T_CLASS_FEATURE_WARLOCK_ABILITY_SCORE_IMPROVEMENT_WARLOCK"/>
+            <div element="ID_D4T_CLASS_FEATURE_WARLOCK_MYSTIC_ARCANUM"/>
+            <div element="ID_D4T_CLASS_FEATURE_WARLOCK_ELDRITCH_MASTER"/>
+        </description>
+        <sheet display="false">
+            <description>Ein Wirker okkulter Magie, dessen Macht aus einem Bund mit einer übermächtigen Entität der Tiefen Nebel entspringt.</description>
+        </sheet>
+        <setters>
+            <set name="short">Ein Wirker okkulter Magie, dessen Macht aus einem Bund mit einer übermächtigen Entität der Tiefen Nebel entspringt.</set>
+            <set name="hd">d8</set>
+        </setters>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_LIGHT_ARMOR" requirements="!ID_D4T_MULTICLASS_WARLOCK"/>
+            <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_WEAPONS" requirements="!ID_D4T_MULTICLASS_WARLOCK"/>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SAVINGTHROW_WISDOM" requirements="!ID_D4T_MULTICLASS_WARLOCK"/>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SAVINGTHROW_CHARISMA" requirements="!ID_D4T_MULTICLASS_WARLOCK"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_WARLOCK_PROFICIENCIES" level="1" requirements="!ID_D4T_MULTICLASS_WARLOCK"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_FEATURE_WARLOCK_OTHERWORLDLY_PATRON" level="1"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_FEATURE_WARLOCK_SPELLCASTING_WARLOCK_PACT_MAGIC" level="1"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_FEATURE_WARLOCK_ELDRITCH_INVOCATIONS" level="2"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON" level="3"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_FEATURE_WARLOCK_ABILITY_SCORE_IMPROVEMENT_WARLOCK" level="4"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_FEATURE_WARLOCK_MYSTIC_ARCANUM" level="11"/>
+            <grant type="Class Feature" id="ID_D4T_CLASS_FEATURE_WARLOCK_ELDRITCH_MASTER" level="20"/>
+        </rules>
+        <multiclass id="ID_D4T_MULTICLASS_WARLOCK">
+            <prerequisite>Charisma 13</prerequisite>
+            <requirements>[cha:13]</requirements>
+            <setters>
+                <set name="multiclass proficiencies">Leichte Rüstung, einfache Waffen</set>
+            </setters>
+            <rules>
+                <grant type="Grants" id="ID_INTERNAL_GRANT_MULTICLASS"/>
+                <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_LIGHT_ARMOR"/>
+                <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_MELEE_WEAPONS"/>
+            </rules>
+        </multiclass>
+    </element>
+
+    <!-- Fertigkeiten -->
+    <element name="Fertigkeiten (Nebelrufer)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_WARLOCK_PROFICIENCIES">
+        <description>
+            <p>Wähle zwei Fertigkeiten aus der folgenden Liste, in denen du geübt bist: Arkane Kunde, Täuschen, Geschichte, Einschüchtern, Nachforschung, Naturkunde, Religion.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Class Feature" name="Fertigkeiten" supports="Warlock-Proficiency" number="2" level="1"/>
+        </rules>
+    </element>
+    <element name="Arkane Kunde (Arcana)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_WARLOCK_PROFICIENCY_ARCANA">
+        <supports>Warlock-Proficiency</supports>
+        <description>
+            <p>Arkane Kunde steht für dein Wissen über Zauber, Ley-Linien, magische Relikte, die Tiefen Nebel und ihre fremdartigen Bewohner.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_ARCANA"/>
+        </rules>
+    </element>
+    <element name="Täuschen (Deception)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_WARLOCK_PROFICIENCY_DECEPTION">
+        <supports>Warlock-Proficiency</supports>
+        <description>
+            <p>Täuschen wird verwendet, um andere durch Lügen, Ablenkung, Vortäuschung oder Verstellung in die Irre zu führen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_DECEPTION"/>
+        </rules>
+    </element>
+    <element name="Geschichte (History)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_WARLOCK_PROFICIENCY_HISTORY">
+        <supports>Warlock-Proficiency</supports>
+        <description>
+            <p>Geschichte umfasst dein Wissen über historische Ereignisse, versunkene Reiche wie Orr, alte Dynastien, Kriege und vergessene Legenden Tyrias.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_HISTORY"/>
+        </rules>
+    </element>
+    <element name="Einschüchtern (Intimidation)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_WARLOCK_PROFICIENCY_INTIMIDATION">
+        <supports>Warlock-Proficiency</supports>
+        <description>
+            <p>Einschüchtern setzt Furcht, drohende Präsenz oder unheimliche Andeutungen ein, um andere zu einem bestimmten Verhalten zu bewegen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_INTIMIDATION"/>
+        </rules>
+    </element>
+    <element name="Nachforschung (Investigation)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_WARLOCK_PROFICIENCY_INVESTIGATION">
+        <supports>Warlock-Proficiency</supports>
+        <description>
+            <p>Nachforschung erlaubt dir, Spuren systematisch zu deuten, verborgene Zusammenhänge aufzudecken und verbotenes Wissen aus Schriften oder Ruinen zu entschlüsseln.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_INVESTIGATION"/>
+        </rules>
+    </element>
+    <element name="Naturkunde (Nature)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_WARLOCK_PROFICIENCY_NATURE">
+        <supports>Warlock-Proficiency</supports>
+        <description>
+            <p>Naturkunde steht für dein Wissen über Gelände, Flora, Fauna, Wetterphänomene und die natürlichen Kreisläufe Tyrias.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_NATURE"/>
+        </rules>
+    </element>
+    <element name="Religion (Religion)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_WARLOCK_PROFICIENCY_RELIGION">
+        <supports>Warlock-Proficiency</supports>
+        <description>
+            <p>Religion umfasst dein Wissen über die Sechs Götter, gefallene Gottheiten, uralte Kulte, Rituale, Symbolik und geheime Orden.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_RELIGION"/>
+        </rules>
+    </element>
+
+    <!-- Klassenmerkmale -->
+    <element name="Nebel-Schutzherr (Otherworldly Patron)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_OTHERWORLDLY_PATRON">
+        <description>
+            <p>Auf der 1. Stufe gehst du einen Bund mit einer übermächtigen Entität deiner Wahl aus den Tiefen Nebeln ein: dem <em>Gestürzten</em>, dem <em>Nebelfürsten</em> oder dem <em>Großen Alten</em>, die jeweils am Ende der Klassenbeschreibung näher erläutert werden.</p>
+            <p class="indent">Deine Wahl verleiht dir Merkmale auf der 1. Stufe sowie erneut auf der 6., 10. und 14. Stufe.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Archetype" name="Nebel-Schutzherr" supports="Otherworldly Patron"/>
+        </rules>
+    </element>
+
+    <element name="Paktmagie (Pact Magic)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_SPELLCASTING_WARLOCK_PACT_MAGIC">
+        <description>
+            <p>Deine okkulten Studien und die fremdartige Nebel-Essenz, die du über die Resonanz deines Paktes kanalisierst, verleihen dir die Fähigkeit, Zauber zu wirken.</p>
+            <h5>ZAUBERTRICKS</h5>
+            <p>Auf der 1. Stufe kennst du zwei Zaubertricks deiner Wahl aus der Zauberliste des Nebelrufers. Auf höheren Stufen erlernst du zusätzliche Zaubertricks deiner Wahl, wie in der Spalte „Zaubertricks“ der Klassentabelle angegeben.</p>
+            <h5>ZAUBERPLÄTZE</h5>
+            <p>Die Klassentabelle zeigt, wie viele Zauberplätze dir zur Verfügung stehen, um deine Nebelrufer-Zauber des 1. bis 5. Grades zu wirken. Die Tabelle zeigt zudem, welchen Grad diese Plätze besitzen – all deine Zauberplätze haben stets denselben Grad. Um einen deiner Nebelrufer-Zauber des 1. Grades oder höher zu wirken, musst du einen Zauberplatz verbrauchen. Du erhältst alle verbrauchten Zauberplätze zurück, wenn du eine kurze oder lange Rast beendest.</p>
+            <p class="indent">Wenn du beispielsweise die 5. Stufe erreicht hast, verfügst du über zwei Zauberplätze des 3. Grades. Um den Zauber <em>Hexenpfeil</em> des 1. Grades zu wirken, musst du einen dieser Plätze verbrauchen und wirkst ihn folglich als Zauber des 3. Grades.</p>
+            <h5>BEKANNTE ZAUBER DES 1. GRADES UND HÖHER</h5>
+            <p>Auf der 1. Stufe kennst du zwei Zauber des 1. Grades deiner Wahl aus der Zauberliste des Nebelrufers.</p>
+            <p class="indent">In der Spalte „Zauber“ der Klassentabelle siehst du, wann du weitere Nebelrufer-Zauber des 1. Grades oder höher erlernst. Jeder Zauber, den du wählst, darf keinen höheren Grad besitzen als den, der in der Spalte „Grad der Plätze“ für deine Stufe angegeben ist. Wenn du beispielsweise die 6. Stufe erreichst, erlernst du einen neuen Nebelrufer-Zauber, der vom 1., 2. oder 3. Grad sein kann.</p>
+            <p class="indent">Außerdem kannst du immer dann, wenn du eine Stufe in dieser Klasse aufsteigst, einen deiner bekannten Nebelrufer-Zauber wählen und ihn durch einen anderen Zauber aus der Zauberliste des Nebelrufers ersetzen, dessen Grad einem deiner Zauberplätze entsprechen muss.</p>
+            <h5>ZAUBERWIRK-ATTRIBUT</h5>
+            <p>Charisma ist dein Zauberattribut für deine Nebelrufer-Zauber, sodass du dein Charisma immer dann verwendest, wenn sich ein Zauber auf dein Zauberattribut bezieht. Zudem verwendest du deinen Charisma-Modifikator, um den Rettungswurf-SG für einen von dir gewirkten Nebelrufer-Zauber festzulegen und wenn du einen Zauberangriff ausführst.</p>
+            <center>
+                <p><strong>Rettungswurf-SG</strong> = 8 + dein Übungsbonus + dein Charisma-Modifikator</p>
+                <p><strong>Zauberangriffsmodifikator</strong> = dein Übungsbonus + dein Charisma-Modifikator</p>
+            </center>
+            <h5>ZAUBERFOKUS</h5>
+            <p>Du kannst einen arkanen Fokus als Zauberfokus für deine Nebelrufer-Zauber verwenden.</p>
+        </description>
+        <sheet display="false">
+            <description>Deine okkulten Studien und die über deinen Pakt kanalisierte Nebel-Essenz verleihen dir die Fähigkeit, Zauber zu wirken. Du verfügst über {{nebelrufer:spellcasting:slots:count}} Zauberplätze des {{nebelrufer:spellcasting:slot}}. Grades.</description>
+        </sheet>
+        <spellcasting name="Nebelrufer" ability="Charisma" allowReplace="true">
+            <list>Warlock</list>
+        </spellcasting>
+        <rules>
+            <!-- Paktmagie zählt bei Klassenkombinationen gesondert und nicht als regulärer Zauberwirker -->
+            <grant type="Grants" id="ID_INTERNAL_GRANT_MULTICLASS_SPELLCASTING_SLOTS_SOLO" requirements="ID_INTERNAL_GRANT_MULTICLASS"/>
+
+            <stat name="nebelrufer:spellcasting:slots:count" value="1" level="1"/>
+            <stat name="nebelrufer:spellcasting:slots:count" value="1" level="2"/>
+            <stat name="nebelrufer:spellcasting:slots:count" value="1" level="11"/>
+            <stat name="nebelrufer:spellcasting:slots:count" value="1" level="17"/>
+
+            <stat name="nebelrufer:spellcasting:slot" value="1" level="1"/>
+            <stat name="nebelrufer:spellcasting:slot" value="1" level="3"/>
+            <stat name="nebelrufer:spellcasting:slot" value="1" level="5"/>
+            <stat name="nebelrufer:spellcasting:slot" value="1" level="7"/>
+            <stat name="nebelrufer:spellcasting:slot" value="1" level="9"/>
+
+            <!-- Negativer Ausgleich, um niedrigere Zauberplätze beim Gradaufstieg abzulösen -->
+            <stat name="nebelrufer:spellcasting:slots:1" value="nebelrufer:spellcasting:slots:count" level="1"/>
+            <stat name="nebelrufer:spellcasting:slots:1" value="-nebelrufer:spellcasting:slots:count" level="3"/>
+            <stat name="nebelrufer:spellcasting:slots:2" value="nebelrufer:spellcasting:slots:count" level="3"/>
+            <stat name="nebelrufer:spellcasting:slots:2" value="-nebelrufer:spellcasting:slots:count" level="5"/>
+            <stat name="nebelrufer:spellcasting:slots:3" value="nebelrufer:spellcasting:slots:count" level="5"/>
+            <stat name="nebelrufer:spellcasting:slots:3" value="-nebelrufer:spellcasting:slots:count" level="7"/>
+            <stat name="nebelrufer:spellcasting:slots:4" value="nebelrufer:spellcasting:slots:count" level="7"/>
+            <stat name="nebelrufer:spellcasting:slots:4" value="-nebelrufer:spellcasting:slots:count" level="9"/>
+            <stat name="nebelrufer:spellcasting:slots:5" value="nebelrufer:spellcasting:slots:count" level="9"/>
+
+            <select type="Spell" name="Zaubertrick (Nebelrufer)" supports="$(spellcasting:list),0" level="1" number="2" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zaubertrick (Nebelrufer)" supports="$(spellcasting:list),0" level="4" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zaubertrick (Nebelrufer)" supports="$(spellcasting:list),0" level="10" spellcasting="Nebelrufer"/>
+
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="1" number="2" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="2" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="3" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="4" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="5" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="6" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="7" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="8" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="9" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="11" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="13" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="15" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="17" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Zauber (Nebelrufer)" supports="$(spellcasting:list),$(spellcasting:slots)" level="19" spellcasting="Nebelrufer"/>
+        </rules>
+    </element>
+
+    <element name="Nebelflüstern (Eldritch Invocations)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_ELDRITCH_INVOCATIONS">
+        <description>
+            <p>Bei deinen Studien verbotenen Wissens und durch die flüsternde Resonanz deines Nebel-Schutzherrn prägen sich Fragmente uralter Macht tief in deinen Verstand ein – das <em>Nebelflüstern</em>, das dir dauerhafte übernatürliche Fähigkeiten verleiht.</p>
+            <p class="indent">Auf der 2. Stufe erhältst du zwei Optionen des Nebelflüsterns deiner Wahl. Deine Auswahlmöglichkeiten sind am Ende der Klassenbeschreibung aufgeführt. Wenn du bestimmte Stufen als Nebelrufer erreichst, erhältst du weitere Optionen deiner Wahl, wie in der Spalte „Nebelflüstern“ der Klassentabelle angegeben.</p>
+            <p class="indent">Zudem kannst du immer dann, wenn du eine Stufe in dieser Klasse aufsteigst, eines deiner bekannten Nebelflüstern wählen und es durch ein anderes ersetzen, dessen Voraussetzungen du auf dieser Stufe erfüllst.</p>
+        </description>
+        <rules>
+            <select type="Class Feature" name="Nebelflüstern (Stufe 2)" supports="Eldritch Invocation" level="2" number="2"/>
+            <select type="Class Feature" name="Nebelflüstern (Stufe 5)" supports="Eldritch Invocation" level="5"/>
+            <select type="Class Feature" name="Nebelflüstern (Stufe 7)" supports="Eldritch Invocation" level="7"/>
+            <select type="Class Feature" name="Nebelflüstern (Stufe 9)" supports="Eldritch Invocation" level="9"/>
+            <select type="Class Feature" name="Nebelflüstern (Stufe 12)" supports="Eldritch Invocation" level="12"/>
+            <select type="Class Feature" name="Nebelflüstern (Stufe 15)" supports="Eldritch Invocation" level="15"/>
+            <select type="Class Feature" name="Nebelflüstern (Stufe 18)" supports="Eldritch Invocation" level="18"/>
+        </rules>
+    </element>
+
+    <element name="Paktgabe (Pact Boon)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON">
+        <description>
+            <p>Auf der 3. Stufe verleiht dir dein Nebel-Schutzherr eine dauerhafte Gabe als Zeichen eures Bundes. Du erhältst eines der folgenden Merkmale deiner Wahl.</p>
+            <h5 class="caption">PAKT DER KETTE</h5>
+            <p>Du erlernst den Zauber <em>Vertrauten finden</em> und kannst ihn als Ritual wirken. Der Zauber zählt nicht gegen die Anzahl der dir bekannten Zauber.</p>
+            <p class="indent">Wenn du den Zauber wirkst, kannst du eine der üblichen Tierformen für deinen Vertrauten wählen oder eine der folgenden besonderen Nebelformen: <strong>Schatten-Kobold</strong>, <strong>Fleischreißerin</strong>, <strong>Nebel-Wyrmling</strong> oder <strong>Irrlicht</strong>.</p>
+            <p class="indent">Außerdem kannst du, wenn du die Aktion <em>Angreifen</em> ausführst, auf einen deiner eigenen Angriffe verzichten, damit dein Vertrauter mithilfe seiner Reaktion einen eigenen Angriff ausführen kann.</p>
+            <h5 class="caption">PAKT DES FOLIANTEN</h5>
+            <p>Dein Schutzherr überreicht dir ein okkultes Grimoire – ein <em>Grimoire der Nebel</em> (auch <em>Buch der Schatten</em> oder <em>Schrifttafel der Vergessenen</em> genannt). Wenn du dieses Merkmal erhältst, wähle drei Zaubertricks aus den Zauberlisten beliebiger Klassen. Solange du das Buch bei dir trägst, kannst du diese Zaubertricks beliebig oft wirken. Sie zählen nicht gegen die Anzahl der dir bekannten Zaubertricks.</p>
+            <p class="indent">Solltest du dein Grimoire der Nebel verlieren, kannst du eine einstündige Zeremonie abhalten, um von deinem Schutzherrn einen Ersatz zu erhalten. Diese Zeremonie kann während einer kurzen oder langen Rast durchgeführt werden und zerstört das vorherige Buch. Wenn du stirbst, zerfällt das Buch zu Asche.</p>
+            <h5 class="caption">PAKT DER KLINGE</h5>
+            <p>Du kannst deine Aktion verwenden, um eine Paktwaffe aus kristallisierter Nebel-Essenz in deiner leeren Hand zu erschaffen. Du kannst jedes Mal, wenn du sie erschaffst, die Form bestimmen, die diese Nahkampfwaffe annimmt. Solange du sie führst, bist du mit ihr geübt. Diese Waffe gilt als magisch, um Resistenzen und Immunitäten gegen nichtmagische Angriffe und Schäden zu überwinden.</p>
+            <p class="indent">Deine Paktwaffe verschwindet, wenn sie sich 1 Minute lang oder länger mehr als 1,5m (5 feet) von dir entfernt befindet. Sie verschwindet ebenfalls, wenn du dieses Merkmal erneut einsetzt, wenn du die Waffe entlässt (keine Aktion erforderlich) oder wenn du stirbst.</p>
+            <p class="indent">Du kannst eine magische Waffe in deine Paktwaffe verwandeln, indem du ein besonderes Ritual durchführst, während du die Waffe hältst. Das Ritual dauert 1 Stunde und kann während einer kurzen Rast vollzogen werden. Anschließend kannst du die Waffe entlassen, wodurch sie in eine Nebeltasche außerhalb der materiellen Welt verbannt wird, und sie erscheint danach immer, wenn du deine Paktwaffe herbeirufst. Du kannst weder ein Artefakt noch eine empfindungsfähige Waffe auf diese Weise binden. Die Waffe hört auf, deine Paktwaffe zu sein, wenn du stirbst, wenn du das einstündige Ritual mit einer anderen Waffe vollziehst oder wenn du ein einstündiges Ritual durchführst, um die Bindung zu lösen. Befindet sich die Waffe beim Bruch der Bindung in der Nebeltasche, erscheint sie zu deinen Füßen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Class Feature" name="Paktgabe" supports="Pact Boon" level="3"/>
+        </rules>
+    </element>
+
+    <!-- Attributswerterhöhung -->
+    <element name="Verbesserungsauswahl (Ability Score Improvement)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_ABILITY_SCORE_IMPROVEMENT_WARLOCK">
+        <compendium display="false"/>
+        <description>
+            <p>Wenn du die 4. Stufe erreichst, und erneut auf der 8., 12., 16. und 19. Stufe, kannst du einen Attributswert deiner Wahl um 2 erhöhen oder zwei Attributswerte deiner Wahl um je 1 erhöhen. Wie üblich kannst du mit diesem Merkmal keinen Wert über 20 steigern.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Class Feature" name="Verbesserungsoption (Nebelrufer 4)" supports="Improvement Option,Warlock,4" level="4"/>
+            <select type="Class Feature" name="Verbesserungsoption (Nebelrufer 8)" supports="Improvement Option,Warlock,8" level="8"/>
+            <select type="Class Feature" name="Verbesserungsoption (Nebelrufer 12)" supports="Improvement Option,Warlock,12" level="12"/>
+            <select type="Class Feature" name="Verbesserungsoption (Nebelrufer 16)" supports="Improvement Option,Warlock,16" level="16"/>
+            <select type="Class Feature" name="Verbesserungsoption (Nebelrufer 19)" supports="Improvement Option,Warlock,19" level="19"/>
+        </rules>
+    </element>
+
+    <!-- Verbesserungsoptionen für Nebelrufer -->
+    <element name="Attributssteigerung" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_ABILITY_SCORE_WARLOCK_4">
+        <supports>Improvement Option,Warlock,4</supports>
+        <description>
+            <p>Erhöhe einen Attributswert deiner Wahl um 2 oder zwei Attributswerte deiner Wahl um je 1. Du kannst keinen Attributswert über 20 erhöhen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Ability Score Improvement" name="Attributssteigerung (Nebelrufer 4)" supports="ID_D4T_FEAT_ASI_STRENGTH|ID_D4T_FEAT_ASI_DEXTERITY|ID_D4T_FEAT_ASI_CONSTITUTION|ID_D4T_FEAT_ASI_INTELLIGENCE|ID_D4T_FEAT_ASI_WISDOM|ID_D4T_FEAT_ASI_CHARISMA" number="2"/>
+        </rules>
+    </element>
+    <element name="Talent auswählen" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_FEAT_WARLOCK_4">
+        <supports>Improvement Option,Warlock,4</supports>
+        <description>
+            <p>Wähle ein Talent deiner Wahl, dessen Voraussetzungen du erfüllst.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Feat" name="Ausgewähltes Talent (Nebelrufer 4)"/>
+        </rules>
+    </element>
+    <element name="Attributssteigerung" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_ABILITY_SCORE_WARLOCK_8">
+        <supports>Improvement Option,Warlock,8</supports>
+        <description>
+            <p>Erhöhe einen Attributswert deiner Wahl um 2 oder zwei Attributswerte deiner Wahl um je 1. Du kannst keinen Attributswert über 20 erhöhen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Ability Score Improvement" name="Attributssteigerung (Nebelrufer 8)" supports="ID_D4T_FEAT_ASI_STRENGTH|ID_D4T_FEAT_ASI_DEXTERITY|ID_D4T_FEAT_ASI_CONSTITUTION|ID_D4T_FEAT_ASI_INTELLIGENCE|ID_D4T_FEAT_ASI_WISDOM|ID_D4T_FEAT_ASI_CHARISMA" number="2"/>
+        </rules>
+    </element>
+    <element name="Talent auswählen" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_FEAT_WARLOCK_8">
+        <supports>Improvement Option,Warlock,8</supports>
+        <description>
+            <p>Wähle ein Talent deiner Wahl, dessen Voraussetzungen du erfüllst.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Feat" name="Ausgewähltes Talent (Nebelrufer 8)"/>
+        </rules>
+    </element>
+    <element name="Attributssteigerung" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_ABILITY_SCORE_WARLOCK_12">
+        <supports>Improvement Option,Warlock,12</supports>
+        <description>
+            <p>Erhöhe einen Attributswert deiner Wahl um 2 oder zwei Attributswerte deiner Wahl um je 1. Du kannst keinen Attributswert über 20 erhöhen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Ability Score Improvement" name="Attributssteigerung (Nebelrufer 12)" supports="ID_D4T_FEAT_ASI_STRENGTH|ID_D4T_FEAT_ASI_DEXTERITY|ID_D4T_FEAT_ASI_CONSTITUTION|ID_D4T_FEAT_ASI_INTELLIGENCE|ID_D4T_FEAT_ASI_WISDOM|ID_D4T_FEAT_ASI_CHARISMA" number="2"/>
+        </rules>
+    </element>
+    <element name="Talent auswählen" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_FEAT_WARLOCK_12">
+        <supports>Improvement Option,Warlock,12</supports>
+        <description>
+            <p>Wähle ein Talent deiner Wahl, dessen Voraussetzungen du erfüllst.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Feat" name="Ausgewähltes Talent (Nebelrufer 12)"/>
+        </rules>
+    </element>
+    <element name="Attributssteigerung" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_ABILITY_SCORE_WARLOCK_16">
+        <supports>Improvement Option,Warlock,16</supports>
+        <description>
+            <p>Erhöhe einen Attributswert deiner Wahl um 2 oder zwei Attributswerte deiner Wahl um je 1. Du kannst keinen Attributswert über 20 erhöhen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Ability Score Improvement" name="Attributssteigerung (Nebelrufer 16)" supports="ID_D4T_FEAT_ASI_STRENGTH|ID_D4T_FEAT_ASI_DEXTERITY|ID_D4T_FEAT_ASI_CONSTITUTION|ID_D4T_FEAT_ASI_INTELLIGENCE|ID_D4T_FEAT_ASI_WISDOM|ID_D4T_FEAT_ASI_CHARISMA" number="2"/>
+        </rules>
+    </element>
+    <element name="Talent auswählen" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_FEAT_WARLOCK_16">
+        <supports>Improvement Option,Warlock,16</supports>
+        <description>
+            <p>Wähle ein Talent deiner Wahl, dessen Voraussetzungen du erfüllst.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Feat" name="Ausgewähltes Talent (Nebelrufer 16)"/>
+        </rules>
+    </element>
+    <element name="Attributssteigerung" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_ABILITY_SCORE_WARLOCK_19">
+        <supports>Improvement Option,Warlock,19</supports>
+        <description>
+            <p>Erhöhe einen Attributswert deiner Wahl um 2 oder zwei Attributswerte deiner Wahl um je 1. Du kannst keinen Attributswert über 20 erhöhen.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Ability Score Improvement" name="Attributssteigerung (Nebelrufer 19)" supports="ID_D4T_FEAT_ASI_STRENGTH|ID_D4T_FEAT_ASI_DEXTERITY|ID_D4T_FEAT_ASI_CONSTITUTION|ID_D4T_FEAT_ASI_INTELLIGENCE|ID_D4T_FEAT_ASI_WISDOM|ID_D4T_FEAT_ASI_CHARISMA" number="2"/>
+        </rules>
+    </element>
+    <element name="Talent auswählen" type="Class Feature" source="DnD4Tyria" id="ID_D4T_IMPROVEMENT_OPTION_FEAT_WARLOCK_19">
+        <supports>Improvement Option,Warlock,19</supports>
+        <description>
+            <p>Wähle ein Talent deiner Wahl, dessen Voraussetzungen du erfüllst.</p>
+        </description>
+        <sheet display="false"/>
+        <rules>
+            <select type="Feat" name="Ausgewähltes Talent (Nebelrufer 19)"/>
+        </rules>
+    </element>
+
+    <element name="Mystisches Arkanum (Mystic Arcanum)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_MYSTIC_ARCANUM">
+        <description>
+            <p>Auf der 11. Stufe brennt dir dein Nebel-Schutzherr ein uraltes magisches Geheimnis – ein sogenanntes <em>Arkanum</em> – wie ein geistiges Blutstein-Fragment tief in deinen Verstand ein. Wähle einen Zauber des 6. Grades aus der Zauberliste des Nebelrufers als dieses Arkanum.</p>
+            <p class="indent">Du kannst deinen Arkanum-Zauber einmal wirken, ohne einen Zauberplatz zu verbrauchen. Du musst eine lange Rast beenden, bevor du ihn erneut auf diese Weise wirken kannst.</p>
+            <p class="indent">Auf höheren Stufen erhältst du weitere Nebelrufer-Zauber deiner Wahl, die du auf diese Weise wirken kannst: einen Zauber des 7. Grades auf der 13. Stufe, einen Zauber des 8. Grades auf der 15. Stufe und einen Zauber des 9. Grades auf der 17. Stufe. Du erhältst alle Anwendungen deines Mystischen Arkanums zurück, wenn du eine lange Rast beendest.</p>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst jeden deiner Arkanum-Zauber einmal pro langer Rast wirken, ohne einen Zauberplatz zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <select type="Spell" name="Arkanum-Zauber (Mystisches Arkanum)" supports="Warlock,6" level="11" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Arkanum-Zauber (Mystisches Arkanum)" supports="Warlock,7" level="13" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Arkanum-Zauber (Mystisches Arkanum)" supports="Warlock,8" level="15" spellcasting="Nebelrufer"/>
+            <select type="Spell" name="Arkanum-Zauber (Mystisches Arkanum)" supports="Warlock,9" level="17" spellcasting="Nebelrufer"/>
+        </rules>
+    </element>
+
+    <element name="Meister des Schleiers (Eldritch Master)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_ELDRITCH_MASTER">
+        <description>
+            <p>Auf der 20. Stufe kannst du tief in deine innere Nebel-Resonanz greifen und deinen Schutzherrn anrufen, um verbrauchte Zauberplätze rasch wiederherzustellen. Du kannst 1 Minute damit verbringen, den Schleier zu öffnen und deinen Schutzherrn um Macht zu ersuchen, wodurch du alle verbrauchten Zauberplätze deines Merkmals <em>Paktmagie</em> zurückerhältst. Sobald du Zauberplätze auf diese Weise wiederhergestellt hast, musst du eine lange Rast beenden, bevor du dieses Merkmal erneut einsetzen kannst.</p>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst 1 Minute damit verbringen, deinen Schutzherrn anzurufen, um alle verbrauchten Zauberplätze deiner Paktmagie zurückzuerhalten.</description>
+        </sheet>
+    </element>
+
+    <!-- Paktgaben (Pact Boons) -->
+    <element name="Pakt der Kette (Pact of the Chain)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_CHAIN">
+        <supports>Pact Boon</supports>
+        <description>
+            <p>Du erlernst den Zauber <em>Vertrauten finden</em> und kannst ihn als Ritual wirken. Der Zauber zählt nicht gegen die Anzahl der dir bekannten Zauber. Die Kette dieses Paktes bindet in beide Richtungen: Sie fesselt deinen Vertrauten an deinen Willen und vertieft zugleich dein eigenes Band zu deinem Nebel-Schutzherrn.</p>
+            <p class="indent">Wenn du den Zauber wirkst, kannst du eine der üblichen Tierformen für deinen Vertrauten wählen oder eine der folgenden besonderen Nebelformen: <strong>Schatten-Kobold</strong>, <strong>Fleischreißerin</strong>, <strong>Nebel-Wyrmling</strong> oder <strong>Irrlicht</strong>.</p>
+            <p class="indent">Außerdem kannst du, wenn du die Aktion <em>Angreifen</em> ausführst, auf einen deiner eigenen Angriffe verzichten, damit dein Vertrauter mithilfe seiner Reaktion einen eigenen Angriff ausführen kann.</p>
+        </description>
+        <sheet>
+            <description>Du kennst den Zauber Vertrauten finden (als Ritual wirkbar) und kannst neben gewöhnlichen Tierformen auch Schatten-Kobold, Fleischreißerin, Nebel-Wyrmling oder Irrlicht wählen. Wenn du die Aktion Angreifen ausführst, kannst du auf einen deiner Angriffe verzichten, damit dein Vertrauter mit seiner Reaktion einen Angriff ausführt.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_FIND_FAMILIAR" spellcasting="Nebelrufer"/>
+            <select type="Companion" name="Vertrauter (Pakt der Kette)" supports="Familiar||Familiar,Pact of the Chain"/>
+        </rules>
+    </element>
+
+    <element name="Pakt des Folianten (Pact of the Tome)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_TOME">
+        <supports>Pact Boon</supports>
+        <description>
+            <p>Dein Schutzherr überreicht dir ein okkultes Grimoire – ein <em>Grimoire der Nebel</em> (auch <em>Buch der Schatten</em> oder <em>Schrifttafel der Vergessenen</em> genannt). Wenn du dieses Merkmal erhältst, wähle drei Zaubertricks aus den Zauberlisten beliebiger Klassen (sie müssen nicht aus derselben Liste stammen). Solange du das Buch bei dir trägst, kannst du diese Zaubertricks beliebig oft wirken. Sie zählen nicht gegen die Anzahl der dir bekannten Zaubertricks. Falls sie nicht auf der Zauberliste des Nebelrufers stehen, gelten sie für dich dennoch als Nebelrufer-Zauber.</p>
+            <p class="indent">Solltest du dein Grimoire der Nebel verlieren, kannst du eine einstündige Zeremonie abhalten, um von deinem Schutzherrn einen Ersatz zu erhalten. Diese Zeremonie kann während einer kurzen oder langen Rast durchgeführt werden und zerstört das vorherige Buch. Wenn du stirbst, zerfällt das Buch zu Asche.</p>
+        </description>
+        <sheet>
+            <description>Dein Schutzherr verleiht dir ein Grimoire der Nebel mit drei zusätzlichen Zaubertricks beliebiger Klassen. Bei Verlust kannst du es in einer 1-stündigen Zeremonie (auch während einer kurzen oder langen Rast) ersetzen; das alte Buch wird zerstört. Bei deinem Tod zerfällt es zu Asche.</description>
+        </sheet>
+        <rules>
+            <select type="Spell" name="Zaubertrick (Pakt des Folianten)" supports="0" level="1" number="3" spellcasting="Nebelrufer"/>
+        </rules>
+    </element>
+
+    <element name="Pakt der Klinge (Pact of the Blade)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_BLADE">
+        <supports>Pact Boon</supports>
+        <description>
+            <p>Du kannst deine Aktion verwenden, um eine Paktwaffe aus kristallisierter Nebel-Essenz in deiner leeren Hand zu erschaffen. Du kannst jedes Mal, wenn du sie erschaffst, die Form bestimmen, die diese Nahkampfwaffe annimmt. Solange du sie führst, bist du mit ihr geübt. Diese Waffe gilt als magisch, um Resistenzen und Immunitäten gegen nichtmagische Angriffe und Schäden zu überwinden.</p>
+            <p class="indent">Deine Paktwaffe verschwindet, wenn sie sich 1 Minute lang oder länger mehr als 1,5m (5 feet) von dir entfernt befindet. Sie verschwindet ebenfalls, wenn du dieses Merkmal erneut einsetzt, wenn du die Waffe entlässt (keine Aktion erforderlich) oder wenn du stirbst.</p>
+            <p class="indent">Du kannst eine magische Waffe in deine Paktwaffe verwandeln, indem du ein besonderes Ritual durchführst, während du die Waffe hältst. Das Ritual dauert 1 Stunde und kann während einer kurzen Rast vollzogen werden. Anschließend kannst du die Waffe entlassen, wodurch sie in eine Nebeltasche außerhalb der materiellen Welt verbannt wird, und sie erscheint danach immer, wenn du deine Paktwaffe herbeirufst. Du kannst weder ein Artefakt noch eine empfindungsfähige Waffe auf diese Weise binden. Die Waffe hört auf, deine Paktwaffe zu sein, wenn du stirbst, wenn du das einstündige Ritual mit einer anderen Waffe vollziehst oder wenn du ein einstündiges Ritual durchführst, um die Bindung zu lösen. Befindet sich die Waffe beim Bruch der Bindung in der Nebeltasche, erscheint sie zu deinen Füßen.</p>
+        </description>
+        <sheet action="Action">
+            <description>Erschaffe eine magische Paktwaffe in deiner leeren Hand, mit der du geübt bist. Sie verschwindet, wenn sie sich 1 Minute lang mehr als 1,5m (5 feet) von dir entfernt, wenn du sie entlässt (keine Aktion), dieses Merkmal erneut einsetzt oder stirbst. Mit einem 1-stündigen Ritual kannst du eine magische Waffe (kein Artefakt, nicht empfindungsfähig) als Paktwaffe binden und in einer Nebeltasche verwahren.</description>
+        </sheet>
+    </element>
+
+    <!-- Nebelflüstern (Eldritch Invocations) -->
+    <element name="Qualvoller Schlag (Agonizing Blast)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_AGONIZING_BLAST">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>Zaubertrick Schauriger Schlag</prerequisite>
+        <requirements>ID_D4T_SPELL_ELDRITCH_BLAST</requirements>
+        <description>
+            <p><em>Voraussetzung: Zaubertrick Schauriger Schlag</em></p>
+            <p>Wenn du <em>Schauriger Schlag</em> wirkst, addiere deinen Charisma-Modifikator zu dem Schaden, den der Zauber bei einem Treffer verursacht.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_ELDRITCH_BLAST"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Wenn du Schauriger Schlag wirkst, addiere {{agonizing blast:damage}} zum Schaden bei einem Treffer.</description>
+        </sheet>
+        <rules>
+            <stat name="agonizing blast:damage" value="charisma:modifier" bonus="base"/>
+        </rules>
+    </element>
+
+    <element name="Rüstung aus Schatten (Armor of Shadows)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_ARMOR_OF_SHADOWS">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst <em>Magierrüstung</em> beliebig oft auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_MAGE_ARMOR"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Magierrüstung beliebig oft auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_MAGE_ARMOR"/>
+        </rules>
+    </element>
+
+    <element name="Schritt durch den Äther (Ascendant Step)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_ASCENDANT_STEP">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>9. Stufe</prerequisite>
+        <requirements>[level:9]</requirements>
+        <description>
+            <p><em>Voraussetzung: 9. Stufe</em></p>
+            <p>Du kannst <em>Schweben</em> beliebig oft auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_LEVITATE"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Schweben beliebig oft auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_LEVITATE"/>
+        </rules>
+    </element>
+
+    <element name="Sprache der Wildnis (Beast Speech)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_BEAST_SPEECH">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst <em>Mit Tieren sprechen</em> beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_SPEAK_WITH_ANIMALS"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Mit Tieren sprechen beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_SPEAK_WITH_ANIMALS"/>
+        </rules>
+    </element>
+
+    <element name="Betörender Einfluss (Beguiling Influence)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_BEGUILING_INFLUENCE">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du erhältst Übung in den Fertigkeiten <em>Täuschen</em> und <em>Überzeugen</em>.</p>
+        </description>
+        <sheet display="false">
+            <description>Du erhältst Übung in den Fertigkeiten Täuschen und Überzeugen.</description>
+        </sheet>
+        <rules>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_DECEPTION"/>
+            <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_PERSUASION"/>
+        </rules>
+    </element>
+
+    <element name="Gebietendes Nebelflüstern (Bewitching Whispers)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_BEWITCHING_WHISPERS">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>7. Stufe</prerequisite>
+        <requirements>[level:7]</requirements>
+        <description>
+            <p><em>Voraussetzung: 7. Stufe</em></p>
+            <p>Du kannst <em>Zwang</em> einmal mithilfe eines Nebelrufer-Zauberplatzes wirken. Du kannst dies erst wieder tun, nachdem du eine lange Rast beendet hast.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_COMPULSION"/>
+            </div>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst Zwang einmal mithilfe eines Nebelrufer-Zauberplatzes wirken.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_COMPULSION"/>
+        </rules>
+    </element>
+
+    <element name="Buch der Uralten Geheimnisse (Book of Ancient Secrets)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_BOOK_OF_ANCIENT_SECRETS">
+        <supports>Eldritch Invocation, Pact of the Tome</supports>
+        <prerequisite>Merkmal Pakt des Folianten</prerequisite>
+        <requirements>ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_TOME</requirements>
+        <description>
+            <p><em>Voraussetzung: Merkmal Pakt des Folianten</em></p>
+            <p>Du kannst nun magische Rituale in dein Grimoire der Nebel einschreiben. Wähle zwei Zauber des 1. Grades mit dem Merkmal <em>Ritual</em> aus den Zauberlisten beliebiger Klassen (sie müssen nicht aus derselben Liste stammen). Die Zauber erscheinen in deinem Buch und zählen nicht gegen die Anzahl der dir bekannten Zauber. Solange du dein Grimoire der Nebel in der Hand hältst, kannst du die gewählten Zauber als Rituale wirken. Du kannst sie ausschließlich als Rituale wirken, sofern du sie nicht auf andere Weise erlernt hast. Außerdem kannst du jeden dir bekannten Nebelrufer-Zauber als Ritual wirken, falls er das Merkmal <em>Ritual</em> besitzt.</p>
+            <p class="indent">Auf deinen Abenteuern kannst du weitere Ritualzauber in dein Grimoire der Nebel übertragen. Wenn du einen solchen Zauber findest, kannst du ihn in dein Buch aufnehmen, sofern sein Grad gleich oder niedriger ist als die Hälfte deiner Nebelrufer-Stufe (aufgerundet) und du die nötige Zeit für die Abschrift aufbringen kannst. Pro Zaubergrad dauert das Übertragen 2 Stunden und kostet 50 GM für die seltenen Tinten, die zum Einschreiben erforderlich sind.</p>
+        </description>
+        <sheet>
+            <description>Mit deinem Grimoire der Nebel in der Hand kannst du die gewählten Ritualzauber (sowie bekannte Nebelrufer-Ritualzauber) als Rituale wirken. Auf Abenteuern kannst du gefundene Ritualzauber bis Grad {{level:nebelrufer:half:up}} in dein Grimoire übertragen (2 Stunden und 50 GM pro Zaubergrad).</description>
+        </sheet>
+        <rules>
+            <select type="Spell" name="Buch der Uralten Geheimnisse" supports="1,Ritual" number="2" spellcasting="Nebelrufer"/>
+        </rules>
+    </element>
+
+    <element name="Ketten der Unterwelt (Chains of Carceri)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_CHAINS_OF_CARCERI">
+        <supports>Eldritch Invocation, Pact of the Chain</supports>
+        <prerequisite>15. Stufe, Merkmal Pakt der Kette</prerequisite>
+        <requirements>[level:15],ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_CHAIN</requirements>
+        <description>
+            <p><em>Voraussetzung: 15. Stufe, Merkmal Pakt der Kette</em></p>
+            <p>Du kannst <em>Monster festhalten</em> beliebig oft auf einen Himmlischen, einen Unhold oder einen Elementar wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen. Du musst eine lange Rast beenden, bevor du dieses Nebelflüstern erneut auf dieselbe Kreatur anwenden kannst.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_HOLD_MONSTER"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Monster festhalten beliebig oft auf einen Himmlischen, Unhold oder Elementar ohne Zauberplatz und Materialkomponenten wirken (1/Lange Rast pro Kreatur).</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_HOLD_MONSTER"/>
+        </rules>
+    </element>
+
+    <element name="Blick in die Finsternis (Devil’s Sight)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_DEVILS_SIGHT">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst sowohl in nichtmagischer als auch in magischer Dunkelheit bis zu einer Entfernung von 36m (120 feet) normal sehen.</p>
+        </description>
+        <sheet>
+            <description>Du kannst in normaler und magischer Dunkelheit bis zu einer Entfernung von 36m (120 feet) normal sehen.</description>
+        </sheet>
+    </element>
+
+    <element name="Wort der Verwirrung (Dreadful Word)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_DREADFUL_WORD">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>7. Stufe</prerequisite>
+        <requirements>[level:7]</requirements>
+        <description>
+            <p><em>Voraussetzung: 7. Stufe</em></p>
+            <p>Du kannst <em>Verwirrung</em> einmal mithilfe eines Nebelrufer-Zauberplatzes wirken. Du kannst dies erst wieder tun, nachdem du eine lange Rast beendet hast.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_CONFUSION"/>
+            </div>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst Verwirrung einmal mithilfe eines Nebelrufer-Zauberplatzes wirken.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_CONFUSION"/>
+        </rules>
+    </element>
+
+    <element name="Nebelsicht (Eldritch Sight)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_ELDRITCH_SIGHT">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst <em>Magie entdecken</em> beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_DETECT_MAGIC"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Magie entdecken beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_DETECT_MAGIC"/>
+        </rules>
+    </element>
+
+    <element name="Schauriger Speer (Eldritch Spear)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_ELDRITCH_SPEAR">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>Zaubertrick Schauriger Schlag</prerequisite>
+        <requirements>ID_D4T_SPELL_ELDRITCH_BLAST</requirements>
+        <description>
+            <p><em>Voraussetzung: Zaubertrick Schauriger Schlag</em></p>
+            <p>Wenn du <em>Schauriger Schlag</em> wirkst, beträgt seine Reichweite 90m (300 feet).</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_ELDRITCH_BLAST"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Wenn du Schauriger Schlag wirkst, beträgt seine Reichweite 90m (300 feet).</description>
+        </sheet>
+        <rules>
+            <!-- implement alter spell: <stat target="ID_D4T_SPELL_ELDRITCH_BLAST" field="range" value="300 feet" />-->
+        </rules>
+    </element>
+
+    <element name="Augen des Runenbewahrers (Eyes of the Rune Keeper)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_EYES_OF_THE_RUNEKEEPER">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst jede geschriebene Schrift lesen.</p>
+        </description>
+        <sheet>
+            <description>Du kannst jede geschriebene Schrift lesen.</description>
+        </sheet>
+    </element>
+
+    <element name="Zähigkeit der Qual (Fiendish Vigor)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_FIENDISH_VIGOR">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst <em>Falsches Leben</em> beliebig oft als Zauber des 1. Grades auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_FALSE_LIFE"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Falsches Leben (1. Grad) beliebig oft auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_FALSE_LIFE"/>
+        </rules>
+    </element>
+
+    <element name="Blick zweier Geister (Gaze of Two Minds)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_GAZE_OF_TWO_MINDS">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst deine Aktion verwenden, um einen willigen Humanoiden zu berühren und bis zum Ende deines nächsten Zuges durch seine Sinne wahrzunehmen. Solange sich die Kreatur auf derselben Existenzebene befindet wie du, kannst du in den folgenden Zügen jeweils deine Aktion aufwenden, um diese Verbindung aufrechtzuerhalten und die Dauer bis zum Ende deines nächsten Zuges zu verlängern. Während du durch die Sinne der anderen Kreatur wahrnimmst, profitierst du von allen besonderen Sinnen, über die sie verfügt, bist jedoch gegenüber deiner eigenen Umgebung blind und taub.</p>
+        </description>
+        <sheet action="Action">
+            <description>Berühre einen willigen Humanoiden, um bis zum Ende deines nächsten Zuges durch seine Sinne wahrzunehmen (mit Aktion verlängerbar, solange auf derselben Existenzebene). Du nutzt seine besonderen Sinne, bist aber gegenüber deiner eigenen Umgebung blind und taub.</description>
+        </sheet>
+    </element>
+
+    <element name="Lebenszehrer (Lifedrinker)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_LIFEDRINKER">
+        <supports>Eldritch Invocation, Pact of the Blade</supports>
+        <prerequisite>12. Stufe, Merkmal Pakt der Klinge</prerequisite>
+        <requirements>[level:12],ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_BLADE</requirements>
+        <description>
+            <p><em>Voraussetzung: 12. Stufe, Merkmal Pakt der Klinge</em></p>
+            <p>Wenn du eine Kreatur mit deiner Paktwaffe triffst, erleidet die Kreatur zusätzlichen nekrotischen Schaden in Höhe deines Charisma-Modifikators (mindestens 1).</p>
+        </description>
+        <sheet>
+            <description>Wenn du eine Kreatur mit deiner Paktwaffe triffst, erleidet sie {{lifedrinker:damage}} zusätzlichen nekrotischen Schaden.</description>
+        </sheet>
+        <rules>
+            <stat name="lifedrinker:damage" value="1" bonus="modifier"/>
+            <stat name="lifedrinker:damage" value="charisma:modifier" bonus="modifier"/>
+        </rules>
+    </element>
+
+    <element name="Maske der vielen Gesichter (Mask of Many Faces)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_MASK_OF_MANY_FACES">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst <em>Selbstverkleidung</em> beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_DISGUISE_SELF"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Selbstverkleidung beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_DISGUISE_SELF"/>
+        </rules>
+    </element>
+
+    <element name="Meister der tausend Gestalten (Master of Myriad Forms)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_MASTER_OF_MYRIAD_FORMS">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>15. Stufe</prerequisite>
+        <requirements>[level:15]</requirements>
+        <description>
+            <p><em>Voraussetzung: 15. Stufe</em></p>
+            <p>Du kannst <em>Gestalt verändern</em> beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_ALTER_SELF"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Gestalt verändern beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_ALTER_SELF"/>
+        </rules>
+    </element>
+
+    <element name="Diener der Urgewalten (Minions of Chaos)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_MINIONS_OF_CHAOS">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>9. Stufe</prerequisite>
+        <requirements>[level:9]</requirements>
+        <description>
+            <p><em>Voraussetzung: 9. Stufe</em></p>
+            <p>Du kannst <em>Elementar beschwören</em> einmal mithilfe eines Nebelrufer-Zauberplatzes wirken. Du kannst dies erst wieder tun, nachdem du eine lange Rast beendet hast.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_CONJURE_ELEMENTAL"/>
+            </div>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst Elementar beschwören einmal mithilfe eines Nebelrufer-Zauberplatzes wirken.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_CONJURE_ELEMENTAL"/>
+        </rules>
+    </element>
+
+    <element name="Verstand vernebeln (Mire the Mind)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_MIRE_THE_MIND">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>5. Stufe</prerequisite>
+        <requirements>[level:5]</requirements>
+        <description>
+            <p><em>Voraussetzung: 5. Stufe</em></p>
+            <p>Du kannst <em>Verlangsamen</em> einmal mithilfe eines Nebelrufer-Zauberplatzes wirken. Du kannst dies erst wieder tun, nachdem du eine lange Rast beendet hast.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_SLOW"/>
+            </div>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst Verlangsamen einmal mithilfe eines Nebelrufer-Zauberplatzes wirken.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_SLOW"/>
+        </rules>
+    </element>
+
+    <element name="Nebelvisionen (Misty Visions)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_MISTY_VISIONS">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst <em>Lautloses Bild</em> beliebig oft wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_SILENT_IMAGE"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Lautloses Bild beliebig oft wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_SILENT_IMAGE"/>
+        </rules>
+    </element>
+
+    <element name="Eins mit den Schatten (One with Shadows)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_ONE_WITH_SHADOWS">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>5. Stufe</prerequisite>
+        <requirements>[level:5]</requirements>
+        <description>
+            <p><em>Voraussetzung: 5. Stufe</em></p>
+            <p>Wenn du dich in einem Bereich mit dämmrigem Licht oder Dunkelheit befindest, kannst du deine Aktion verwenden, um unsichtbar zu werden, bis du dich bewegst oder eine Aktion oder Reaktion ausführst.</p>
+        </description>
+        <sheet action="Action">
+            <description>In dämmrigem Licht oder Dunkelheit kannst du unsichtbar werden, bis du dich bewegst oder eine Aktion oder Reaktion ausführst.</description>
+        </sheet>
+    </element>
+
+    <element name="Überweltlicher Sprung (Otherworldly Leap)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_OTHERWORLDLY_LEAP">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>9. Stufe</prerequisite>
+        <requirements>[level:9]</requirements>
+        <description>
+            <p><em>Voraussetzung: 9. Stufe</em></p>
+            <p>Du kannst <em>Springen</em> beliebig oft auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_JUMP"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Springen beliebig oft auf dich selbst wirken, ohne einen Zauberplatz oder Materialkomponenten zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_JUMP"/>
+        </rules>
+    </element>
+
+    <element name="Zurückstoßender Schlag (Repelling Blast)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_REPELLING_BLAST">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>Zaubertrick Schauriger Schlag</prerequisite>
+        <requirements>ID_D4T_SPELL_ELDRITCH_BLAST</requirements>
+        <description>
+            <p><em>Voraussetzung: Zaubertrick Schauriger Schlag</em></p>
+            <p>Wenn du eine Kreatur mit <em>Schauriger Schlag</em> triffst, kannst du sie bis zu 3m (10 feet) in gerader Linie von dir wegstoßen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_ELDRITCH_BLAST"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Wenn du eine Kreatur mit Schauriger Schlag triffst, kannst du sie bis zu 3m (10 feet) in gerader Linie von dir wegstoßen.</description>
+        </sheet>
+    </element>
+
+    <element name="Former des Fleisches (Sculptor of Flesh)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_SCULPTOR_OF_FLESH">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>7. Stufe</prerequisite>
+        <requirements>[level:7]</requirements>
+        <description>
+            <p><em>Voraussetzung: 7. Stufe</em></p>
+            <p>Du kannst <em>Polymorph</em> einmal mithilfe eines Nebelrufer-Zauberplatzes wirken. Du kannst dies erst wieder tun, nachdem du eine lange Rast beendet hast.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_POLYMORPH"/>
+            </div>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst Polymorph einmal mithilfe eines Nebelrufer-Zauberplatzes wirken.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_POLYMORPH"/>
+        </rules>
+    </element>
+
+    <element name="Zeichen des Unheils (Sign of Ill Omen)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_SIGN_OF_ILL_OMEN">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>5. Stufe</prerequisite>
+        <requirements>[level:5]</requirements>
+        <description>
+            <p><em>Voraussetzung: 5. Stufe</em></p>
+            <p>Du kannst <em>Fluch</em> einmal mithilfe eines Nebelrufer-Zauberplatzes wirken. Du kannst dies erst wieder tun, nachdem du eine lange Rast beendet hast.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_BESTOW_CURSE"/>
+            </div>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst Fluch einmal mithilfe eines Nebelrufer-Zauberplatzes wirken.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_BESTOW_CURSE"/>
+        </rules>
+    </element>
+
+    <element name="Dieb der fünf Schicksale (Thief of Five Fates)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_THIEF_OF_FIVE_FATES">
+        <supports>Eldritch Invocation</supports>
+        <description>
+            <p>Du kannst <em>Verderben</em> einmal mithilfe eines Nebelrufer-Zauberplatzes wirken. Du kannst dies erst wieder tun, nachdem du eine lange Rast beendet hast.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_BANE"/>
+            </div>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Du kannst Verderben einmal mithilfe eines Nebelrufer-Zauberplatzes wirken.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_BANE"/>
+        </rules>
+    </element>
+
+    <element name="Durstige Klinge (Thirsting Blade)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_THIRSTING_BLADE">
+        <supports>Eldritch Invocation, Pact of the Blade</supports>
+        <prerequisite>5. Stufe, Merkmal Pakt der Klinge</prerequisite>
+        <requirements>[level:5],ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_BLADE</requirements>
+        <description>
+            <p><em>Voraussetzung: 5. Stufe, Merkmal Pakt der Klinge</em></p>
+            <p>Du kannst in deinem Zug immer dann zweimal statt einmal mit deiner Paktwaffe angreifen, wenn du die Aktion <em>Angreifen</em> ausführst.</p>
+        </description>
+        <sheet>
+            <description>Du kannst mit deiner Paktwaffe zweimal statt einmal angreifen, wenn du in deinem Zug die Aktion Angreifen ausführst.</description>
+        </sheet>
+    </element>
+
+    <element name="Visionen ferner Reiche (Visions of Distant Realms)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_VISIONS_OF_DISTANT_REALMS">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>15. Stufe</prerequisite>
+        <requirements>[level:15]</requirements>
+        <description>
+            <p><em>Voraussetzung: 15. Stufe</em></p>
+            <p>Du kannst <em>Arkanes Auge</em> beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_ARCANE_EYE"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Arkanes Auge beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_ARCANE_EYE"/>
+        </rules>
+    </element>
+
+    <element name="Stimme des Paktmeisters (Voice of the Chain Master)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_VOICE_OF_THE_CHAIN_MASTER">
+        <supports>Eldritch Invocation, Pact of the Chain</supports>
+        <prerequisite>Merkmal Pakt der Kette</prerequisite>
+        <requirements>ID_D4T_CLASS_FEATURE_WARLOCK_PACT_BOON_PACT_OF_THE_CHAIN</requirements>
+        <description>
+            <p><em>Voraussetzung: Merkmal Pakt der Kette</em></p>
+            <p>Du kannst telepathisch mit deinem Vertrauten kommunizieren und durch seine Sinne wahrnehmen, solange ihr euch auf derselben Existenzebene befindet. Darüber hinaus kannst du, während du durch die Sinne deines Vertrauten wahrnimmst, auch mit deiner eigenen Stimme durch ihn sprechen – selbst wenn dein Vertrauter normalerweise nicht sprechen kann.</p>
+        </description>
+        <sheet>
+            <description>Kommuniziere telepathisch mit deinem Vertrauten und nimm durch seine Sinne wahr, solange ihr auf derselben Existenzebene seid. Du kannst dabei mit deiner eigenen Stimme durch ihn sprechen.</description>
+        </sheet>
+    </element>
+
+    <element name="Flüstern der Toten (Whispers of the Grave)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_WHISPERS_OF_THE_GRAVE">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>9. Stufe</prerequisite>
+        <requirements>[level:9]</requirements>
+        <description>
+            <p><em>Voraussetzung: 9. Stufe</em></p>
+            <p>Du kannst <em>Mit Toten sprechen</em> beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</p>
+            <div class="reference">
+                <div element="ID_D4T_SPELL_SPEAK_WITH_DEAD"/>
+            </div>
+        </description>
+        <sheet>
+            <description>Du kannst Mit Toten sprechen beliebig oft wirken, ohne einen Zauberplatz zu verbrauchen.</description>
+        </sheet>
+        <rules>
+            <grant type="Spell" id="ID_D4T_SPELL_SPEAK_WITH_DEAD"/>
+        </rules>
+    </element>
+
+    <element name="Schleiersicht (Witch Sight)" type="Class Feature" source="DnD4Tyria" id="ID_D4T_CLASS_FEATURE_ELDRITCH_INVOCATION_WITCH_SIGHT">
+        <supports>Eldritch Invocation</supports>
+        <prerequisite>15. Stufe</prerequisite>
+        <requirements>[level:15]</requirements>
+        <description>
+            <p><em>Voraussetzung: 15. Stufe</em></p>
+            <p>Du kannst die wahre Gestalt jedes Gestaltwandlers sowie jeder Kreatur erkennen, die durch Illusions- oder Verwandlungsmagie verborgen ist, solange sich die Kreatur innerhalb von 9m (30 feet) um dich herum und in deiner Sichtlinie befindet.</p>
+        </description>
+        <sheet>
+            <description>Du siehst die wahre Gestalt von Gestaltwandlern und durch Illusions- oder Verwandlungsmagie verborgenen Kreaturen innerhalb von 9m (30 feet) in Sichtlinie.</description>
+        </sheet>
+    </element>
+
+    <!-- Subklasse 1: Der Gestürzte (The Fiend) -->
+    <element name="Der Gestürzte (The Fiend)" type="Archetype" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_OTHERWORLDLY_PATRON_FIEND">
+        <supports>Otherworldly Patron</supports>
+        <description>
+            <p>Du bist einen Pakt mit einer verbannten Macht aus den finstersten Abgründen der Unterwelt oder dem Reich der Qual eingegangen – einem gestürzten Gott, einem vergessenen Nebel-Eroberer oder einem eingekerkerten Tyrannen der Tiefe, dessen Ziele zerstörerisch und selbstsüchtig sind, selbst wenn du gegen seinen Willen ankämpfst. Hinter uralten Siegeln gefangen, nutzen diese Wesen sterbliche Nebelrufer als Schlüsselloch in die Welt Tyrias, um ihre Ketten zu schwächen, Seelenessenz zu ernten und ihren Zorn erneut auf die Sterblichen loszulassen. Zu den Mächten, die stark genug für einen solchen Pakt sind, zählen der gestürzte Todesgott Dhuum in seiner Halle der Ketten, nachhallende Echos von Abaddons verderbter Macht sowie uralte Dämonenfürsten und Kriegsherren der Qual.</p>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_FIEND_EXPANDED_SPELL_LIST"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_FIEND_DARKONESBLESSING"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_FIEND_DARKONESOWNLUCK"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_FIEND_FIENDISH_RESILIENCE"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_FIEND_HURL_THROUGH_HELL"/>
+        </description>
+        <sheet display="false">
+            <description>Du bist einen Pakt mit einem gestürzten, eingekerkerten Herrscher der Unterwelt oder des Reichs der Qual eingegangen.</description>
+        </sheet>
+        <rules>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_EXPANDED_SPELL_LIST" level="1"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_DARKONESBLESSING" level="1"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_DARKONESOWNLUCK" level="6"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_FIENDISH_RESILIENCE" level="10"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_HURL_THROUGH_HELL" level="14"/>
+        </rules>
+    </element>
+
+    <element name="Erweiterte Zauberliste (Expanded Spell List)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_EXPANDED_SPELL_LIST">
+        <description>
+            <p>Der Gestürzte erlaubt es dir, aus einer erweiterten Zauberliste zu wählen, wenn du einen Nebelrufer-Zauber erlernst. Die folgenden Zauber werden für dich der Zauberliste des Nebelrufers hinzugefügt.</p>
+            <h5 class="caption">ERWEITERTE ZAUBER DES GESTÜRZTEN</h5>
+            <table>
+                <thead>
+                    <tr><td>Zaubergrad</td><td>Zauber</td></tr>
+                </thead>
+                <tr><td>1.</td><td><em>Brennende Hände, Befehl</em></td></tr>
+                <tr><td>2.</td><td><em>Blindheit/Taubheit, Sengender Strahl</em></td></tr>
+                <tr><td>3.</td><td><em>Feuerball, Stinkende Wolke</em></td></tr>
+                <tr><td>4.</td><td><em>Feuerschild, Feuerwand</em></td></tr>
+                <tr><td>5.</td><td><em>Flammenschlag, Weihen</em></td></tr>
+            </table>
+        </description>
+        <sheet display="false">
+            <description>Der Gestürzte erweitert deine Zauberliste des Nebelrufers um zusätzliche Zauber.</description>
+        </sheet>
+        <spellcasting name="Nebelrufer" extend="true">
+            <extend>ID_D4T_SPELL_BURNING_HANDS</extend>
+            <extend>ID_D4T_SPELL_COMMAND</extend>
+            <extend>ID_D4T_SPELL_BLINDNESS_DEAFNESS</extend>
+            <extend>ID_D4T_SPELL_SCORCHING_RAY</extend>
+            <extend>ID_D4T_SPELL_FIREBALL</extend>
+            <extend>ID_D4T_SPELL_STINKING_CLOUD</extend>
+            <extend>ID_D4T_SPELL_FIRE_SHIELD</extend>
+            <extend>ID_D4T_SPELL_WALL_OF_FIRE</extend>
+            <extend>ID_D4T_SPELL_FLAME_STRIKE</extend>
+            <extend>ID_D4T_SPELL_HALLOW</extend>
+        </spellcasting>
+    </element>
+
+    <element name="Segen des Gestürzten (Dark One’s Blessing)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_DARKONESBLESSING">
+        <description>
+            <p>Ab der 1. Stufe entziehst du einer feindlichen Kreatur, die du auf 0 Trefferpunkte reduzierst, ihre verbliebene Lebens- und Nebelessenz, um deinen eingekerkerten Schutzherrn zu nähren. Im Gegenzug erhältst du temporäre Trefferpunkte in Höhe deines Charisma-Modifikators + deiner Nebelrufer-Stufe (mindestens 1).</p>
+        </description>
+        <sheet>
+            <description>Wenn du eine feindliche Kreatur auf 0 TP reduzierst, erhältst du {{dark ones blessing:temp hp}} temporäre TP (mindestens 1).</description>
+        </sheet>
+        <rules>
+            <stat name="dark ones blessing:temp hp" value="charisma:modifier"/>
+            <stat name="dark ones blessing:temp hp" value="level:nebelrufer"/>
+        </rules>
+    </element>
+
+    <element name="Fügung des Verbannten (Dark One’s Own Luck)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_DARKONESOWNLUCK">
+        <description>
+            <p>Ab der 6. Stufe kannst du deinen Schutzherrn anrufen, sodass er aus seinem Nebel-Kerker in die Fäden des Schicksals eingreift. Wenn du eine Attributsprobe oder einen Rettungswurf ablegst, kannst du dieses Merkmal nutzen, um 1W10 zu deinem Wurf zu addieren. Du kannst dich dafür entscheiden, nachdem du das Ergebnis des ursprünglichen Wurfs gesehen hast, jedoch bevor dessen Auswirkungen eintreten.</p>
+            <p class="indent">Sobald du dieses Merkmal eingesetzt hast, kannst du es erst wieder nutzen, nachdem du eine kurze oder lange Rast beendet hast.</p>
+        </description>
+        <sheet usage="1/Short Rest">
+            <description>Wenn du eine Attributsprobe oder einen Rettungswurf ablegst, kannst du 1W10 zu deinem Wurf addieren (nach dem Wurf, vor den Auswirkungen).</description>
+        </sheet>
+    </element>
+
+    <element name="Zähigkeit der Unterwelt (Fiendish Resilience)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_FIENDISH_RESILIENCE">
+        <description>
+            <p>Ab der 10. Stufe härtet die Essenz der verbannten Reiche deinen Körper ab. Immer wenn du eine kurze oder lange Rast beendest, kannst du eine Schadensart wählen. Du erhältst Resistenz gegen diese Schadensart, bis du mit diesem Merkmal eine andere wählst. Schaden durch magische Waffen oder Silberwaffen ignoriert diese Resistenz.</p>
+        </description>
+        <sheet>
+            <description>Wähle nach jeder kurzen oder langen Rast eine Schadensart, gegen die du Resistenz erhältst. Magische Waffen und Silberwaffen ignorieren diese Resistenz.</description>
+        </sheet>
+    </element>
+
+    <element name="Sturz durch die Qual (Hurl Through Hell)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_FIEND_HURL_THROUGH_HELL">
+        <description>
+            <p>Ab der 14. Stufe kannst du eine Kreatur, die du mit einem Angriff triffst, durch einen Riss im Äther schleudern. Das Ziel verschwindet augenblicklich aus Tyria und stürzt durch die albtraumhaften Abgründe des Reichs der Qual und die finsteren Kerker der Gestürzten.</p>
+            <p class="indent">Am Ende deines nächsten Zuges kehrt das Ziel auf das Feld zurück, das es zuvor besetzt hat (oder auf das nächste unbesetzte Feld). Handelt es sich bei dem Ziel nicht um einen Unhold (oder eine Kreatur der Tiefen Nebel), erleidet es 10W10 psychischen Schaden, während sein Verstand unter den Schrecken dieser verbannten Domäne zerbricht.</p>
+            <p class="indent">Nach dem Einsatz musst du eine lange Rast beenden, bevor du dieses Merkmal erneut nutzen kannst.</p>
+        </description>
+        <sheet usage="1/Long Rest">
+            <description>Wenn du eine Kreatur mit einem Angriff triffst, stürzt sie durch das Reich der Qual und verschwindet. Am Ende deines nächsten Zuges kehrt sie auf ihr Feld (oder das nächste freie Feld) zurück; ist sie kein Unhold, erleidet sie 10W10 psychischen Schaden.</description>
+        </sheet>
+    </element>
+
+    <!-- Subklasse 2: Der Nebelfürst (The Archfey) -->
+    <element name="Der Nebelfürst (The Archfey)" type="Archetype" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_OTHERWORLDLY_PATRON_THE_ARCHFEY">
+        <supports>Otherworldly Patron</supports>
+        <description>
+            <p>Dein Schutzherr ist ein Geborener des Widerhalls – ein uraltes, übermächtiges Bewusstsein, das aus den Tiefen Nebeln selbst hervorging, weil sich dort über Äonen die kollektiven Gefühle zahlloser Welten verdichteten: Ekstase, Sehnsucht, Melancholie, Wandel und Rausch. Diese Nebelfürsten herrschen über wechselhafte <em>Strahlende Höfe</em> und <em>Schattenhöfe</em> im flimmernden Äther. Ihre Beweggründe sind sterblichen Gedanken oft fremd und launenhaft; Pakte mit ihnen entstehen häufig in Augenblicken äußerster emotionaler Resonanz und fordern im Gegenzug kostbare Erinnerungen, wahre Namen, seltsame Eide oder das unverfälschte Ausleben ihrer Domäne.</p>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_EXPANDED_SPELL_LIST"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_FEY_PRESENCE"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_MISTY_ESCAPE"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_BEGUILING_DEFENSES"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_DARK_DELIRIUM"/>
+        </description>
+        <sheet display="false">
+            <description>Dein Schutzherr ist ein Nebelfürst aus den Strahlenden Höfen oder Schattenhöfen des Widerhalls.</description>
+        </sheet>
+        <rules>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_EXPANDED_SPELL_LIST" level="1"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_FEY_PRESENCE" level="1"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_MISTY_ESCAPE" level="6"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_BEGUILING_DEFENSES" level="10"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_DARK_DELIRIUM" level="14"/>
+        </rules>
+    </element>
+
+    <element name="Erweiterte Zauberliste (Expanded Spell List)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_EXPANDED_SPELL_LIST">
+        <description>
+            <p>Der Nebelfürst erlaubt es dir, aus einer erweiterten Zauberliste zu wählen, wenn du einen Nebelrufer-Zauber erlernst. Die folgenden Zauber werden für dich der Zauberliste des Nebelrufers hinzugefügt.</p>
+            <h5 class="caption">ERWEITERTE ZAUBER DES NEBELFÜRSTEN</h5>
+            <table>
+                <thead>
+                    <tr><td>Zaubergrad</td><td>Zauber</td></tr>
+                </thead>
+                <tr><td>1.</td><td><em>Feenfeuer, Schlaf</em></td></tr>
+                <tr><td>2.</td><td><em>Gefühle besänftigen, Macht der Vorstellungskraft</em></td></tr>
+                <tr><td>3.</td><td><em>Flimmern, Pflanzenwachstum</em></td></tr>
+                <tr><td>4.</td><td><em>Tier beherrschen, Mächtige Unsichtbarkeit</em></td></tr>
+                <tr><td>5.</td><td><em>Person beherrschen, Äußerlichkeiten</em></td></tr>
+            </table>
+        </description>
+        <sheet display="false">
+            <description>Der Nebelfürst erweitert deine Zauberliste des Nebelrufers um zusätzliche Zauber.</description>
+        </sheet>
+        <spellcasting name="Nebelrufer" extend="true">
+            <extend>ID_D4T_SPELL_FAERIE_FIRE</extend>
+            <extend>ID_D4T_SPELL_SLEEP</extend>
+            <extend>ID_D4T_SPELL_CALM_EMOTIONS</extend>
+            <extend>ID_D4T_SPELL_PHANTASMAL_FORCE</extend>
+            <extend>ID_D4T_SPELL_BLINK</extend>
+            <extend>ID_D4T_SPELL_PLANT_GROWTH</extend>
+            <extend>ID_D4T_SPELL_DOMINATE_BEAST</extend>
+            <extend>ID_D4T_SPELL_GREATER_INVISIBILITY</extend>
+            <extend>ID_D4T_SPELL_DOMINATE_PERSON</extend>
+            <extend>ID_D4T_SPELL_SEEMING</extend>
+        </spellcasting>
+    </element>
+
+    <element name="Aura des Widerhalls (Fey Presence)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_FEY_PRESENCE">
+        <description>
+            <p>Ab der 1. Stufe verleiht dir dein Schutzherr die Gabe, eine Welle gebündelter Nebel-Emotionen auszustrahlen – überwältigende Ekstase oder lähmenden Schrecken. Als Aktion kannst du bewirken, dass jede Kreatur in einem von dir ausgehenden Würfel mit 3m (10 feet) Kantenlänge einen Weisheitsrettungswurf gegen deinen Nebelrufer-Zauberrettungswurf-SG ablegen muss. Kreaturen, deren Rettungswurf misslingt, sind bis zum Ende deines nächsten Zuges alle von dir bezaubert oder verängstigt (deine Wahl).</p>
+            <p class="indent">Sobald du dieses Merkmal eingesetzt hast, kannst du es erst wieder nutzen, nachdem du eine kurze oder lange Rast beendet hast.</p>
+        </description>
+        <sheet action="Action" usage="1/Short Rest">
+            <description>Jede Kreatur in einem 3m (10 feet) Würfel ausgehend von dir muss einen Weisheitsrettungswurf bestehen oder ist bis zum Ende deines nächsten Zuges von dir bezaubert oder verängstigt (deine Wahl).</description>
+        </sheet>
+    </element>
+
+    <element name="Nebelflucht (Misty Escape)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_MISTY_ESCAPE">
+        <description>
+            <p>Ab der 6. Stufe kannst du deinen Körper bei drohendem Unheil wie ein Trugbild in ätherischen Nebel auflösen. Wenn du Schaden erleidest, kannst du deine Reaktion nutzen, um unsichtbar zu werden und dich bis zu 18m (60 feet) weit auf ein unbesetztes Feld zu teleportieren, das du sehen kannst. Du bleibst bis zum Beginn deines nächsten Zuges unsichtbar – oder bis du angreifst oder einen Zauber wirkst.</p>
+            <p class="indent">Sobald du dieses Merkmal eingesetzt hast, kannst du es erst wieder nutzen, nachdem du eine kurze oder lange Rast beendet hast.</p>
+        </description>
+        <sheet action="Reaction" usage="1/Short Rest">
+            <description>Wenn du Schaden erleidest, kannst du unsichtbar werden und dich bis zu 18m (60 feet) auf ein sichtbares, unbesetztes Feld teleportieren (unsichtbar bis zum Beginn deines nächsten Zuges oder bis du angreifst oder zauberst).</description>
+        </sheet>
+    </element>
+
+    <element name="Geistige Spiegelung (Beguiling Defenses)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_BEGUILING_DEFENSES">
+        <description>
+            <p>Ab der 10. Stufe verankert dich dein Schutzherr tief in den emotionalen Strömungen der Nebel und lehrt dich, die Geistesmagie deiner Feinde gegen sie selbst zu richten. Du bist immun gegen den Zustand <em>Bezaubert</em>. Versucht eine andere Kreatur, dich zu bezaubern, kannst du deine Reaktion nutzen, um die Bezauberung auf diese Kreatur zurückzuwerfen. Die Kreatur muss einen Weisheitsrettungswurf gegen deinen Nebelrufer-Zauberrettungswurf-SG bestehen oder ist 1 Minute lang von dir bezaubert – oder bis sie irgendeinen Schaden erleidet.</p>
+        </description>
+        <sheet action="Reaction">
+            <description>Du bist immun gegen Bezauberung. Versucht eine Kreatur, dich zu bezaubern, kannst du es auf sie zurückwerfen: Weisheitsrettungswurf oder 1 Minute lang von dir bezaubert (endet bei Schaden).</description>
+        </sheet>
+    </element>
+
+    <element name="Nebel-Delirium (Dark Delirium)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_ARCHFEY_DARK_DELIRIUM">
+        <description>
+            <p>Ab der 14. Stufe kannst du eine Kreatur in eine überwältigende Sinnestäuschung aus den Nebeln stürzen. Wähle als Aktion eine Kreatur innerhalb von 18m (60 feet), die du sehen kannst. Sie muss einen Weisheitsrettungswurf gegen deinen Nebelrufer-Zauberrettungswurf-SG ablegen. Bei einem Misserfolg ist sie 1 Minute lang oder bis deine Konzentration endet (als würdest du dich auf einen Zauber konzentrieren) von dir bezaubert oder verängstigt (deine Wahl). Dieser Effekt endet vorzeitig, wenn die Kreatur irgendeinen Schaden erleidet.</p>
+            <p class="indent">Bis diese Illusion endet, glaubt die Kreatur, die materielle Welt Tyrias sei verschwunden und sie sei in einer berauschenden oder albtraumhaften Nebeldomäne verloren, deren Erscheinung du bestimmst. Die Kreatur kann nur sich selbst, dich und die Illusion sehen und hören.</p>
+            <p class="indent">Du musst eine kurze oder lange Rast beenden, bevor du dieses Merkmal erneut einsetzen kannst.</p>
+        </description>
+        <sheet action="Action" usage="1/Short Rest">
+            <description>Wähle eine sichtbare Kreatur innerhalb von 18m (60 feet): Weisheitsrettungswurf oder 1 Minute lang (Konzentration) von dir bezaubert oder verängstigt und in einer Nebel-Illusion gefangen. Endet vorzeitig bei Schaden.</description>
+        </sheet>
+    </element>
+
+    <!-- Subklasse 3: Das Große Alte (The Great Old One) -->
+    <element name="Das Große Alte (The Great Old One)" type="Archetype" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_OTHERWORLDLY_PATRON_THE_GREAT_OLD_ONE">
+        <supports>Otherworldly Patron</supports>
+        <description>
+            <p>Dein Schutzherr ist ein unbegreifliches Bewusstsein aus der Äußeren Leere jenseits der Nebel – eines der <em>Ungeschriebenen</em> oder <em>Hungernden zwischen den Sternen</em>, vor deren lautloser Präsenz einst selbst die Sechs Götter mit der Menschheit aus einer sterbenden Welt nach Tyria flohen. Seine Natur ist dem Gefüge der Wirklichkeit vollkommen fremd, seine Motive sind sterblichen Gedanken unzugänglich, und sein Wissen reicht so tief in vergessene Zeitalter zurück, dass selbst die größten Archive der Abtei Durmand dagegen verblassen. Zumeist besteht hier kein bewusster Vertrag: Vielleicht ist sich das Große Alte deiner Existenz nicht einmal bewusst, doch bei einem Nebelriss, einem Blutstein-Vorfall oder der Berührung eines instabilen Fraktals hat sich ein Splitter seines Bewusstseins in deinem Geist eingenistet und öffnet dir den Zugang zu seiner fremdartigen Macht.</p>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_EXPANDED_SPELL_LIST"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_AWAKENED_MIND"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_ENTROPIC_WARD"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_THOUGHT_SHIELD"/>
+            <div element="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_CREATE_THRALL"/>
+        </description>
+        <sheet display="false">
+            <description>Ein Splitter eines unbegreiflichen Bewusstseins aus der Äußeren Leere jenseits der Nebel ruht in deinem Geist.</description>
+        </sheet>
+        <rules>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_EXPANDED_SPELL_LIST" level="1"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_AWAKENED_MIND" level="1"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_ENTROPIC_WARD" level="6"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_THOUGHT_SHIELD" level="10"/>
+            <grant type="Archetype Feature" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_CREATE_THRALL" level="14"/>
+        </rules>
+    </element>
+
+    <element name="Erweiterte Zauberliste (Expanded Spell List)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_EXPANDED_SPELL_LIST">
+        <description>
+            <p>Das Große Alte erlaubt es dir, aus einer erweiterten Zauberliste zu wählen, wenn du einen Nebelrufer-Zauber erlernst. Die folgenden Zauber werden für dich der Zauberliste des Nebelrufers hinzugefügt.</p>
+            <h5 class="caption">ERWEITERTE ZAUBER DES GROSSEN ALTEN</h5>
+            <table>
+                <thead>
+                    <tr><td>Zaubergrad</td><td>Zauber</td></tr>
+                </thead>
+                <tr><td>1.</td><td><em>Dissonantes Flüstern, Tashas fürchterlicher Lachanfall</em></td></tr>
+                <tr><td>2.</td><td><em>Gedanken wahrnehmen, Macht der Vorstellungskraft</em></td></tr>
+                <tr><td>3.</td><td><em>Hellsehen, Verständigung</em></td></tr>
+                <tr><td>4.</td><td><em>Tier beherrschen, Evards Schwarze Tentakel</em></td></tr>
+                <tr><td>5.</td><td><em>Person beherrschen, Telekinese</em></td></tr>
+            </table>
+        </description>
+        <sheet display="false">
+            <description>Das Große Alte erweitert deine Zauberliste des Nebelrufers um zusätzliche Zauber.</description>
+        </sheet>
+        <spellcasting name="Nebelrufer" extend="true">
+            <extend>ID_D4T_SPELL_DISSONANT_WHISPERS</extend>
+            <extend>ID_D4T_SPELL_TASHAS_HIDEOUS_LAUGHTER</extend>
+            <extend>ID_D4T_SPELL_DETECT_THOUGHTS</extend>
+            <extend>ID_D4T_SPELL_PHANTASMAL_FORCE</extend>
+            <extend>ID_D4T_SPELL_CLAIRVOYANCE</extend>
+            <extend>ID_D4T_SPELL_SENDING</extend>
+            <extend>ID_D4T_SPELL_DOMINATE_BEAST</extend>
+            <extend>ID_D4T_SPELL_EVARDS_BLACK_TENTACLES</extend>
+            <extend>ID_D4T_SPELL_DOMINATE_PERSON</extend>
+            <extend>ID_D4T_SPELL_TELEKINESIS</extend>
+        </spellcasting>
+    </element>
+
+    <element name="Erweckter Geist (Awakened Mind)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_AWAKENED_MIND">
+        <description>
+            <p>Ab der 1. Stufe verleiht dir der fremdartige Bewusstseins-Splitter in deinem Inneren die Fähigkeit, die Gedanken anderer Kreaturen zu berühren. Du kannst telepathisch mit jeder Kreatur kommunizieren, die du innerhalb von 9m (30 feet) sehen kannst. Ihr müsst keine gemeinsame Sprache sprechen, damit sie deine telepathischen Botschaften versteht, doch die Kreatur muss mindestens eine Sprache verstehen können.</p>
+        </description>
+        <sheet>
+            <description>Du kannst telepathisch mit jeder sichtbaren Kreatur innerhalb von 9m (30 feet) kommunizieren, sofern sie mindestens eine Sprache versteht.</description>
+        </sheet>
+    </element>
+
+    <element name="Entropischer Schutz (Entropic Ward)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_ENTROPIC_WARD">
+        <description>
+            <p>Ab der 6. Stufe lernst du, die Realität mit einem Hauch der Äußeren Leere zu krümmen, um einen Angriff zu stören und dessen verzerrte Energie für deinen eigenen Gegenschlag zu nutzen. Wenn eine Kreatur einen Angriffswurf gegen dich ausführt, kannst du deine Reaktion verwenden, um diesem Wurf Nachteil aufzuerlegen. Verfehlt dich der Angriff, hat dein nächster Angriffswurf gegen diese Kreatur Vorteil, sofern du ihn vor dem Ende deines nächsten Zuges ausführst.</p>
+            <p class="indent">Sobald du dieses Merkmal eingesetzt hast, kannst du es erst wieder nutzen, nachdem du eine kurze oder lange Rast beendet hast.</p>
+        </description>
+        <sheet action="Reaction" usage="1/Short Rest">
+            <description>Wenn eine Kreatur dich angreift, kannst du dem Angriffswurf Nachteil auferlegen. Verfehlt der Angriff, erhält dein nächster Angriffswurf gegen sie vor dem Ende deines nächsten Zuges Vorteil.</description>
+        </sheet>
+    </element>
+
+    <element name="Gedankenbarriere (Thought Shield)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_THOUGHT_SHIELD">
+        <description>
+            <p>Ab der 10. Stufe schirmt die fremdartige Präsenz der Leere deinen Verstand ab. Deine Gedanken können weder durch Telepathie noch durch andere Mittel gelesen werden, es sei denn, du erlaubst es. Außerdem besitzt du Resistenz gegen psychischen Schaden, und immer wenn eine Kreatur dir psychischen Schaden zufügt, erleidet diese Kreatur dieselbe Menge Schaden, die du erleidest.</p>
+        </description>
+        <sheet>
+            <description>Deine Gedanken können ohne deine Zustimmung nicht gelesen werden. Du hast Resistenz gegen psychischen Schaden; fügt dir eine Kreatur psychischen Schaden zu, erleidet sie dieselbe Menge Schaden.</description>
+        </sheet>
+        <rules>
+            <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_PSYCHIC"/>
+        </rules>
+    </element>
+
+    <element name="Leeren-Gefäß (Create Thrall)" type="Archetype Feature" source="DnD4Tyria" id="ID_D4T_ARCHETYPE_FEATURE_GREATOLDONE_CREATE_THRALL">
+        <description>
+            <p>Ab der 14. Stufe erhältst du die Fähigkeit, den Verstand eines Humanoiden mit einem Resonanz-Splitter der Äußeren Leere zu infizieren. Du kannst deine Aktion verwenden, um einen handlungsunfähigen Humanoiden zu berühren. Diese Kreatur ist fortan von dir bezaubert, bis der Zauber <em>Fluch brechen</em> auf sie gewirkt wird, der Zustand <em>Bezaubert</em> anderweitig von ihr entfernt wird oder du dieses Merkmal erneut einsetzt.</p>
+            <p class="indent">Du kannst telepathisch mit der bezauberten Kreatur kommunizieren, solange ihr euch beide auf derselben Existenzebene befindet.</p>
+        </description>
+        <sheet action="Action">
+            <description>Berühre einen handlungsunfähigen Humanoiden: Er ist von dir bezaubert, bis Fluch brechen gewirkt, Bezaubert entfernt oder dieses Merkmal erneut eingesetzt wird. Telepathie mit dem Ziel auf derselben Existenzebene.</description>
+        </sheet>
+    </element>
+</elements>

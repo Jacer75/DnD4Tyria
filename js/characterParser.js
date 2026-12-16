@@ -621,6 +621,289 @@ export function evalRequirements(expr, ctx) {
     return evalBooleanExpr(expr, (atom) => evalRequirementAtom(atom, ctx));
 }
 
+/**
+ * Parst einen Herausforderungsgrad ("0", "1/8", "1/4", "1/2", "1", "3", ...) in eine Zahl.
+ * @param {string|number} rawCr
+ * @returns {number}
+ */
+function parseChallengeRating(rawCr) {
+    const str = String(rawCr ?? '0').trim().replace(',', '.');
+    if (!str) return 0;
+    if (str.includes('/')) {
+        const [a, b] = str.split('/').map((n) => Number.parseFloat(n));
+        if (!Number.isNaN(a) && !Number.isNaN(b) && b > 0) return a / b;
+    }
+    const parsed = Number.parseFloat(str);
+    return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function formatMeterValue(val) {
+    const num = Number(val) || 0;
+    const str = Number.isInteger(num)
+        ? String(num)
+        : num.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+    return `${str} m`;
+}
+
+/**
+ * Isolierte Regel- & Stat-Auswertung für einen Begleiter / Vertrauten (`companion:*`-Namensraum).
+ * Kollidiert niemals mit den Stats des Hauptcharakters und löst verlinkte `Companion Trait`-
+ * sowie `Companion Action`-IDs inkl. `<description>` (Web-UI) und `<sheet><description>` (Druck) auf.
+ *
+ * @param {object} companionDef Normalisiertes Companion-Element aus auroraLoader.js
+ * @param {object} [options]
+ * @returns {object|null}
+ */
+export function evaluateCompanionElement(
+    companionDef,
+    {
+        elementsMap = new Map(),
+        catalogSkills = [],
+        masterCompanionStats = [],
+        customName = '',
+        inPocketDimension = false
+    } = {}
+) {
+    if (!companionDef) return null;
+    const s = companionDef.setters || {};
+
+    // 1. Verlinkte Traits & Actions aus <setters> auflösen
+    const resolveLinkedList = (rawCsv) => {
+        if (!rawCsv) return [];
+        const ids = String(rawCsv)
+            .split(',')
+            .map((x) => x.trim())
+            .filter(Boolean);
+        const out = [];
+        const seen = new Set();
+        for (const id of ids) {
+            if (seen.has(id)) continue;
+            seen.add(id);
+            const el = elementsMap.get(id);
+            if (!el) continue;
+            out.push({
+                id: el.id,
+                name: el.name,
+                type: el.type,
+                descriptionHtml: el.descriptionHtml || '',
+                plainDescription: el.plainDescription || '',
+                sheetText: el.sheetText || el.plainDescription || '',
+                sheetUsage: el.sheetMeta?.usage || '',
+                sheetAction: el.sheetMeta?.action || '',
+                resolved: el
+            });
+        }
+        return out;
+    };
+
+    const traits = resolveLinkedList(s.traits);
+    const actions = resolveLinkedList(s.actions);
+
+    // 2. Attribute & Grund-Übungsbonus aus CR berechnen
+    const crNumeric = parseChallengeRating(s.challenge);
+    const baseProf = crNumeric >= 5 ? Math.floor((crNumeric - 1) / 4) + 2 : 2;
+
+    const abilities = {};
+    for (const key of ABILITY_KEYS) {
+        const meta = ABILITY_META[key];
+        const score = toInt(s[key], 10);
+        abilities[key] = {
+            key,
+            label: meta.label,
+            short: meta.short,
+            en: meta.en,
+            score,
+            modifier: abilityModifier(score)
+        };
+    }
+
+    // 3. Isolierte 2-Pass-Stat-Aggregation im `companion:*`-Namensraum
+    const ownStatRules = [];
+    const ruleSources = [companionDef, ...traits.map((t) => t.resolved), ...actions.map((a) => a.resolved)];
+    for (const src of ruleSources) {
+        for (const st of src?.rules?.stats || []) {
+            if (!st?.name) continue;
+            const lowerName = st.name.toLowerCase();
+            if (!lowerName.startsWith('companion:')) continue;
+            ownStatRules.push({
+                name: lowerName,
+                value: st.value,
+                bonus: (st.bonus || '').toLowerCase(),
+                label: st.alt || src.name || companionDef.name
+            });
+        }
+    }
+
+    const createInitCompanionStats = () => {
+        const m = new Map();
+        m.set('companion:proficiency', baseProf);
+        for (const key of ABILITY_KEYS) {
+            m.set(`companion:${key}:score`, abilities[key].score);
+            m.set(`companion:${key}:modifier`, abilities[key].modifier);
+        }
+        return m;
+    };
+
+    let cStats = createInitCompanionStats();
+    let expertiseSkills = new Set();
+
+    for (let pass = 0; pass < 3; pass++) {
+        const buckets = new Map();
+        const nextExpertise = new Set();
+
+        const pushStat = (statName, bonusKey, val) => {
+            if (!statName || val === null || Number.isNaN(val)) return;
+            if (!buckets.has(statName)) {
+                buckets.set(statName, { unbonused: [], byBonus: new Map() });
+            }
+            const b = buckets.get(statName);
+            if (!bonusKey) {
+                b.unbonused.push(val);
+            } else {
+                if (!b.byBonus.has(bonusKey)) b.byBonus.set(bonusKey, []);
+                b.byBonus.get(bonusKey).push(val);
+            }
+        };
+
+        // Basis-Übungsbonus vorlegen
+        pushStat('companion:proficiency', 'base', baseProf);
+
+        // Eigene companion:*-Regeln auswerten
+        for (const st of ownStatRules) {
+            const evaluated = evalStatExpr(st.value, cStats);
+            if (evaluated === null || Number.isNaN(evaluated)) continue;
+            const isSkillProf = /^companion:[^:]+:proficiency$/i.test(st.name);
+            if (isSkillProf && st.bonus === 'double') {
+                const skillKey = st.name.replace(/^companion:/i, '').replace(/:proficiency$/i, '').trim();
+                nextExpertise.add(skillKey);
+                // Expertise ersetzt/überbietet einfachen base-Bonus als 2× proficiency
+                pushStat(st.name, 'base', evaluated * 2);
+            } else {
+                pushStat(st.name, st.bonus, evaluated);
+            }
+        }
+
+        // Vom Hauptcharakter gewährte companion:*-Boni (z. B. Waldläufer Tiergefährte) einmischen
+        for (const mst of masterCompanionStats) {
+            if (!mst?.name || mst.value === null || Number.isNaN(mst.value)) continue;
+            pushStat(mst.name.toLowerCase(), (mst.bonus || '').toLowerCase(), mst.value);
+        }
+
+        const nextStats = createInitCompanionStats();
+        for (const [statName, bucket] of buckets.entries()) {
+            let total = 0;
+            for (const v of bucket.unbonused) total += v;
+            for (const vals of bucket.byBonus.values()) {
+                if (vals.length > 0) total += Math.max(...vals);
+            }
+            nextStats.set(statName, total);
+        }
+
+        cStats = nextStats;
+        expertiseSkills = nextExpertise;
+    }
+
+    // 4. Endwerte projizieren
+    const proficiencyBonus = cStats.get('companion:proficiency') || baseProf;
+    const rawAcStr = String(s.ac || '').trim();
+    const fallbackAc = toInt(rawAcStr, 10 + abilities.dexterity.modifier);
+    const ac = cStats.has('companion:ac') ? Math.round(cStats.get('companion:ac')) : fallbackAc;
+    const acParenMatch = rawAcStr.match(/\(([^)]+)\)/);
+    const acNote = acParenMatch ? acParenMatch[1].trim() : '';
+    const acDisplay = acNote ? `${ac} (${acNote})` : String(ac);
+
+    const rawHpStr = String(s.hp || '').trim();
+    const fallbackHp = Math.max(1, toInt(rawHpStr, 1));
+    const maxHp = Math.max(1, Math.round(cStats.get('companion:hp:max') || fallbackHp));
+    const hpParenMatch = rawHpStr.match(/\(([^)]+)\)/);
+    const hpFormula = hpParenMatch ? hpParenMatch[1].trim() : '';
+
+    const walkM = cStats.get('companion:speed') || 0;
+    const flyM = cStats.get('companion:speed:fly') || 0;
+    const climbM = cStats.get('companion:speed:climb') || 0;
+    const swimM = cStats.get('companion:speed:swim') || 0;
+    const burrowM = cStats.get('companion:speed:burrow') || 0;
+
+    const speedParts = [];
+    if (walkM > 0) speedParts.push(formatMeterValue(walkM));
+    if (flyM > 0) speedParts.push(`Fliegen ${formatMeterValue(flyM)}`);
+    if (climbM > 0) speedParts.push(`Klettern ${formatMeterValue(climbM)}`);
+    if (swimM > 0) speedParts.push(`Schwimmen ${formatMeterValue(swimM)}`);
+    if (burrowM > 0) speedParts.push(`Graben ${formatMeterValue(burrowM)}`);
+    const speedDisplay = speedParts.length > 0 ? speedParts.join(', ') : s.speed || '–';
+
+    // 5. Fertigkeiten des Begleiters isoliert berechnen
+    const skillCatalog = catalogSkills.length > 0 ? catalogSkills : SKILLS_META;
+    const computedSkills = [];
+    for (const sk of skillCatalog) {
+        const statKey = `companion:${sk.id}:proficiency`;
+        if (!cStats.has(statKey)) continue;
+        const profVal = cStats.get(statKey) || 0;
+        if (profVal <= 0) continue;
+        const abMod = abilities[sk.ability]?.modifier ?? 0;
+        const totalBonus = abMod + profVal;
+        computedSkills.push({
+            id: sk.id,
+            label: sk.label,
+            en: sk.en || sk.id,
+            ability: sk.ability,
+            bonus: totalBonus,
+            expertise: expertiseSkills.has(sk.id)
+        });
+    }
+    const skillsDisplay =
+        computedSkills.length > 0
+            ? computedSkills.map((sk) => `${sk.label} ${formatMod(sk.bonus)}`).join(', ')
+            : s.skills || '';
+
+    const supports = Array.isArray(companionDef.supports) ? companionDef.supports.slice() : [];
+    const supportsLower = supports.map((x) => x.toLowerCase());
+    const cleanCustomName = String(customName || '').trim();
+
+    return {
+        id: companionDef.id,
+        name: companionDef.name,
+        customName: cleanCustomName,
+        displayName: cleanCustomName ? `${cleanCustomName} (${companionDef.name})` : companionDef.name,
+        inPocketDimension: Boolean(inPocketDimension),
+        creatureType: s.type || 'Kreatur',
+        size: s.size || 'Winzig',
+        alignment: s.alignment || 'neutral',
+        challenge: s.challenge || '0',
+        ac,
+        acNote,
+        acDisplay,
+        maxHp,
+        hpFormula,
+        hpRaw: rawHpStr || String(maxHp),
+        proficiencyBonus,
+        attackBonus: cStats.get('companion:attack') || 0,
+        damageBonus: cStats.get('companion:damage') || 0,
+        speeds: {
+            walkM,
+            flyM,
+            climbM,
+            swimM,
+            burrowM,
+            display: speedDisplay
+        },
+        senses: s.senses || '',
+        languages: s.languages && s.languages !== '—' && s.languages !== '-' ? s.languages : '–',
+        abilities,
+        skills: computedSkills,
+        skillsDisplay,
+        traits,
+        actions,
+        descriptionHtml: companionDef.descriptionHtml || '',
+        plainDescription: companionDef.plainDescription || '',
+        supports,
+        isFamiliar: supportsLower.includes('familiar'),
+        isPactOfTheChain: supportsLower.includes('pact of the chain'),
+        stats: Object.fromEntries(cStats.entries()),
+        resolved: companionDef
+    };
+}
+
 function evalStatExpr(rawExpr, statsMap) {
     const expr = String(rawExpr || '').trim();
     if (!expr) return null;
@@ -1174,7 +1457,9 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
         if (
             el.resolved &&
             el.type !== 'Ability Score Improvement' &&
-            !['Item', 'Magic Item', 'Weapon', 'Armor'].includes(el.type)
+            !['Item', 'Magic Item', 'Weapon', 'Armor', 'Companion', 'Companion Trait', 'Companion Action'].includes(
+                el.type
+            )
         ) {
             baseRuleSources.push({
                 id: el.id,
@@ -1275,6 +1560,7 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
     let inlineStatsMap = new Map();
     let statSourcesMap = new Map();
     let doubleProficiencyTargets = new Set();
+    let masterCompanionStats = [];
 
     for (let pass = 0; pass < 6; pass++) {
         let grantsChanged = false;
@@ -1314,7 +1600,12 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
                 if (!cascadedIds.has(gr.id)) {
                     cascadedIds.add(gr.id);
                     const grResolved = elementsMap.get(gr.id);
-                    if (grResolved && !['Item', 'Magic Item', 'Weapon', 'Armor'].includes(grResolved.type)) {
+                    if (
+                        grResolved &&
+                        !['Item', 'Magic Item', 'Weapon', 'Armor', 'Companion', 'Companion Trait', 'Companion Action'].includes(
+                            grResolved.type
+                        )
+                    ) {
                         cascadedRuleSources.push({
                             id: gr.id,
                             type: gr.type || grResolved.type,
@@ -1333,6 +1624,7 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
         const bucketMap = new Map(); // statName -> { unbonused: [{value,label}], byBonus: Map<bonusKey, [{value,label}]> }
         const nextInlineStats = new Map();
         const nextDoubleTargets = new Set();
+        const nextMasterCompanionStats = [];
 
         const pushContribution = (statName, bonusKey, value, label) => {
             if (!statName || value === null || Number.isNaN(value)) return;
@@ -1375,6 +1667,21 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
 
                 if (st.inline) {
                     nextInlineStats.set(lowerName, st.value);
+                    continue;
+                }
+
+                // Isolierter companion:*-Namensraum: vom Charakter gewährte Begleiter-Boni
+                // getrennt sammeln, damit niemals Kollisionen mit Hauptcharakter-Stats entstehen.
+                if (lowerName.startsWith('companion:')) {
+                    const evaluatedComp = evalStatExpr(st.value, statsMap);
+                    if (evaluatedComp !== null && !Number.isNaN(evaluatedComp)) {
+                        nextMasterCompanionStats.push({
+                            name: lowerName,
+                            bonus: (st.bonus || '').toLowerCase(),
+                            value: evaluatedComp,
+                            label
+                        });
+                    }
                     continue;
                 }
 
@@ -1442,6 +1749,7 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
         inlineStatsMap = nextInlineStats;
         statSourcesMap = nextSources;
         doubleProficiencyTargets = nextDoubleTargets;
+        masterCompanionStats = nextMasterCompanionStats;
 
         if (!grantsChanged && !statsChanged) break;
     }
@@ -1897,9 +2205,47 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
         .filter((e) => e.type === 'Vision')
         .map((e) => e.name);
 
-    const companions = activeSourceElements
-        .filter((e) => e.type === 'Companion')
-        .map((e) => ({ id: e.id, name: e.name, resolved: e.resolved }));
+    const companionXmlEl = getDirectChild(buildEl, 'companion');
+    const companionCustomName = companionXmlEl?.getAttribute('name')?.trim() || '';
+    const companionInPocket = companionXmlEl?.getAttribute('pocket') === 'true';
+
+    const rawCompanions = activeSourceElements.filter((e) => e.type === 'Companion');
+    const companions = rawCompanions
+        .map((e, idx) => {
+            if (!e.resolved) {
+                return {
+                    id: e.id,
+                    name: e.name,
+                    customName: idx === 0 ? companionCustomName : '',
+                    displayName: idx === 0 && companionCustomName ? `${companionCustomName} (${e.name})` : e.name,
+                    inPocketDimension: idx === 0 ? companionInPocket : false,
+                    resolved: null,
+                    traits: [],
+                    actions: [],
+                    abilities: {},
+                    skills: [],
+                    speeds: { walkM: 0, flyM: 0, climbM: 0, swimM: 0, burrowM: 0, display: '–' }
+                };
+            }
+            return evaluateCompanionElement(e.resolved, {
+                elementsMap,
+                catalogSkills: catalog?.skills || [],
+                masterCompanionStats,
+                customName: idx === 0 ? companionCustomName : '',
+                inPocketDimension: idx === 0 ? companionInPocket : false
+            });
+        })
+        .filter(Boolean);
+
+    const companion = companions[0] || null;
+
+    const hasPactOfTheChain =
+        activeSourceElements.some(
+            (e) =>
+                /PACT_OF_THE_CHAIN|PAKT_DER_KETTE/i.test(e.id || '') ||
+                /pakt\s+der\s+kette|pact\s+of\s+the\s+chain/i.test(e.name || '')
+        ) ||
+        Array.from(activeIds).some((id) => /PACT_OF_THE_CHAIN|PAKT_DER_KETTE/i.test(id));
 
     // 10. Zauberwirken (inkl. Erkennung frei hinzugefügter Zauber unter <build>/<elements>)
     const freeSpellIds = new Set();
@@ -2034,7 +2380,11 @@ export function parseDnd5eCharacter(xmlInput, fileName, catalog) {
         proficiencies,
         otherProficiencies,
         visions,
+        companion,
         companions,
+        capabilities: {
+            hasPactOfTheChain
+        },
         personality: {
             traits: getChildText(inputEl, 'background-traits') || listSelections.personality.join(' / '),
             ideals: getChildText(inputEl, 'background-ideals') || listSelections.ideals.join(' / '),
